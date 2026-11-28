@@ -1,5 +1,7 @@
 # STeaMi MakeCode Editor [![buildtarget](https://github.com/steamicc/makecode-steami/actions/workflows/buildtarget.yml/badge.svg)](https://github.com/steamicc/makecode-steami/actions/workflows/buildtarget.yml)
 
+> **Archived: this repository is no longer maintained (since November 2026).** The STeaMi board is now programmed in [MicroPython](https://wiki.steami.cc/docs/software/micropython/) or in [Arduino](https://wiki.steami.cc/docs/software/arduino/): see the [STeaMi wiki](https://wiki.steami.cc). The content below is kept for reference only.
+
 Welcome to the STeaMi MakeCode Editor repository! This repository provides the MakeCode environment for the STeaMi educational development board, designed to facilitate learning programming and electronics in an engaging and interactive way.
 
 ## About STeaMi
