@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.9.0](https://github.com/steamicc/makecode-steami/compare/v1.8.1...v1.9.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the sound blocks ([#44](https://github.com/steamicc/makecode-steami/issues/44)) ([391c5b0](https://github.com/steamicc/makecode-steami/commit/391c5b0dd377014b2149100ec0a1f63ab5687087))
+
 ## [1.8.1](https://github.com/steamicc/makecode-steami/compare/v1.8.0...v1.8.1) (2026-12-27)
 
 
