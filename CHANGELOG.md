@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.18.0](https://github.com/steamicc/makecode-steami/compare/v1.17.0...v1.18.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the blocks of the radio between boards ([#61](https://github.com/steamicc/makecode-steami/issues/61)) ([55fd3e0](https://github.com/steamicc/makecode-steami/commit/55fd3e0c9c20b128ed2ec54e07d738c7bbdba1b6))
+
 # [1.17.0](https://github.com/steamicc/makecode-steami/compare/v1.16.2...v1.17.0) (2026-12-27)
 
 
