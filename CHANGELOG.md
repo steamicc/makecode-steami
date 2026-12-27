@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.7.0](https://github.com/steamicc/makecode-steami/compare/v1.6.0...v1.7.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the led and button blocks on the shared steami library ([#42](https://github.com/steamicc/makecode-steami/issues/42)) ([25a7a90](https://github.com/steamicc/makecode-steami/commit/25a7a9087184be23e3817d6c6f35e4eb238d8e0d))
+
 # [1.6.0](https://github.com/steamicc/makecode-steami/compare/v1.5.0...v1.6.0) (2026-12-27)
 
 
