@@ -41,6 +41,22 @@ async function loadSimulatorTexts() {
     }
 }
 
+/**
+ * Some texts of MakeCode name buttons as in English, or have no translation: those of the site replace them.
+ */
+async function loadEditorTexts() {
+    const code = pxt.Util.normalizeLanguageCode(pxt.Util.userLanguage())[0];
+    if (/^en/.test(code)) return;
+    try {
+        const texts = await pxt.Util.httpGetJsonAsync(
+            `${pxt.webConfig.commitCdnUrl}locales/${code}/target-strings.json`,
+        );
+        pxt.Util.setLocalizedStrings({ ...pxt.Util.getLocalizedStrings(), ...texts });
+    } catch (e) {
+        pxt.debug(`no editor texts in ${code}`);
+    }
+}
+
 pxt.editor.initExtensionsAsync = function (
     opts: pxt.editor.ExtensionOptions,
 ): Promise<pxt.editor.ExtensionResult> {
@@ -59,7 +75,7 @@ pxt.editor.initExtensionsAsync = function (
         };
 
     allowMessageSimulators();
-    const texts = loadSimulatorTexts();
+    const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]);
 
     const res: pxt.editor.ExtensionResult = {
         hexFileImporters: [],
