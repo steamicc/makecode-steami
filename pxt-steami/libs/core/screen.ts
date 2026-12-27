@@ -94,7 +94,7 @@ enum ScreenInfo {
  * Write and draw on the screen of the board. The drawings show by themselves when the program pauses.
  */
 //% weight=98 color=#0e8c8c icon="\uf26c" block="Screen"
-//% groups='["Screen", "Text", "Values", "Faces", "Shapes", "Colors and sizes"]'
+//% groups='["Screen", "Faces", "Text", "Values", "Shapes", "Colors and sizes"]'
 namespace screen {
     // The numbers of ScreenOp in screenops.h.
     const enum Op {
