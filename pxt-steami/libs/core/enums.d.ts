@@ -37,6 +37,16 @@
     }
 
 
+    declare const enum PinPullMode {
+    //% block="down"
+    PullDown = 0,
+    //% block="up"
+    PullUp = 1,
+    //% block="none"
+    PullNone = 2,
+    }
+
+
     declare const enum AllColors {
     //% block="Red" color=#ff0000
     Red = 0,

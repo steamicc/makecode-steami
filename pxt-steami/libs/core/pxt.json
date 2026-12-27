@@ -35,6 +35,7 @@
         "gcstats.ts",
         "pins.h",
         "pins.cpp",
+        "pinsDigital.cpp",
         "pins.ts",
         "buffer.cpp",
         "buffer.ts",
@@ -50,7 +51,8 @@
         "pause.ts",
         "forever.ts",
         "usb.cpp",
-        "leds.cpp"
+        "leds.cpp",
+        "config.ts"
     ],
 
     "dependencies": {},
