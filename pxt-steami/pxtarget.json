@@ -59,7 +59,7 @@
         "flashChecksumAddr": 0,
         "floatingPoint": true,
         "taggedInts": true,
-        "utf8": false,
+        "utf8": true,
         "gc": false,
         "webUSB": true,
         "useNewFunctions": true
