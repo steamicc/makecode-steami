@@ -336,6 +336,8 @@ namespace pxsim.visuals {
 
         private buttons: SVGElement[];
         private buttonsOuter: SVGElement[];
+        private joystickStick: SVGElement;
+        private joystickCircle: SVGElement;
         private screen: SVGElement;
         private screen_showcase: SVGElement;
         private leds: SVGElement[];
@@ -460,7 +462,8 @@ namespace pxsim.visuals {
             let state = this.board;
             if (!state) return;
 
-            this.UpdateLeds();
+            this.updateLed();
+            this.updateButtons();
 
             if (!runtime || runtime.dead)
                 pxsim.U.addClass(this.element, 'grayscale');
@@ -512,27 +515,14 @@ namespace pxsim.visuals {
             }
         }
 
-        private UpdateLeds() {
-            const leds = this.board.ledState.getAllStates();
-            leds.forEach((state, i) => {
-                if (state.on) {
-                    this.makeLedGlow(
-                        this.element.getElementById(
-                            'LED' + state.pin,
-                        ) as SVGElement,
-                        state.color,
-                        state.intensity,
-                    );
-                } else {
-                    this.makeLedGlow(
-                        this.element.getElementById(
-                            'LED' + state.pin,
-                        ) as SVGElement,
-                        '#ffffff',
-                        state.intensity,
-                    );
-                }
-            });
+        private updateLed() {
+            const led = this.element.getElementById('LED6') as SVGElement;
+            const color = this.board.ledState.color();
+            if (color) this.makeLedGlow(led, color, 7);
+            else
+                led.querySelectorAll('*').forEach(element =>
+                    element.removeAttribute('filter'),
+                );
         }
 
         private makeLedGlow(led: SVGElement, color: string, intensity: number) {
@@ -612,12 +602,7 @@ namespace pxsim.visuals {
                 let btn = this.element.getElementById(
                     n + '_base',
                 ) as SVGElement;
-                let label = '';
-                if (n === 'BTN_a') {
-                    label = 'A';
-                } else {
-                    label = 'B';
-                }
+                const label = n.replace('BTN_', '').toUpperCase();
                 accessibility.makeFocusable(btn);
                 accessibility.setAria(btn, 'button', label);
                 return btn;
@@ -647,9 +632,6 @@ namespace pxsim.visuals {
         }
 
         private buildJoystick() {
-            const joystickBase = this.element.getElementById(
-                'joystick_base',
-            ) as SVGGElement;
             const joystickStick = this.element.getElementById(
                 'joystick_stick',
             ) as SVGGElement;
@@ -657,70 +639,112 @@ namespace pxsim.visuals {
                 'joystick_circle',
             ) as SVGGElement;
 
-            joystickBase.style.cursor = 'pointer';
-            joystickStick.style.cursor = 'pointer';
-            joystickCircle.style.cursor = 'pointer';
+            this.joystickStick = joystickStick;
+            this.joystickCircle = joystickCircle;
+            const joystick = this.element.getElementById(
+                'joystick',
+            ) as SVGGElement;
+            joystick.style.cursor = 'pointer';
+            joystick.style.touchAction = 'none';
+            accessibility.makeFocusable(joystick);
+            accessibility.setAria(joystick, 'button', 'D-PAD');
 
-            let startX: number = 0;
-            let startY: number = 0;
-            let isDragging = false;
+            // One surface over the whole D-PAD, its labels included, so that no side is missed.
+            const surface = svg.child(joystick, 'circle', {
+                cx: 96.85,
+                cy: 220.4,
+                r: 19,
+                fill: 'transparent',
+            });
 
-            const calculateDirection = (dx: number, dy: number): string => {
-                if (Math.abs(dx) > Math.abs(dy)) {
-                    return dx > 0 ? 'right' : 'left';
-                } else {
-                    return dy > 0 ? 'down' : 'up';
-                }
+            // The side of the D-PAD under the pointer: a press on a side, or on the middle and then a
+            // move towards a side, does the same as a finger on the real one.
+            const press = (e: PointerEvent) => {
+                const r = surface.getBoundingClientRect();
+                const dx = e.clientX - (r.left + r.width / 2);
+                const dy = e.clientY - (r.top + r.height / 2);
+                if (Math.max(Math.abs(dx), Math.abs(dy)) < r.width / 10)
+                    this.pressDirection(0);
+                else if (Math.abs(dx) > Math.abs(dy))
+                    this.pressDirection(
+                        dx > 0 ? BoardButton.Right : BoardButton.Left,
+                    );
+                else
+                    this.pressDirection(
+                        dy > 0 ? BoardButton.Down : BoardButton.Up,
+                    );
             };
-
-            joystickStick.addEventListener('mousedown', (e: MouseEvent) => {
-                isDragging = true;
-                startX = e.clientX;
-                startY = e.clientY;
-                joystickCircle.style.fill = 'orange';
+            let held = false;
+            joystick.addEventListener('pointerdown', (e: PointerEvent) => {
+                held = true;
+                joystick.setPointerCapture(e.pointerId);
+                press(e);
             });
-
-            document.addEventListener('mousemove', (e: MouseEvent) => {
-                if (!isDragging) return;
-
-                const dx = e.clientX - startX;
-                const dy = e.clientY - startY;
-                const direction = calculateDirection(dx, dy);
-
-                switch (direction) {
-                    case 'up':
-                        joystickStick.setAttribute(
-                            'transform',
-                            'translate(-10, 10)',
-                        );
-                        break;
-                    case 'down':
-                        joystickStick.setAttribute(
-                            'transform',
-                            'translate(10, -10)',
-                        );
-                        break;
-                    case 'left':
-                        joystickStick.setAttribute(
-                            'transform',
-                            'translate(10, 10)',
-                        );
-                        break;
-                    case 'right':
-                        joystickStick.setAttribute(
-                            'transform',
-                            'translate(-10, -10)',
-                        );
-                        break;
-                }
+            joystick.addEventListener('pointermove', (e: PointerEvent) => {
+                if (held) press(e);
             });
+            const release = () => {
+                held = false;
+                this.pressDirection(0);
+            };
+            joystick.addEventListener('pointerup', release);
+            joystick.addEventListener('pointercancel', release);
 
-            document.addEventListener('mouseup', () => {
-                if (!isDragging) return;
-                isDragging = false;
-                joystickStick.setAttribute('transform', 'translate(0, 0)');
-                joystickCircle.style.fill = 'black';
+            const keys: { [key: string]: BoardButton } = {
+                ArrowUp: BoardButton.Up,
+                ArrowDown: BoardButton.Down,
+                ArrowLeft: BoardButton.Left,
+                ArrowRight: BoardButton.Right,
+            };
+            joystick.addEventListener('keydown', (e: KeyboardEvent) => {
+                if (!keys[e.key]) return;
+                e.preventDefault();
+                this.pressDirection(keys[e.key]);
             });
+            joystick.addEventListener('keyup', (e: KeyboardEvent) => {
+                if (keys[e.key]) this.pressDirection(0);
+            });
+            joystick.addEventListener('blur', release);
+        }
+
+        // Press one direction of the D-PAD, or none with 0.
+        private pressDirection(direction: number) {
+            if (!this.board) return;
+            for (let d = BoardButton.Up; d <= BoardButton.Right; d++)
+                if (d !== direction)
+                    this.board.buttonsState.setPressed(d, false);
+            if (direction) this.board.buttonsState.setPressed(direction, true);
+            this.updateButtons();
+        }
+
+        private updateButtons() {
+            const state = this.board.buttonsState;
+            const theme = this.props.theme;
+            this.buttons.forEach((b, i) =>
+                svg.fill(
+                    b,
+                    state.get(i + 1).pressed
+                        ? theme.buttonDown
+                        : theme.buttonUps[i],
+                ),
+            );
+            // The drawing of the D-PAD is turned by 135 degrees.
+            const moves: { [direction: number]: string } = {
+                [BoardButton.Up]: 'translate(-10, 10)',
+                [BoardButton.Down]: 'translate(10, -10)',
+                [BoardButton.Left]: 'translate(10, 10)',
+                [BoardButton.Right]: 'translate(-10, -10)',
+            };
+            const direction = Object.keys(moves).find(
+                d => state.get(+d).pressed,
+            );
+            this.joystickStick.setAttribute(
+                'transform',
+                direction ? moves[+direction] : 'translate(0, 0)',
+            );
+            this.joystickCircle.style.fill = direction
+                ? theme.buttonDown
+                : 'black';
         }
 
         private buildLcdScreen() {
@@ -816,52 +840,21 @@ namespace pxsim.visuals {
                 }
             };
 
-            // let bpState = this.board.buttonState;
-            // let stateButtons = bpState.buttons;
+            // A, B and MENU, in the order of BoardButton.
             this.buttonsOuter.forEach((btn, index) => {
-                // let button = stateButtons[index];
-
+                const set = (pressed: boolean) => {
+                    this.board.buttonsState.setPressed(index + 1, pressed);
+                    this.updateButtons();
+                };
                 pointerEvents.down.forEach(evid =>
-                    btn.addEventListener(evid, ev => {
-                        // button.setPressed(true);
-                        svg.fill(
-                            this.buttons[index],
-                            this.props.theme.buttonDown,
-                        );
-                    }),
+                    btn.addEventListener(evid, () => set(true)),
                 );
-                btn.addEventListener(pointerEvents.leave, ev => {
-                    // button.setPressed(false);
-                    svg.fill(
-                        this.buttons[index],
-                        this.props.theme.buttonUps[index],
-                    );
-                });
-                btn.addEventListener(pointerEvents.up, ev => {
-                    // button.setPressed(false);
-                    svg.fill(
-                        this.buttons[index],
-                        this.props.theme.buttonUps[index],
-                    );
-                });
+                btn.addEventListener(pointerEvents.leave, () => set(false));
+                btn.addEventListener(pointerEvents.up, () => set(false));
                 accessibility.enableKeyboardInteraction(
                     btn,
-                    () => {
-                        // keydown
-                        // button.setPressed(true);
-                        svg.fill(
-                            this.buttons[index],
-                            this.props.theme.buttonDown,
-                        );
-                    },
-                    () => {
-                        // keyup
-                        // button.setPressed(false);
-                        svg.fill(
-                            this.buttons[index],
-                            this.props.theme.buttonUps[index],
-                        );
-                    },
+                    () => set(true),
+                    () => set(false),
                 );
             });
         }

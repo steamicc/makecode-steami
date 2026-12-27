@@ -1,0 +1,23 @@
+{
+  "buttons.button": "Un bouton, à comparer avec celui qui a été appuyé.",
+  "buttons.button|param|button": "le bouton",
+  "buttons.check": "Indique si un bouton est appuyé maintenant, ou s'il a été appuyé ou relâché depuis la dernière fois que ce bloc l'a demandé.",
+  "buttons.check|param|button": "le bouton",
+  "buttons.check|param|state": "ce qu'il faut vérifier",
+  "buttons.onEvent": "Exécute des blocs chaque fois qu'un bouton est appuyé ou relâché.",
+  "buttons.onEvent|param|button": "le bouton",
+  "buttons.onEvent|param|event": "ce que fait le bouton",
+  "buttons.pressedWithin": "Attend l'appui sur un bouton et donne ce bouton. Donne 0 si personne n'a appuyé à temps.",
+  "buttons.pressedWithin|param|ms": "l'attente la plus longue, en millisecondes, par exemple : 5000",
+  "buttons.presses": "Le nombre d'appuis sur un bouton depuis la dernière fois que ce bloc les a comptés.",
+  "buttons.presses|param|button": "le bouton",
+  "buttons.waitForPress": "Attend l'appui sur un bouton, quel qu'il soit.",
+  "leds.setLed": "Allume ou éteint une couleur de la LED. Les deux autres ne changent pas.",
+  "leds.setLedRGB": "Donne une couleur à la LED. Le jaune, le magenta, le cyan et le blanc mélangent le rouge, le vert et le bleu.",
+  "leds.setLedRGBOff": "Éteint la LED, toutes ses couleurs.",
+  "leds.setLedRGB|param|color": "la couleur",
+  "leds.setLed|param|color": "la couleur",
+  "leds.setLed|param|on": "vrai pour l'allumer",
+  "leds.toggleLed": "Allume une couleur de la LED si elle est éteinte, l'éteint si elle est allumée.",
+  "leds.toggleLed|param|color": "la couleur"
+}

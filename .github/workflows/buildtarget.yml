@@ -45,6 +45,8 @@ jobs:
                   CHROME_BIN: chromium-browser
                   DISPLAY: :99.0
                   CI: true
+            - name: Check the French texts
+              run: .github/scripts/check-french.cjs
     notify:
         name: Notify failed build
         needs: [build]

@@ -10,7 +10,8 @@ projects/
 packaged
 /static/
 gh-pages
-_locales
+**/_locales/*
+!**/_locales/fr
 package-lock.json
 .vscode/ipch
 *.DS_STORE

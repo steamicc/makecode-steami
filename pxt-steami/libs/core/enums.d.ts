@@ -47,23 +47,71 @@
     }
 
 
-    declare const enum AllColors {
-    //% block="Red" color=#ff0000
+    declare const enum LedColor {
+    //% block="red"
     Red = 0,
-    //% block="Green" color=#00ff00
+    //% block="green"
     Green = 1,
-    //% block="Blue" color=#0000ff
+    //% block="blue"
     Blue = 2,
-    //% block="Yellow" color=#ffff00
+    }
+
+
+    declare const enum AllColors {
+    //% block="red" color=#ff0000
+    Red = 0,
+    //% block="green" color=#00ff00
+    Green = 1,
+    //% block="blue" color=#0000ff
+    Blue = 2,
+    //% block="yellow" color=#ffff00
     Yellow = 3,
-    //% block="Magenta" color=#ff00ff
+    //% block="magenta" color=#ff00ff
     Magenta = 4,
-    //% block="Cyan" color=#00ffff
+    //% block="cyan" color=#00ffff
     Cyan = 5,
-    //% block="White" color=#ffffff
+    //% block="white" color=#ffffff
     White = 6,
     }
 declare namespace leds {
+}
+
+
+    declare const enum BoardButton {
+    //% block="A"
+    A = 1,
+    //% block="B"
+    B = 2,
+    //% block="MENU"
+    Menu = 3,
+    //% block="up"
+    Up = 4,
+    //% block="down"
+    Down = 5,
+    //% block="left"
+    Left = 6,
+    //% block="right"
+    Right = 7,
+    }
+
+
+    declare const enum ButtonState {
+    //% block="is pressed"
+    IsPressed = 0,
+    //% block="was pressed"
+    WasPressed = 1,
+    //% block="was released"
+    WasReleased = 2,
+    }
+
+
+    declare const enum ButtonEvent {
+    //% block="pressed"
+    Pressed = 1,  // DEVICE_BUTTON_EVT_DOWN
+    //% block="released"
+    Released = 2,  // DEVICE_BUTTON_EVT_UP
+    }
+declare namespace buttons {
 }
 
 // Auto-generated. Do not edit. Really.

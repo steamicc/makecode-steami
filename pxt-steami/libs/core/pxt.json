@@ -52,10 +52,16 @@
         "forever.ts",
         "usb.cpp",
         "leds.cpp",
-        "config.ts"
+        "buttons.cpp",
+        "config.ts",
+        "_locales/fr/core-strings.json",
+        "_locales/fr/core-jsdoc-strings.json"
     ],
 
     "dependencies": {},
+    "codal": {
+        "libraries": ["steamicc/arduino-steami-lib#v0.102.0"]
+    },
     "testFiles": [],
 
     "dalDTS": {
