@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const translated = ['leds', 'buttons', 'screen', 'music', 'sensors', 'pads', 'usbFile', 'steami'];
+const translated = ['leds', 'buttons', 'screen', 'music', 'sensors', 'pads', 'usbFile', 'steami', 'console'];
 const libs = path.join(__dirname, '../../pxt-steami/libs');
 const parameters = text =>
     (text.match(/[%$]\w+(=\w+)?/g) || []).sort().join(' ');
