@@ -12,7 +12,7 @@ jobs:
       pull-requests: write
     steps:
     - name: 'Auto-assign issue'
-      uses: pozil/auto-assign-issue@v1
+      uses: pozil/auto-assign-issue@v4.1.0
       with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           assignees: nedseb:5,jnthbdn:5,Charly-sketch:4,Man-BAL:2
