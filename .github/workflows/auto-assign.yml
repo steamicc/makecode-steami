@@ -15,6 +15,6 @@ jobs:
       uses: pozil/auto-assign-issue@v4.1.0
       with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          assignees: nedseb:5,jnthbdn:5,Charly-sketch:4,Man-BAL:2
-          numOfAssignee: 2
+          assignees: nedseb:5,Man-BAL:2
+          numOfAssignee: 1
           allowSelfAssign: false
