@@ -55,4 +55,7 @@ jobs:
             - name: Release
               env:
                 GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
-              run: npx semantic-release
+              # without the commit hooks, which are for the commits written by hand
+              run: |
+                  git config --unset core.hooksPath
+                  npx semantic-release
