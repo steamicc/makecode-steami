@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.13.0](https://github.com/steamicc/makecode-steami/compare/v1.12.0...v1.13.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the blocks of the pads, the USB file and the board ([#53](https://github.com/steamicc/makecode-steami/issues/53)) ([ccd9d14](https://github.com/steamicc/makecode-steami/commit/ccd9d14e4271e36378fbcf63f0eda0cec1359b47))
+
 # [1.12.0](https://github.com/steamicc/makecode-steami/compare/v1.11.0...v1.12.0) (2026-12-27)
 
 
