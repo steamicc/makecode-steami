@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.1](https://github.com/steamicc/makecode-steami/compare/v1.8.0...v1.8.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* :bug: put the faces of the screen near the top of their drawer ([#48](https://github.com/steamicc/makecode-steami/issues/48)) ([fb09592](https://github.com/steamicc/makecode-steami/commit/fb095920b5c8bf34786e5afdfbfabfdb28af62b8))
+
 # [1.8.0](https://github.com/steamicc/makecode-steami/compare/v1.7.0...v1.8.0) (2026-12-27)
 
 
