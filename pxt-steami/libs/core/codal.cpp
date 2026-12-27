@@ -1,5 +1,6 @@
 #include "pxt.h"
 #include "LowLevelTimer.h"
+#include "STeaMi.h"
 using namespace codal;
 
 void cpu_clock_init(void);
@@ -48,7 +49,12 @@ __attribute__((section(".binmeta"))) __attribute__((used)) const uint32_t pxt_bi
 };
 
 Event lastEvent;
-MessageBus devMessageBus;
+
+// The only object of the board. It owns the message bus and the clock of the program, and the pins
+// and the buses that arduino-steami-lib uses. With a second message bus, a fiber that sleeps never
+// wakes up: https://github.com/steamicc/makecode-steami/issues/19
+static codal::STeaMi steamiDevice;
+MessageBus &devMessageBus = steamiDevice.messageBus;
 codal::CodalDevice device;
 
 struct FreeList {
@@ -71,18 +77,8 @@ static void initCodal() {
 
     commInit();
 
-    // Bring up fiber scheduler.
-    scheduler_init(devMessageBus);
-
-    // We probably don't need that - components are initialized when one obtains
-    // the reference to it.
-    // devMessageBus.listen(DEVICE_ID_MESSAGE_BUS_LISTENER, DEVICE_EVT_ANY, this,
-    // &CircuitPlayground::onListenerRegisteredEvent);
-
-    for (int i = 0; i < DEVICE_COMPONENT_COUNT; i++) {
-        if (CodalComponent::components[i])
-            CodalComponent::components[i]->init();
-    }
+    // Starts the fiber scheduler on devMessageBus, then the components.
+    steamiDevice.init();
 
     usb_init();
 
@@ -255,8 +251,7 @@ LowLevelTimer *getJACDACTimer() {
     }
     return jacdacTimer;
 }
-void initSystemTimer() {
-    new CODAL_TIMER(*allocateTimer());
-}
+// steamiDevice already made the clock of the system, on TIM2.
+void initSystemTimer() {}
 
 } // namespace pxt

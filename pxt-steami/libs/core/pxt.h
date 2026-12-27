@@ -67,8 +67,7 @@ extern USBHIDJoystick joystick;
 
 // Utility functions
 extern Event lastEvent;
-extern CODAL_TIMER devTimer;
-extern MessageBus devMessageBus;
+extern MessageBus &devMessageBus;
 extern codal::CodalDevice device;
 
 void set_usb_strings(const char *uf2_info);

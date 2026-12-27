@@ -350,25 +350,100 @@ declare namespace control {
 
 
 
-    //% block="leds" weight=100 color=#4287f5 icon=""
+    //% weight=100 color=#4287f5 icon="\uf0eb"
+    //% block="LED"
 declare namespace leds {
 
     /**
-     * @brief Set LED RGB off
+     * Turn on or off one colour of the LED. The two others do not change.
+     * @param color the colour
+     * @param on true to turn it on
      */
-    //% block="set led RGB off" weight=80 group="LED RGB"
-    //% help=leds/leds_setLedRGBOff
-    //% blockId="leds_setLedRGBOff" blockGap=8 shim=leds::setLedRGBOff
-    function setLedRGBOff(): void;
+    //% blockId=leds_set_led block="turn the %color LED %on"
+    //% on.shadow="toggleOnOff" on.defl="true"
+    //% help=leds weight=100 blockGap=8 on.defl=1 shim=leds::setLed
+    function setLed(color: LedColor, on?: boolean): void;
 
     /**
-     * @brief Set LED RGB to color
-     * @param color Color to set
+     * Turn on one colour of the LED if it is off, or turn it off if it is on.
+     * @param color the colour
      */
-    //% block="set led RGB to %color" weight=80 group="LED RGB"
-    //% help=leds/leds_setLedRGB
-    //% blockId="leds_setLedRGB" blockGap=8 shim=leds::setLedRGB
+    //% blockId=leds_toggle_led block="toggle the %color LED"
+    //% help=leds weight=95 blockGap=8 shim=leds::toggleLed
+    function toggleLed(color: LedColor): void;
+
+    /**
+     * Give one colour to the LED. Yellow, magenta, cyan and white mix red, green and blue.
+     * @param color the colour
+     */
+    //% blockId=leds_setLedRGB block="set the LED to %color"
+    //% help=leds weight=90 blockGap=8 shim=leds::setLedRGB
     function setLedRGB(color: AllColors): void;
+
+    /**
+     * Turn off the LED, all its colours.
+     */
+    //% blockId=leds_setLedRGBOff block="turn off the LED"
+    //% help=leds weight=85 shim=leds::setLedRGBOff
+    function setLedRGBOff(): void;
+}
+
+
+
+    //% weight=99 color=#d6426f icon="\uf11b"
+    //% block="Buttons"
+declare namespace buttons {
+
+    /**
+     * Run code each time a button is pressed or released.
+     * @param button the button
+     * @param event what the button does
+     */
+    //% blockId=buttons_on_event block="on button %button %event"
+    //% help=buttons weight=100 blockGap=8 shim=buttons::onEvent
+    function onEvent(button: BoardButton, event: ButtonEvent, body: () => void): void;
+
+    /**
+     * Tell if a button is pressed now, or if it was pressed or released since the last time this block
+     * asked.
+     * @param button the button
+     * @param state what to check
+     */
+    //% blockId=buttons_check block="button %button %state"
+    //% help=buttons weight=95 blockGap=8 shim=buttons::check
+    function check(button: BoardButton, state: ButtonState): boolean;
+
+    /**
+     * The number of presses on a button since the last time this block counted them.
+     * @param button the button
+     */
+    //% blockId=buttons_presses block="presses on button %button"
+    //% help=buttons weight=90 shim=buttons::presses
+    function presses(button: BoardButton): int32;
+
+    /**
+     * Wait until a button is pressed, whichever it is.
+     */
+    //% blockId=buttons_wait block="wait for a button press"
+    //% async help=buttons weight=85 blockGap=8 shim=buttons::waitForPress
+    function waitForPress(): void;
+
+    /**
+     * Wait until a button is pressed, and give this button. Give 0 when nobody pressed in time.
+     * @param ms the longest wait, in milliseconds, eg: 5000
+     */
+    //% blockId=buttons_pressed_within block="button pressed within %ms ms"
+    //% ms.shadow="timePicker"
+    //% async help=buttons weight=80 blockGap=8 ms.defl=5000 shim=buttons::pressedWithin
+    function pressedWithin(ms?: int32): int32;
+
+    /**
+     * A button, to compare with the one that was pressed.
+     * @param button the button
+     */
+    //% blockId=buttons_button block="button %button"
+    //% help=buttons weight=75 shim=buttons::button
+    function button(button: BoardButton): int32;
 }
 
 // Auto-generated. Do not edit. Really.
