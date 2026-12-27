@@ -1,5 +1,6 @@
 #include "pxt.h"
 #include "STM32LowLevelTimer.h"
+#include "STeaMi.h"
 #include "Accelerometer.h"
 
 namespace pxt {
@@ -187,18 +188,21 @@ void deepSleep() {
 #endif
 }
 
-void platformSendSerial(const char *data, int len) {
-    /*
-    if (!serial) {
-        serial = new codal::_mbed::Serial(USBTX, NC);
-        serial->baud(9600);
-    }
-    serial->send((uint8_t*)data, len);
-    */
+// The serial port of the interface chip (DAPLink), at 115200 baud: console.log writes there, and
+// the report of a fault too.
+static void platformSendSerial(const char *data, int len) {
+    for (int i = 0; i < len; i++)
+        codal::default_device_instance->serial.putc(data[i]);
 }
 
 void platform_init() {
     initRandomSeed();
+
+    codal::STM32Serial &serial = codal::default_device_instance->serial;
+    // The interrupt of the port stores what it receives, even if nobody reads: allocate the buffer
+    // before the port opens.
+    serial.setRxBufferSize(64);
+    serial.init(115200);
     setSendToUART(platformSendSerial);
 
     // make sure sound doesn't draw power before enabled
