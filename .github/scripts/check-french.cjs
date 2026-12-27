@@ -33,8 +33,6 @@ for (const lib of fs.readdirSync(libs)) {
                     `${lib}/${file}: ${key} does not have the parameters of "${en[key]}"`,
                 );
         }
-        // The descriptions of the screen blocks are still in English.
-        const description = file.includes('-jsdoc-');
         for (const key of Object.keys(en))
             if (translated.includes(key.split(/[.|]/)[0]) && !(key in fr))
                 fail(`${lib}/${file}: ${key} is not translated`);
