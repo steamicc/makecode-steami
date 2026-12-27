@@ -45,6 +45,8 @@ jobs:
                   CHROME_BIN: chromium-browser
                   DISPLAY: :99.0
                   CI: true
+            - name: Test the download over USB
+              run: make test-usb
             - name: Check the French texts
               run: .github/scripts/check-french.cjs
             - name: Check the screen of the simulator

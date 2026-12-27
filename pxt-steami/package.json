@@ -43,6 +43,7 @@
         "@types/react": "16.4.7",
         "@types/react-dom": "16.0.3",
         "@types/web-bluetooth": "0.0.4",
+        "esbuild": "0.25.12",
         "less": "3.13.1",
         "react": "16.8.3",
         "react-dom": "16.11.0",
@@ -50,7 +51,8 @@
         "typescript": "4.8.3"
     },
     "dependencies": {
-        "dapjs": "^2.3.0",
+        "@steamicc/board-connection": "0.17.0",
+        "dapjs": "2.3.0",
         "pxt-common-packages": "14.2.1",
         "pxt-core": "13.3.3",
         "pxt-jacdac": "github:steamicc/pxt-jacdac#4f3a829ee653520248409f9d51de266a2836e37d"
