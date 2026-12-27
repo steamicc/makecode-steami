@@ -55,6 +55,8 @@
         "buttons.cpp",
         "music.cpp",
         "music.ts",
+        "sensors.cpp",
+        "sensors.ts",
         "screenops.h",
         "screen.cpp",
         "screen.ts",
@@ -65,7 +67,7 @@
 
     "dependencies": {},
     "codal": {
-        "libraries": ["steamicc/arduino-steami-lib#v0.103.0"]
+        "libraries": ["steamicc/arduino-steami-lib#v0.104.0"]
     },
     "testFiles": [],
 
