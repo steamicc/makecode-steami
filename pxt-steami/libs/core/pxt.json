@@ -61,6 +61,7 @@
         "board.ts",
         "screenops.h",
         "screen.cpp",
+        "pictures.jres",
         "screen.ts",
         "config.ts",
         "_locales/fr/core-strings.json",
