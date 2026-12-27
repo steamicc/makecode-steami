@@ -119,11 +119,11 @@ namespace pxsim {
 
 namespace pxsim.radio {
     export function _begin(): void {
-        getResume()(true);
+        answerSoon()(true);
     }
 
     export function _send(kind: number, name: string, value: number, text: string): void {
-        const done = getResume();
+        const done = answerSoon();
         const body = kind === 1 ? '' + value : text;
         boardRadio().write(name ? `${name} = ${body}` : body);
         // As slow as the board.
@@ -131,7 +131,7 @@ namespace pxsim.radio {
     }
 
     export function _receive(): void {
-        const done = getResume();
+        const done = answerSoon();
         const radio = boardRadio();
         radio.show();
         const next = radio.queue.shift();
@@ -149,7 +149,7 @@ namespace pxsim.radio {
     }
 
     export function _advertise(what: number, as: string, value: number, text: string): void {
-        const done = getResume();
+        const done = answerSoon();
         const name = as || 'STeaMi-0000';
         const refused = (what === 1 && Math.abs(Math.round(value)) > 32767) || (what === 2 && name.length + text.length > 26);
         if (!refused) boardRadio().write(`📢 ${name}${what === 1 ? ' : ' + Math.round(value) : what === 2 ? ' : ' + text : ''}`);
@@ -157,14 +157,14 @@ namespace pxsim.radio {
     }
 
     export function _set(what: number, value: number): void {
-        const done = getResume();
+        const done = answerSoon();
         if (what === 2) boardRadio().write('');
         if (what === 3) boardRadio().listening = value !== 0;
         done(undefined);
     }
 
     export function _about(what: number, name: string): void {
-        const done = getResume();
+        const done = answerSoon();
         const radio = boardRadio();
         radio.show();
         radio.showSignal();
@@ -175,7 +175,7 @@ namespace pxsim.radio {
     }
 
     export function _text(what: number, name: string): void {
-        const done = getResume();
+        const done = answerSoon();
         const radio = boardRadio();
         if (what === 0) return done('STeaMi-0000');
         radio.show();
@@ -184,7 +184,7 @@ namespace pxsim.radio {
     }
 
     export function _devices(prefix: string): void {
-        const done = getResume();
+        const done = answerSoon();
         boardRadio().showSignal();
         done(BoardRadioState.OTHER);
     }
