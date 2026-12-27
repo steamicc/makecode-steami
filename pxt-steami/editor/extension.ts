@@ -22,6 +22,14 @@ function allowMessageSimulators() {
 }
 
 /**
+ * A static site has no translation service: the tour in French is a page of its own.
+ */
+function chooseTour() {
+    if (/^fr/i.test(pxt.Util.userLanguage()))
+        pxt.appTarget.appTheme.tours = { editor: '/tours/editor-tour-fr' };
+}
+
+/**
  * The translation service of MakeCode does not know this editor: it gives no text for the simulator.
  * Add those of the site each time that the simulator starts.
  */
@@ -105,6 +113,7 @@ pxt.editor.initExtensionsAsync = function (
             return (al * bl + (((ah * bl + al * bh) << 16) >>> 0)) | 0;
         };
 
+    chooseTour();
     allowMessageSimulators();
     const texts = loadSimulatorTexts();
 

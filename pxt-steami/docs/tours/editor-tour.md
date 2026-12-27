@@ -1,7 +1,7 @@
 # Editor Tour
 
 -   title: Editor tour
--   description: This tour shows the user around the micro:bit editor, pointing out the toolbox, workspace, simulator, share button, and download button.
+-   description: This tour shows the user around the STeaMi editor, pointing out the toolbox, workspace, simulator, share button, and download button.
 
 ## Welcome
 
@@ -10,10 +10,10 @@
 -   highlight: nothing
 -   location: center
 
-## Micro:bit Simulator
+## STeaMi Simulator
 
--   title: Micro:bit Simulator
--   description: See what your code looks like running on a micro:bit!
+-   title: STeaMi Simulator
+-   description: See what your code looks like running on a STeaMi board!
 -   highlight: simulator
 -   location: right
 
@@ -55,7 +55,7 @@
 ## Download
 
 -   title: Download
--   description: Download your program onto the micro:bit.
+-   description: Download your program onto the STeaMi board.
 -   highlight: download
 -   location: above
 
