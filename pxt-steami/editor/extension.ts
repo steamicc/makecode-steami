@@ -21,6 +21,28 @@ function allowMessageSimulators() {
         );
 }
 
+/**
+ * The translation service of MakeCode does not know this editor: it gives no text for the simulator.
+ * Add those of the site each time that the simulator starts.
+ */
+async function loadSimulatorTexts() {
+    const code = pxt.Util.normalizeLanguageCode(pxt.Util.userLanguage())[0];
+    if (/^en/.test(code)) return;
+    try {
+        const texts = await pxt.Util.httpGetJsonAsync(
+            `${pxt.webConfig.commitCdnUrl}locales/${code}/sim-strings.json`,
+        );
+        const driver = (window as any).pxsim.SimulatorDriver.prototype;
+        const run = driver.run;
+        driver.run = function (js: string, options: any = {}) {
+            const localizedStrings = { ...texts, ...options.localizedStrings };
+            return run.call(this, js, { ...options, localizedStrings });
+        };
+    } catch (e) {
+        pxt.debug(`no simulator texts in ${code}`);
+    }
+}
+
 pxt.editor.initExtensionsAsync = function (
     opts: pxt.editor.ExtensionOptions,
 ): Promise<pxt.editor.ExtensionResult> {
@@ -84,6 +106,7 @@ pxt.editor.initExtensionsAsync = function (
         };
 
     allowMessageSimulators();
+    const texts = loadSimulatorTexts();
 
     const res: pxt.editor.ExtensionResult = {
         hexFileImporters: [],
@@ -167,5 +190,5 @@ pxt.editor.initExtensionsAsync = function (
     // res.blocklyPatch = patch.patchBlocks;
     // res.renderBrowserDownloadInstructions = dialogs.renderBrowserDownloadInstructions;
     // res.renderUsbPairDialog = dialogs.renderUsbPairDialog;
-    return Promise.resolve<pxt.editor.ExtensionResult>(res);
+    return texts.then(() => res);
 };
