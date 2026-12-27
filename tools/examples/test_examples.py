@@ -20,6 +20,22 @@ class Translate(unittest.TestCase):
         self.assertIn('let code = [buttons.button(BoardButton.Up), buttons.button(BoardButton.A)]', got)
         self.assertIn('if (pressed == code[0])', got)
 
+    def test_the_remainder_is_never_negative(self):
+        self.assertIn('(x - 1 + 5) % 5', translate('x = 0\nx = (x - 1) % 5\nprint(x)\n'))
+        self.assertIn('((a - b) % 3 + 3) % 3', translate('a = 1\nb = 2\nprint((a - b) % 3)\n'))
+        self.assertIn('x = (x + 1) % 5', translate('x = 0\nx = (x + 1) % 5\nprint(x)\n'))
+
+    def test_a_division_rounds_down(self):
+        self.assertIn('Math.idiv(7, 2)', translate('print(7 // 2)\n'))
+        self.assertIn('Math.floor(a / 2)', translate('a = -3\nprint(a // 2)\n'))
+
+    def test_a_value_chosen_by_a_condition_becomes_if_else(self):
+        got = translate("a = 1\nb = 'x' if a > 0 else 'y'\nprint(b)\n")
+        self.assertIn('if (a > 0) {\n    b = "x"\n} else {\n    b = "y"\n}', got)
+
+    def test_bits_become_divisions(self):
+        self.assertIn('Math.idiv(a, 2 ** b) % 2', translate('a = 5\nb = 1\nprint((a >> b) & 1)\n'))
+
     def test_what_has_no_block_is_refused(self):
         with self.assertRaises(Unsupported):
             translate('import asyncio\n')

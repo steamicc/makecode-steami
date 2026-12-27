@@ -39,7 +39,7 @@ POSITIONS = {'screen_up': 'ScreenUp', 'screen_down': 'ScreenDown', 'top_down': '
              'left_down': 'LeftDown', 'right_down': 'RightDown', 'moving': 'Moving'}
 PLACES = {'CENTER': 'Center', 'N': 'Top', 'S': 'Bottom', 'E': 'Right', 'W': 'Left', 'NE': 'TopRight', 'NW': 'TopLeft', 'SE': 'BottomRight', 'SW': 'BottomLeft'}
 BUTTONS = {'A': 'A', 'B': 'B', 'MENU': 'Menu', 'UP': 'Up', 'DOWN': 'Down', 'LEFT': 'Left', 'RIGHT': 'Right'}
-MATH = {'fabs': 'abs', 'sqrt': 'sqrt', 'cos': 'cos', 'sin': 'sin', 'tan': 'tan', 'atan2': 'atan2', 'log': 'log', 'exp': 'exp', 'floor': 'floor', 'ceil': 'ceil', 'pow': 'pow', 'atan': 'atan', 'acos': 'acos', 'asin': 'asin'}
+MATH = {'fabs': 'abs', 'sqrt': 'sqrt', 'cos': 'cos', 'sin': 'sin', 'tan': 'tan', 'atan2': 'atan2', 'log': 'naturalLog', 'exp': 'exp', 'floor': 'floor', 'ceil': 'ceil', 'pow': 'pow', 'atan': 'atan', 'acos': 'acos', 'asin': 'asin'}
 CLASSES = {c for c, _ in SENSOR} | {'Screen', 'Buttons', 'Led', 'Radio', 'Gesture'}
 COLORS = {'BLACK': '0x000000', 'DARK': '0x666666', 'GRAY': '0x999999', 'LIGHT': '0xbbbbbb', 'WHITE': '0xffffff', 'GREEN': '0x77ff77',
           'RED': '0xff5555', 'BLUE': '0x5555ff', 'YELLOW': '0xffff55'}
@@ -147,7 +147,7 @@ class Translator:
         if v is None: no('None')
         if isinstance(v, bool): return str(v).lower(), B
         if isinstance(v, str):
-            return json.dumps(v, ensure_ascii=False), S
+            return 'extras.newLine()' if v == '\n' else json.dumps(v, ensure_ascii=False), S
         return (repr(v), N) if v >= 0 else (repr(v), N, 15)
     def x_Name(self, n):
         if n.id in self.colors: return f'screen.color({COLORS[n.id]})', N
@@ -188,15 +188,81 @@ class Translator:
                 if kind(n.left) != S and kind(n.right) != S: la = self.s(n.left)
                 return f'{la} + {lb}', S, 11
             return f'{self.p(n.left, 11)} + {self.p(n.right, 12)}', a if a == b else N, 11
-        op = {ast.Sub: ('-', 11), ast.Mult: ('*', 12), ast.Div: ('/', 12), ast.Mod: ('%', 12), ast.BitAnd: ('&', 7), ast.BitOr: ('|', 6), ast.BitXor: ('^', 6), ast.LShift: ('<<', 10), ast.RShift: ('>>', 10)}.get(type(n.op))
+        op = {ast.Sub: ('-', 11), ast.Mult: ('*', 12), ast.Div: ('/', 12), ast.Mod: ('%', 12)}.get(type(n.op))
         if a == S and op: no('texte ' + op[0])
         if isinstance(n.op, ast.Mult) and isinstance(n.left, ast.List):
             if not isinstance(n.right, ast.Constant) or len(n.left.elts) != 1 or n.right.value > 64: no('liste répétée')
             t = self.t(n.left.elts[0]); return '[' + ', '.join([self.e(n.left.elts[0])] * n.right.value) + ']', t + '[]'
+        if isinstance(n.op, (ast.RShift, ast.LShift, ast.BitAnd, ast.BitOr, ast.BitXor)): return self.expr(self.bits(n))
+        # Python rounds down and its remainder is never negative; JavaScript rounds towards zero.
+        if isinstance(n.op, ast.FloorDiv) and not (self.positive(n.left) and self.positive(n.right)): return f'Math.floor({self.p(n.left, 12)} / {self.p(n.right, 13)})', N
+        if isinstance(n.op, ast.Mod) and not self.positive(n.left): return self.remainder(n), N, 12
         if isinstance(n.op, ast.FloorDiv): return f'Math.idiv({self.e(n.left)}, {self.e(n.right)})', N
         if isinstance(n.op, ast.Pow): return f'{self.p(n.left, 16)} ** {self.p(n.right, 15)}', N, 14
         if not op: no(type(n.op).__name__)
         return f'{self.p(n.left, op[1])} {op[0]} {self.p(n.right, op[1] + 1)}', N, op[1]
+    def bits(self, n):
+        """The same without the operations on bits, which have no block: powers of 2."""
+        if not isinstance(n, ast.BinOp): return n
+        power = lambda x: ast.Constant(2 ** x.value) if isinstance(x, ast.Constant) else ast.BinOp(ast.Constant(2), ast.Pow(), x)
+        if isinstance(n.op, ast.RShift): return ast.BinOp(n.left, ast.FloorDiv(), power(n.right))
+        if isinstance(n.op, ast.LShift): return ast.BinOp(n.left, ast.Mult(), power(n.right))
+        if isinstance(n.op, ast.BitAnd) and isinstance(n.right, ast.Constant) and n.right.value & (n.right.value + 1) == 0:
+            return ast.BinOp(n.left, ast.Mod(), ast.Constant(n.right.value + 1))
+        if isinstance(n.op, (ast.BitAnd, ast.BitOr, ast.BitXor)): no('opération sur les bits')
+        return n
+    def remainder(self, n):
+        by, most = self.p(n.right, 12), n.right.value if isinstance(n.right, ast.Constant) else 1
+        l = n.left
+        if isinstance(l, ast.BinOp) and isinstance(l.op, ast.Sub) and self.positive(l.left) and isinstance(l.right, ast.Constant) and 0 <= l.right.value <= most:
+            return f'({self.e(l)} + {by}) % {self.p(n.right, 13)}'
+        return f'({self.p(l, 12)} % {self.p(n.right, 13)} + {by}) % {self.p(n.right, 13)}'
+    def positive(self, n, seen=()):
+        """True when the number, or every number of the list, is surely not negative."""
+        ok = lambda x: self.positive(x, seen)
+        if isinstance(n, ast.Constant): return isinstance(n.value, (int, float)) and n.value >= 0
+        if isinstance(n, ast.List): return all(map(ok, n.elts))
+        if isinstance(n, ast.Attribute): return n.attr in ('width', 'height')
+        if isinstance(n, ast.ListComp): return ok(n.elt)
+        if isinstance(n, ast.Subscript): return ok(n.value)
+        if isinstance(n, ast.IfExp): return ok(n.body) and ok(n.orelse)
+        if isinstance(n, ast.BinOp):
+            if isinstance(n.op, ast.Mod): return ok(n.right)
+            if isinstance(n.op, ast.Pow): return ok(n.left)
+            return isinstance(n.op, (ast.Add, ast.Mult, ast.Div, ast.FloorDiv)) and ok(n.left) and ok(n.right)
+        if isinstance(n, ast.Call):
+            f = ast.unparse(n.func).split('.')[-1]
+            if f in ('len', 'abs', 'fabs', 'ticks_ms', 'ticks_us', 'ticks_diff', 'ord'): return True
+            return f in ('int', 'round', 'range', 'randint', 'choice', 'list', 'min') and bool(n.args) and all(map(ok, n.args))
+        if not isinstance(n, ast.Name): return False
+        if n.id in seen: return True
+        seen = (*seen, n.id)
+        given = self.given(n.id)
+        return bool(given) and all(self.positive(x, seen) for x in given)
+    def given(self, name):
+        """Everything that the program puts in the variables of this name."""
+        out, unknown = [], ast.Name('?')
+        for x in ast.walk(self.tree):
+            if isinstance(x, ast.Assign):
+                for g in x.targets:
+                    if isinstance(g, ast.Tuple) and any(isinstance(e, ast.Name) and e.id == name for e in g.elts):
+                        out += [v for e, v in zip(g.elts, x.value.elts) if isinstance(e, ast.Name) and e.id == name] if isinstance(x.value, ast.Tuple) else [unknown]
+                    while isinstance(g, ast.Subscript): g = g.value
+                    if isinstance(g, ast.Name) and g.id == name: out.append(x.value)
+            elif isinstance(x, ast.AugAssign):
+                g = x.target
+                while isinstance(g, ast.Subscript): g = g.value
+                if isinstance(g, ast.Name) and g.id == name: out.append(ast.BinOp(x.target, x.op, x.value))
+            elif isinstance(x, (ast.For, ast.comprehension)):
+                if any(isinstance(e, ast.Name) and e.id == name for e in ast.walk(x.target)): out.append(x.iter if isinstance(x.target, ast.Name) else unknown)
+            elif isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in ('append', 'insert', 'extend') and ast.unparse(x.func.value) == name:
+                out.append(x.args[-1])
+            elif isinstance(x, ast.FunctionDef):
+                for i, a in enumerate(x.args.args):
+                    if a.arg != name: continue
+                    for c in ast.walk(self.tree):
+                        if isinstance(c, ast.Call) and ast.unparse(c.func) == x.name: out.append(c.args[i] if i < len(c.args) else unknown)
+        return out
     def x_BoolOp(self, n):
         o, l = ('&&', 5) if isinstance(n.op, ast.And) else ('||', 4)
         return f' {o} '.join(self.p(v, l + 1) for v in n.values), B, l
@@ -217,6 +283,9 @@ class Translator:
             return ('' if o == '!=' else '!') + self.heard[a.id], 15
         if isinstance(a, ast.Name) and a.id in self.heard and o == '==' and self.final:
             return f'{self.heard[a.id]} && {self.e(a)} == {self.p(b, 9)}', 5
+        a, b = self.bits(a), self.bits(b)
+        if isinstance(a, ast.BinOp) and isinstance(a.op, ast.Mod) and isinstance(b, ast.Constant) and b.value == 0 and o in ('==', '!='):
+            return f'{self.p(a.left, 12)} % {self.p(a.right, 13)} {o} 0', 8
         for x, y in ((a, b), (b, a)):
             if self.t2(x) == 'button':
                 if isinstance(y, ast.Constant) and y.value is None: return f'{self.e(x)} {o} 0', 8
@@ -483,6 +552,9 @@ class Translator:
             if t and self.returns.get(self.scope) != t:
                 self.returns[self.scope] = t if self.scope not in self.returns else 'any'; self.changed = True
             return [pad + 'return ' + x]
+        if k == 'Assign' and isinstance(s.value, ast.IfExp):  # no block says a ? b : c
+            v = s.value
+            return self.stmt(ast.If(v.test, [ast.Assign(s.targets, v.body)], [ast.Assign(s.targets, v.orelse)]), ind)
         if k in ('Assign', 'AugAssign'): return self.assign(s, pad)
         if k == 'If':
             out, head = [], 'if'
@@ -506,7 +578,7 @@ class Translator:
     def radio_test(self, t): return None
     def condition(self, t):
         x, k, _ = self.expr(t)
-        if k == N: return f'{self.p(t, 9)} != 0'
+        if k == N: return self.compare(t, ast.NotEq(), ast.Constant(0))[0]
         if k in (S,) or (k or '').endswith('[]'): return f'{self.p(t, 18)}.length > 0'
         return x
     def assign(self, s, pad):

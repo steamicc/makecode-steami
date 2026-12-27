@@ -28,6 +28,17 @@ namespace Math {
     export function roundDecimals(value: number, decimals: number): number {
         return Math.roundWithPrecision(value, decimals);
     }
+
+    /**
+     * Give the natural logarithm of a number.
+     * @param value the number, more than 0, eg: 10
+     */
+    //% blockId=math_natural_log block="natural logarithm of $value"
+    //% value.defl=10
+    //% weight=1
+    export function naturalLog(value: number): number {
+        return Math.log(value);
+    }
 }
 
 enum TextCase {

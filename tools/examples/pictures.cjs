@@ -1,5 +1,6 @@
 // Runs every example in the simulator of the static site and takes its picture for the cards.
-// Usage: pictures.cjs <static folder>. Fails when a program does not compile, does not become blocks or stops.
+// Usage: pictures.cjs <static folder> [name of an example...]. Fails when a program does not compile, does not become
+// blocks (or only partly) or stops.
 const fs = require('fs');
 const http = require('http');
 const os = require('os');
@@ -34,7 +35,11 @@ async function start(code) {
         .filter(d => d.category === 1 && d.file && /main\.ts/.test(d.file.fileName))
         .map(d => d.messageText.messageText || d.messageText);
     if (errors.length) return errors;
-    if (!/<block/.test(((compileBlocks || {}).outfiles || {})['main.blocks'] || '')) return ['no blocks'];
+    const blocks = ((compileBlocks || {}).outfiles || {})['main.blocks'] || '';
+    if (!/<block/.test(blocks)) return ['no blocks'];
+    const doc = new DOMParser().parseFromString(blocks, 'text/xml');
+    const grey = [...doc.querySelectorAll('block[type^="typescript_"], shadow[type^="typescript_"]')];
+    if (grey.length) return grey.map(b => `no block for ${[...b.children].filter(c => c.tagName === 'field').map(c => c.textContent).join(' ')} ${b.querySelector('mutation')?.outerHTML || ''}`);
     document.body.innerHTML = '<div id="board" style="width:400px"></div>';
     await pxt.runner.simulateAsync(document.getElementById('board'), { code });
     return [];
@@ -44,7 +49,8 @@ async function start(code) {
     await new Promise(ready => server.listen(0, '127.0.0.1', ready));
     const base = `http://127.0.0.1:${server.address().port}`;
     fs.mkdirSync(pictures, { recursive: true });
-    const todo = fs.readdirSync(pages).filter(f => f.endsWith('.md'));
+    const asked = process.argv.slice(3);
+    const todo = fs.readdirSync(pages).filter(f => f.endsWith('.md') && (!asked.length || asked.includes(f.slice(0, -3))));
     const total = todo.length;
     const failed = [];
     const browser = await chromium.launch({ args: ['--mute-audio'] });

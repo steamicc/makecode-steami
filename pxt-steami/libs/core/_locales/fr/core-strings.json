@@ -124,6 +124,7 @@
   "Math._constant|block": "$MEMBER",
   "Math.constrain|block": "limiter %value|entre %low|et %high",
   "Math.map|block": "convertir %value|de l'intervalle %fromLow|à %fromHigh|vers l'intervalle %toLow|à %toHigh",
+  "Math.naturalLog|block": "logarithme népérien de $value",
   "Math.randomBoolean|block": "vrai ou faux au hasard",
   "Math.randomDecimal|block": "nombre décimal au hasard entre 0 et 1",
   "Math.randomRange|block": "nombre au hasard de %min|à %limit",
