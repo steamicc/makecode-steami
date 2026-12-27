@@ -13,6 +13,8 @@
         "newLine": "LF",
         "sourceMap": true,
         "jsx": "react",
-        "lib": ["dom", "dom.iterable", "scripthost", "es2017", "ES2018.Promise"]
+        "lib": ["dom", "dom.iterable", "scripthost", "es2017", "ES2018.Promise"],
+        "types": [],
+        "skipLibCheck": true
     }
 }

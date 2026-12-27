@@ -16,17 +16,11 @@ prepare:
 	git config core.hooksPath .hooks
 
 .PHONY: setup
-setup: deepclean $(PXT) $(PXT_INSTALL_LIBRARIES) build-pxt-core
+setup: deepclean $(PXT) $(PXT_INSTALL_LIBRARIES)
 	@echo "Setup makecode-steami"
 
 .PHONY : clean
 clean : ;@$(call _clean)
-
-.PHONY : clean-pxt-core
-clean-pxt-core : ;@$(call _clean_pxt_core)
-
-.PHONY : clean-pxt-common-packages
-clean-pxt-common-packages : ;@$(call _clean_pxt_common_packages)
 
 .PHONY : clean-local-certificates
 clean-local-certificates : ;@$(call _clean_pxt_steami_backend_certificates)
@@ -50,18 +44,6 @@ node_modules/.package-lock.json package-lock.json:
 $(PXT) : install-makecode-steami
 
 .NOTPARALLEL : $(PXT) setup
-
-# Build pxt cli
-pxt/built/target.json : pxt/node_modules/.package-lock.json
-	@echo "Build pxt core"
-	@$(call _build_pxt_core)
-
-.PHONY : build-pxt-core 
-build-pxt-core : install-pxt
-	@echo "Building pxt core ..."
-	$(call _build_pxt_core)
-	@echo "pxt core built"
-
 
 # Create build rule by aliasing pxt buildtarget command
 .PHONY : build

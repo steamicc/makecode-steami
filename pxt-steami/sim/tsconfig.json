@@ -9,7 +9,8 @@
         "newLine": "LF",
         "moduleResolution": "node",
         "sourceMap": false,
-        "lib": ["dom", "dom.iterable", "scripthost", "es2017"]
+        "lib": ["dom", "dom.iterable", "scripthost", "es2017"],
+        "types": []
     },
     "include": ["**/*", "state/*.ts", "visuals/*.ts", "../libs/*/sim/*"]
 }

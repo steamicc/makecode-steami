@@ -44,7 +44,7 @@ To get started with the STeaMi MakeCode editor:
 
 To run the MakeCode editor locally:
 
-1. Install Node.js and npm if they are not already installed.
+1. Install Node.js 24 or later and npm if they are not already installed.
 2. Clone this repository:
     ```bash
     git clone https://github.com/steamicc/makecode-steami
@@ -168,7 +168,8 @@ Please make sure to follow the coding guidelines and document your changes where
 ## License
 
 [GPL-3.0-or-later](LICENSE), with an [additional permission](LICENSE-EXCEPTION.md) to link with the
-software of STMicroelectronics under SLA0044 (Bluetooth and USB). `pxt` and `pxt-common-packages` come from Microsoft and keep their MIT license.
+software of STMicroelectronics under SLA0044 (Bluetooth and USB). `pxt-core` and
+`pxt-common-packages`, installed from npm, come from Microsoft and keep their MIT license.
 
 The code published before this change was under the MIT license: its notice stays in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 

@@ -20,7 +20,7 @@ jobs:
             id-token: write # to enable use of OIDC for npm provenance
         strategy:
             matrix:
-                node-version: [20.x]
+                node-version: [24.x]
         steps:
             - name: 'Generate token'
               id: generate_token

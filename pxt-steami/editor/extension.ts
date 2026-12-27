@@ -1,7 +1,7 @@
-/// <reference path="../../pxt/localtypings/pxtarget.d.ts" />
-/// <reference path="../../pxt/built/pxtcompiler.d.ts" />
-/// <reference path="../../pxt/built/pxtlib.d.ts" />
-/// <reference path="../../pxt/localtypings/pxteditor.d.ts" />
+/// <reference path="../node_modules/pxt-core/localtypings/pxtarget.d.ts" />
+/// <reference path="../node_modules/pxt-core/built/pxtcompiler.d.ts" />
+/// <reference path="../node_modules/pxt-core/built/pxtlib.d.ts" />
+/// <reference path="../node_modules/pxt-core/localtypings/pxteditor.d.ts" />
 
 //import * as dialogs from "./dialogs";
 import * as flash from './stm_dap_flash';

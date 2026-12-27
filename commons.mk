@@ -1,7 +1,7 @@
 define install_node_package
 	echo "Installing $1 ..."
 	cd $1 || exit
-	npm install --link
+	npm install
 
 endef
 
@@ -55,18 +55,6 @@ define _clean_pxt_steami
 
 endef
 
-define _clean_pxt_core
-	echo "Clean pxt-core build" 
-	$(call _remove_directory_if_exist,pxt/built)
-
-endef
-
-define _clean_pxt_common_packages
-	echo "Clean pxt-common-packages build" 
-	$(call _remove_directory_if_exist,pxt-common-packages/built)
-
-endef
-
 define _clean_pxt_steami_backend_certificates
 	echo "Clean pxt-steami-backend certificates ..." 
 	$(call _remove_file_if_exist,pxt-steami-backend/https/fastify.cert)
@@ -84,12 +72,10 @@ endef
 define _clean_all
 	$(call _clean_pxt_static_build)
 	$(call _clean_pxt_steami)
-	$(call _clean_pxt_common_packages)
-	$(call _clean_pxt_core)
 
 endef
 
-NODE_PACKAGES := pxt pxt-common-packages pxt-steami pxt-steami-backend .
+NODE_PACKAGES := pxt-steami pxt-steami-backend .
 
 define _deepclean_all_node_packages
 	$(foreach package,$(NODE_PACKAGES),$(call deepclean_node_package,$(package)))
