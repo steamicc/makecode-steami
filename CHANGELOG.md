@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.15.3](https://github.com/steamicc/makecode-steami/compare/v1.15.2...v1.15.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* :bug: download over USB with the connection of the wiki and of the Python editor ([#60](https://github.com/steamicc/makecode-steami/issues/60)) ([1b51df8](https://github.com/steamicc/makecode-steami/commit/1b51df8d70af65a2d73af7fd162f4ca0c7bcc9d6))
+* :speech_balloon: name the steami board in the tour, also in french ([#67](https://github.com/steamicc/makecode-steami/issues/67)) ([617b65b](https://github.com/steamicc/makecode-steami/commit/617b65b4a73dae77757fbb0c2e9208bbb847bb6d))
+
 ## [1.15.2](https://github.com/steamicc/makecode-steami/compare/v1.15.1...v1.15.2) (2026-12-27)
 
 
