@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.12.0](https://github.com/steamicc/makecode-steami/compare/v1.11.0...v1.12.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: show the last measurements on a graph, without the 8 by 8 drawings ([#52](https://github.com/steamicc/makecode-steami/issues/52)) ([02a4659](https://github.com/steamicc/makecode-steami/commit/02a465944ff1713ab274063c12a746b8e166c274))
+
 # [1.11.0](https://github.com/steamicc/makecode-steami/compare/v1.10.0...v1.11.0) (2026-12-27)
 
 
