@@ -155,6 +155,16 @@ This repository is configured to be used with a development container (Dev Conta
 
 Using a Dev Container ensures that all contributors have the same environment, minimizing issues related to different system configurations.
 
+## Deployment
+
+The editor is a static site, published on GitHub Pages at <https://makecode.steami.cc> by the
+[Deploy](.github/workflows/deploy.yml) workflow, after each release or by hand from the Actions tab.
+The programs are compiled in the browser, from the firmware files bundled with the site. There is no
+compile service: an extension from GitHub that contains C++ cannot be compiled there.
+
+The published site sends no telemetry: `pxt-steami/docfiles` replaces the tracking files of pxt-core,
+and `.github/scripts/check-static-site.sh` refuses a site that contains them.
+
 ## Contributing
 
 Contributions are welcome! If you want to contribute:
