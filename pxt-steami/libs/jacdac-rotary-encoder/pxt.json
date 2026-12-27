@@ -1,0 +1,8 @@
+{
+    "additionalFilePath": "../../node_modules/pxt-jacdac/rotary-encoder",
+    "public": true,
+    "dependencies": {
+        "core": "file:../core",
+        "jacdac": "file:../jacdac"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "additionalFilePath": "../../node_modules/pxt-jacdac/light-level",
+    "public": true,
+    "dependencies": {
+        "core": "file:../core",
+        "jacdac": "file:../jacdac"
+    }
+}
