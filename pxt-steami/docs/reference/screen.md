@@ -20,6 +20,7 @@ screen.gauge(180, 0, 250)
 screen.face(ScreenFace.Happy)
 pause(2000)
 screen.clear()
+screen.setDrawingStyle(ScreenSize.Small, 0xff0000)
 screen.drawing(`
     . # # . . # # .
     # # # # # # # #
@@ -31,6 +32,9 @@ screen.drawing(`
     . . . . . . . .
     `)
 ```
+
+``||screen:show next drawings||`` chooses the size and the color of your drawings. A small one leaves
+room for texts.
 
 ## Choose in a menu
 

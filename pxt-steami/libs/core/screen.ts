@@ -365,15 +365,32 @@ namespace screen {
         run(Op.Face, [or(color, YELLOW), face, size || 0]);
     }
 
+    let drawingSize = ScreenSize.Big;
+    let drawingColor = YELLOW;
+
     /**
      * Show your own drawing, 8 squares wide and 8 squares high.
      * @param drawing the squares
      */
     //% blockId=screen_custom_face block="show drawing"
     //% gridLiteral=1 imageLiteralColumns=8 imageLiteralRows=8
-    //% help=screen group="Faces" weight=95
+    //% help=screen group="Faces" weight=95 blockGap=8
     export function drawing(drawing: string): void {
-        run(Op.CustomFace, [YELLOW, 0], drawing);
+        run(Op.CustomFace, [drawingColor, drawingSize], drawing);
+    }
+
+    // A block with a grid keeps no other parameter when the editor makes blocks from JavaScript.
+    /**
+     * Choose the size and the color of your next drawings. Without this block, they are big and yellow.
+     * @param size the whole screen, or a part of it that leaves room for texts
+     */
+    //% blockId=screen_drawing_style block="show next drawings $size color $color"
+    //% color.shadow=screen_color
+    //% inlineInputMode=inline
+    //% help=screen group="Faces" weight=90
+    export function setDrawingStyle(size: ScreenSize, color: number): void {
+        drawingSize = size;
+        drawingColor = color;
     }
 
     /**

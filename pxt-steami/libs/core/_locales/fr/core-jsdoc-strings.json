@@ -86,6 +86,8 @@
   "screen.scroll|param|text": "le texte",
   "screen.setDecimals": "Choisit le nombre de décimales des valeurs. Sans ce bloc, un nombre entier n'en montre aucune et les autres en montrent une.",
   "screen.setDecimals|param|count": "le nombre de décimales, par exemple : 1",
+  "screen.setDrawingStyle": "Choisit la taille et la couleur des prochains dessins personnels. Sans ce bloc, ils sont grands et jaunes.",
+  "screen.setDrawingStyle|param|size": "tout l'écran, ou une partie qui laisse de la place aux textes",
   "screen.show": "Montre les dessins tout de suite, sans attendre une pause du programme.",
   "screen.subtitle": "Écrit une à trois lignes en bas de l'écran. Un retour à la ligne commence la ligne suivante.",
   "screen.subtitle|param|text": "les lignes",
