@@ -5,7 +5,7 @@
     "title": "MakeCode for STeaMi",
     "description": "A Blocks / JavaScript code editor for the STeaMi:bit powered by Microsoft MakeCode.",
     "corepkg": "core",
-    "bundleddirs": ["libs/core", "libs/settings"],
+    "bundleddirs": ["libs/core", "libs/settings", "libs/jacdac", "libs/jacdac-button"],
     "cloud": {
         "workspace": false,
         "packages": true,
@@ -141,7 +141,7 @@
         "dynamicBoardDefinition": true,
         "messageSimulators": {
             "jacdac": {
-                "url": "https://microsoft.github.io/jacdac-docs/tools/makecode-sim?webusb=0&parentOrigin=$PARENT_ORIGIN$",
+                "url": "https://jacdac.github.io/jacdac-docs/tools/makecode-sim?webusb=0&parentOrigin=$PARENT_ORIGIN$",
                 "localHostUrl": "http://localhost:8000/tools/makecode-sim?webusb=0&parentOrigin=$PARENT_ORIGIN$",
                 "aspectRatio": 1.22,
                 "permanent": true

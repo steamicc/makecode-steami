@@ -7,6 +7,20 @@
 import * as flash from './stm_dap_flash';
 //import * as patch from "./patch";
 
+/**
+ * The simulators of extensions, as Jacdac, only accept the messages of the origin given in their
+ * address. pxt gives the origin of the page that embeds the editor, which is empty here, while the
+ * messages come from the editor.
+ */
+function allowMessageSimulators() {
+    const simulators = pxt.appTarget.simulator.messageSimulators || {};
+    for (const channel of Object.keys(simulators))
+        simulators[channel].url = simulators[channel].url.replace(
+            '$PARENT_ORIGIN$',
+            encodeURIComponent(window.location.origin),
+        );
+}
+
 pxt.editor.initExtensionsAsync = function (
     opts: pxt.editor.ExtensionOptions,
 ): Promise<pxt.editor.ExtensionResult> {
@@ -68,6 +82,8 @@ pxt.editor.initExtensionsAsync = function (
             // the final |0 converts the unsigned value into a signed value
             return (al * bl + (((ah * bl + al * bh) << 16) >>> 0)) | 0;
         };
+
+    allowMessageSimulators();
 
     const res: pxt.editor.ExtensionResult = {
         hexFileImporters: [],
