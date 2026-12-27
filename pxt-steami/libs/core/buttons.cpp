@@ -88,13 +88,12 @@ static void start() {
     if (started)
         return;
     started = true;
-    {
-        // A button held before the start sends no event: look at it once.
-        SteamiButtons now;
-        for (int i = 0; i < COUNT; i++)
-            if (now.isPressed(static_cast<SteamiButton>(i + 1)))
-                held |= 1 << i;
-    }
+    // A button held before the start sends no event: look at it once. Static, because the interrupts of the
+    // buttons write in it while it sleeps, when the stack of this fiber belongs to another one.
+    static SteamiButtons now;
+    for (int i = 0; i < COUNT; i++)
+        if (now.isPressed(static_cast<SteamiButton>(i + 1)))
+            held |= 1 << i;
     for (int i = 0; i < COUNT; i++)
         devMessageBus.listen(sources[i], DEVICE_EVT_ANY, onButton, MESSAGE_BUS_LISTENER_IMMEDIATE);
     events.startEvents();
