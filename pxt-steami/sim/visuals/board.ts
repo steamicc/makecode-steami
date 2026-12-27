@@ -758,45 +758,18 @@ namespace pxsim.visuals {
             ) as SVGGElement;
             screen_showcase.style.display = 'none';
 
-            const matrix = [];
-            const rows = 25;
-            const cols = 25;
-
-            const leftEye = {
-                rowStart: 5,
-                rowEnd: 10,
-                colStart: 3,
-                colEnd: 8,
-            };
-            const rightEye = {
-                rowStart: 5,
-                rowEnd: 10,
-                colStart: 15,
-                colEnd: 20,
-            };
-
-            for (let i = 0; i < rows; i++) {
-                const row = [];
-                for (let j = 0; j < cols; j++) {
-                    if (
-                        (i >= leftEye.rowStart &&
-                            i <= leftEye.rowEnd &&
-                            j >= leftEye.colStart &&
-                            j <= leftEye.colEnd) ||
-                        (i >= rightEye.rowStart &&
-                            i <= rightEye.rowEnd &&
-                            j >= rightEye.colStart &&
-                            j <= rightEye.colEnd)
-                    ) {
-                        row.push('yellow');
-                    } else {
-                        row.push('black');
-                    }
-                }
-                matrix.push(row);
+            // The eyes that the board draws at its start (STeaMiEyes in the CODAL target), in the
+            // 240 points of the real screen.
+            const eyes = svg.child(this.screen, 'g', {
+                transform: `translate(338.5 13) scale(${158 / 240})`,
+            });
+            svg.child(eyes, 'circle', { cx: 120, cy: 120, r: 120 });
+            for (const x of [61, 179]) {
+                svg.child(eyes, 'path', {
+                    d: `M ${x - 45.2} 118.5 A 46 46 0 0 1 ${x + 45.2} 118.5 H ${x + 30.9} A 32 32 0 0 0 ${x - 30.9} 118.5 Z`,
+                    fill: '#ffff00',
+                });
             }
-
-            this.screenShow(matrix);
         }
 
         // Draw the frame of the program, once it uses the screen, over the eyes of the board at rest.
@@ -828,39 +801,6 @@ namespace pxsim.visuals {
                 'href',
                 this.screenCanvas.toDataURL(),
             );
-        }
-
-        private screenShow(matScreen: string[][]) {
-            const screenWidth = 105;
-            const screenHeight = 105;
-
-            const numRows = matScreen.length;
-            const numCols = matScreen[0].length;
-
-            const pixelWidth = screenWidth / numCols;
-            const pixelHeight = screenHeight / numRows;
-
-            const svgNS = 'http://www.w3.org/2000/svg';
-            const pixelGroup = document.createElementNS(svgNS, 'g');
-
-            pixelGroup.setAttribute('transform', 'translate(365,40)');
-
-            for (let row = 0; row < numRows; row++) {
-                for (let col = 0; col < numCols; col++) {
-                    const color = matScreen[row][col];
-                    const rect = document.createElementNS(svgNS, 'rect');
-
-                    rect.setAttribute('x', (col * pixelWidth).toString());
-                    rect.setAttribute('y', (row * pixelHeight).toString());
-                    rect.setAttribute('width', pixelWidth.toString());
-                    rect.setAttribute('height', pixelHeight.toString());
-                    rect.setAttribute('fill', color);
-
-                    pixelGroup.appendChild(rect);
-                }
-            }
-
-            this.screen.appendChild(pixelGroup);
         }
 
         private attachEvents() {
