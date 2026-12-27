@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.1](https://github.com/steamicc/makecode-steami/compare/v1.16.0...v1.16.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* :globe_with_meridians: load the french texts when the browser asks for fr-FR ([#69](https://github.com/steamicc/makecode-steami/issues/69)) ([3454b06](https://github.com/steamicc/makecode-steami/commit/3454b0619c900b6412648db478907ef7c9e18dd4))
+
 # [1.16.0](https://github.com/steamicc/makecode-steami/compare/v1.15.3...v1.16.0) (2026-12-27)
 
 
