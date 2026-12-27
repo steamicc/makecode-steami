@@ -1,21 +1,21 @@
 enum ScreenPlace {
-    //% block="center"
+    //% block="center" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik05LjAgMTIuMGg2IiBzdHJva2U9IiNmZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
     Center = 8,
-    //% block="top"
+    //% block="top" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik05LjAgNC41aDYiIHN0cm9rZT0iI2ZmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
     Top = 0,
-    //% block="top right"
+    //% block="top right" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik0xNC4yIDYuMGg2IiBzdHJva2U9IiNmZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
     TopRight = 1,
-    //% block="right"
+    //% block="right" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik0xNS41IDEyLjBoNiIgc3Ryb2tlPSIjZmYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg=="
     Right = 2,
-    //% block="bottom right"
+    //% block="bottom right" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik0xNC4yIDE4LjBoNiIgc3Ryb2tlPSIjZmYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg=="
     BottomRight = 3,
-    //% block="bottom"
+    //% block="bottom" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik05LjAgMTkuNWg2IiBzdHJva2U9IiNmZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
     Bottom = 4,
-    //% block="bottom left"
+    //% block="bottom left" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik0zLjggMTguMGg2IiBzdHJva2U9IiNmZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
     BottomLeft = 5,
-    //% block="left"
+    //% block="left" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik0yLjUgMTIuMGg2IiBzdHJva2U9IiNmZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
     Left = 6,
-    //% block="top left"
+    //% block="top left" iconURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0Ij48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMiIvPjxwYXRoIGQ9Ik0zLjggNi4waDYiIHN0cm9rZT0iI2ZmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
     TopLeft = 7
 }
 
@@ -207,6 +207,8 @@ namespace screen {
      * @param place where to write
      * @param size how many times bigger, eg: 1
      */
+    //% place.fieldEditor="imagedropdown" place.fieldOptions.columns="3"
+    //% place.fieldOptions.width="240" place.fieldOptions.maxRows="3"
     //% blockId=screen_text block="show text $text||at the $place size $size color $color"
     //% text.shadow=text text.defl="Hello" size.min=1 size.max=4 size.defl=1 color.shadow=screen_color
     //% expandableArgumentMode="toggle" inlineInputMode=inline
@@ -251,7 +253,9 @@ namespace screen {
      * @param name the name, over the number
      * @param place where to write
      */
-    //% blockId=screen_value block="show value $value||unit $unit name $name at the $place color $color"
+    //% place.fieldEditor="imagedropdown" place.fieldOptions.columns="3"
+    //% place.fieldOptions.width="240" place.fieldOptions.maxRows="3"
+    //% blockId=screen_value block="`pictures.value` show value $value||unit $unit name $name at the $place color $color"
     //% unit.shadow=text name.shadow=text color.shadow=screen_color
     //% expandableArgumentMode="toggle" inlineInputMode=inline
     //% help=screen group="Widgets" weight=100 blockGap=8
@@ -266,7 +270,7 @@ namespace screen {
      * @param max the number at the end of the dial, eg: 100
      * @param thickness the thickness of the dial, on the grid of 128
      */
-    //% blockId=screen_gauge block="show gauge $value from $min to $max||color $color thickness $thickness"
+    //% blockId=screen_gauge block="`pictures.gauge` show gauge $value from $min to $max||color $color thickness $thickness"
     //% max.defl=100 color.shadow=screen_color thickness.min=1 thickness.max=30 thickness.defl=8
     //% inlineInputMode=inline
     //% help=screen group="Widgets" weight=95 blockGap=8
@@ -280,7 +284,7 @@ namespace screen {
      * @param max the number of a full bar, eg: 100
      * @param down how much lower to draw the bar, eg: 0
      */
-    //% blockId=screen_bar block="show bar $value up to $max||lower by $down color $color"
+    //% blockId=screen_bar block="`pictures.bar` show bar $value up to $max||lower by $down color $color"
     //% max.defl=100 color.shadow=screen_color
     //% inlineInputMode=inline
     //% help=screen group="Widgets" weight=90 blockGap=8
@@ -294,7 +298,7 @@ namespace screen {
      * @param min the number at the bottom, eg: 0
      * @param max the number at the top, eg: 100
      */
-    //% blockId=screen_graph block="show graph of $values from $min to $max||color $color"
+    //% blockId=screen_graph block="`pictures.graph` show graph of $values from $min to $max||color $color"
     //% values.shadow=lists_create_with values.defl=math_number max.defl=100 color.shadow=screen_color
     //% inlineInputMode=inline
     //% help=screen group="Widgets" weight=85 blockGap=8
@@ -312,7 +316,7 @@ namespace screen {
      * @param min the number at the bottom, eg: 0
      * @param max the number at the top, eg: 100
      */
-    //% blockId=screen_add_to_graph block="add $value to the graph from $min to $max||color $color"
+    //% blockId=screen_add_to_graph block="`pictures.graph` add $value to the graph from $min to $max||color $color"
     //% max.defl=100 color.shadow=screen_color
     //% inlineInputMode=inline
     //% help=screen group="Widgets" weight=87 blockGap=8
@@ -336,7 +340,7 @@ namespace screen {
      * @param items the texts
      * @param selected the number of the selected text, 0 for the first one, eg: 0
      */
-    //% blockId=screen_menu block="show menu $items selected $selected||color $color"
+    //% blockId=screen_menu block="`pictures.menu` show menu $items selected $selected||color $color"
     //% items.shadow=lists_create_with items.defl=text color.shadow=screen_color
     //% inlineInputMode=inline
     //% help=screen group="Widgets" weight=80 blockGap=8
@@ -348,7 +352,7 @@ namespace screen {
      * Show a compass.
      * @param heading the direction, in degrees from the north, eg: 45
      */
-    //% blockId=screen_compass block="show compass $heading °||color $color"
+    //% blockId=screen_compass block="`pictures.compass` show compass $heading °||color $color"
     //% color.shadow=screen_color
     //% help=screen group="Widgets" weight=75 blockGap=8
     export function compass(heading: number, color?: number): void {
@@ -361,7 +365,7 @@ namespace screen {
      * @param minutes the minutes, eg: 30
      * @param seconds the seconds, eg: 15
      */
-    //% blockId=screen_watch block="show watch $hours h $minutes min $seconds s||color $color"
+    //% blockId=screen_watch block="`pictures.watch` show watch $hours h $minutes min $seconds s||color $color"
     //% color.shadow=screen_color
     //% inlineInputMode=inline
     //% help=screen group="Widgets" weight=70 blockGap=8
