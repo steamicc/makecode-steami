@@ -225,8 +225,8 @@
         "docsLogo": "./static/logo.svg",
         "portraitLogo": "./static/logo.svg",
         "footerLogo": "./static/logo.svg",
-        "cardLogo": "./static/icons/apple-touch-icon.png",
-        "appLogo": "./static/icons/apple-touch-icon.png",
+        "cardLogo": "https://makecode.steami.cc/docs/static/icons/apple-touch-icon.png",
+        "appLogo": "https://makecode.steami.cc/docs/static/icons/android-chrome-192x192.png",
         "homeScreenHero": {
             "name": "MakeCode STeaMi",
             "description": "MakeCode STeaMi",
