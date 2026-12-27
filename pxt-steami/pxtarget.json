@@ -227,6 +227,11 @@
         "footerLogo": "./static/logo.svg",
         "cardLogo": "./static/icons/apple-touch-icon.png",
         "appLogo": "./static/icons/apple-touch-icon.png",
+        "homeScreenHero": {
+            "name": "MakeCode STeaMi",
+            "description": "MakeCode STeaMi",
+            "imageUrl": "./static/hero.png"
+        },
         "organization": "STeaMi",
         "organizationUrl": "https://steami.cc/",
         "homeUrl": "https://makecode.steami.cc/",
