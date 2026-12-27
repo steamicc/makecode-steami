@@ -8,12 +8,16 @@
   "file of the USB drive": "fichier du lecteur USB",
   "lean forward or backward": "pencher en avant ou en arrière",
   "lean left or right": "pencher à gauche ou à droite",
+  "message from another board: a text, 12 or x=12": "message d'une autre carte : un texte, 12 ou x=12",
   "pin of the edge connector": "broche du connecteur",
   "pressure": "pression",
   "relative humidity": "humidité relative",
   "rotation speed": "vitesse de rotation",
+  "send the message to the board": "envoyer le message à la carte",
   "shake the board": "secouer",
+  "signal of the other board": "signal de l'autre carte",
   "sound frequency": "fréquence du son",
   "sound level": "niveau sonore",
-  "temperature": "température"
+  "temperature": "température",
+  "what the board sends": "ce que la carte envoie"
 }

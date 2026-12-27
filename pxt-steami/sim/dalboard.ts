@@ -41,7 +41,7 @@ namespace pxsim {
         }
     }
 
-    export class DalBoard extends CoreBoard implements LedBoard, ButtonsBoard, BoardScreenBoard, BoardSensorsBoard, BoardPartsBoard, BoardEdgeBoard, ControlMessageBoard {
+    export class DalBoard extends CoreBoard implements LedBoard, ButtonsBoard, BoardScreenBoard, BoardSensorsBoard, BoardPartsBoard, BoardEdgeBoard, BoardRadioBoard, ControlMessageBoard {
         ledState: LedState;
         buttonsState: BoardButtonsState;
         boardScreen: BoardScreenState;
@@ -49,6 +49,7 @@ namespace pxsim {
         boardPads = new BoardPadsState();
         boardUsbFile = new BoardUsbFileState();
         boardEdge = new BoardEdgeState();
+        boardRadio = new BoardRadioState();
         boardName = 'STeaMi';
         buttonState: CommonButtonState;
         edgeConnectorState: EdgeConnectorState;
