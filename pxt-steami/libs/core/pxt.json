@@ -53,6 +53,9 @@
         "usb.cpp",
         "leds.cpp",
         "buttons.cpp",
+        "screenops.h",
+        "screen.cpp",
+        "screen.ts",
         "config.ts",
         "_locales/fr/core-strings.json",
         "_locales/fr/core-jsdoc-strings.json"

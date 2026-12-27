@@ -340,6 +340,9 @@ namespace pxsim.visuals {
         private joystickCircle: SVGElement;
         private screen: SVGElement;
         private screen_showcase: SVGElement;
+        private screenVersion = 0;
+        private screenCanvas: HTMLCanvasElement;
+        private screenImage: SVGElement;
         private leds: SVGElement[];
         private buttonABText: SVGTextElement;
         private pins: SVGElement[];
@@ -464,6 +467,7 @@ namespace pxsim.visuals {
 
             this.updateLed();
             this.updateButtons();
+            this.updateScreen();
 
             if (!runtime || runtime.dead)
                 pxsim.U.addClass(this.element, 'grayscale');
@@ -793,6 +797,37 @@ namespace pxsim.visuals {
             }
 
             this.screenShow(matrix);
+        }
+
+        // Draw the frame of the program, once it uses the screen, over the eyes of the board at rest.
+        private updateScreen() {
+            const state = this.board.boardScreen;
+            if (state.version === this.screenVersion) return;
+            this.screenVersion = state.version;
+            const size = BoardScreenState.SIZE;
+            if (!this.screenImage) {
+                this.screenCanvas = document.createElement('canvas');
+                this.screenCanvas.width = this.screenCanvas.height = size;
+                const clip = svg.child(this.defs, 'clipPath', {
+                    id: 'screen_round',
+                    clipPathUnits: 'objectBoundingBox',
+                });
+                svg.child(clip, 'circle', { cx: 0.5, cy: 0.5, r: 0.5 });
+                this.screenImage = svg.child(this.screen, 'image', {
+                    x: 338.5,
+                    y: 13,
+                    width: 158,
+                    height: 158,
+                    'clip-path': 'url(#screen_round)',
+                });
+            }
+            this.screenCanvas
+                .getContext('2d')
+                .putImageData(state.image(), 0, 0);
+            this.screenImage.setAttribute(
+                'href',
+                this.screenCanvas.toDataURL(),
+            );
         }
 
         private screenShow(matScreen: string[][]) {

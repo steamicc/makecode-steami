@@ -47,6 +47,8 @@ jobs:
                   CI: true
             - name: Check the French texts
               run: .github/scripts/check-french.cjs
+            - name: Check the screen of the simulator
+              run: .github/scripts/check-screen-simulator.sh
     notify:
         name: Notify failed build
         needs: [build]

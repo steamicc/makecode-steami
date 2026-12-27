@@ -445,5 +445,32 @@ declare namespace buttons {
     //% help=buttons weight=75 shim=buttons::button
     function button(button: BoardButton): int32;
 }
+declare namespace screen {
+
+    /**
+     * Start the screen. It takes the memory of the frame, 115 KB on the round screen, and sleeps meanwhile:
+     * _run() must not, because it is not `async`.
+     */
+    //% async shim=screen::_begin
+    function _begin(): void;
+
+    /**
+     * Run an operation of screenops.h. `list` is an array of numbers.
+     */
+    //% shim=screen::_run
+    function _run(op: int32, list: any, s: string, t: string): int32;
+
+    /**
+     * Send the drawings to the screen now.
+     */
+    //% async shim=screen::_show
+    function _show(): void;
+
+    /**
+     * Scroll a text on the line of the middle.
+     */
+    //% async shim=screen::_scroll
+    function _scroll(s: string, delay: int32, color: int32): void;
+}
 
 // Auto-generated. Do not edit. Really.

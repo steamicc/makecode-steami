@@ -41,9 +41,10 @@ namespace pxsim {
         }
     }
 
-    export class DalBoard extends CoreBoard implements LedBoard, ButtonsBoard, ControlMessageBoard {
+    export class DalBoard extends CoreBoard implements LedBoard, ButtonsBoard, BoardScreenBoard, ControlMessageBoard {
         ledState: LedState;
         buttonsState: BoardButtonsState;
+        boardScreen: BoardScreenState;
         buttonState: CommonButtonState;
         edgeConnectorState: EdgeConnectorState;
         controlMessageState: ControlMessageState;
@@ -64,6 +65,7 @@ namespace pxsim {
             //LEDs
             this.builtinParts['leds'] = this.ledState = new LedState();
             this.builtinParts['buttons'] = this.buttonsState = new BoardButtonsState();
+            this.builtinParts['screen'] = this.boardScreen = new BoardScreenState();
         }
 
         receiveMessage(msg: SimulatorMessage) {
