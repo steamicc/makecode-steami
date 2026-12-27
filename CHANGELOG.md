@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.15.1](https://github.com/steamicc/makecode-steami/compare/v1.15.0...v1.15.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* :lipstick: show the steami screen while the editor opens ([#63](https://github.com/steamicc/makecode-steami/issues/63)) ([1bef62d](https://github.com/steamicc/makecode-steami/commit/1bef62dbeeeb8e1463ae953868c2016f6a04e85f))
+
 # [1.15.0](https://github.com/steamicc/makecode-steami/compare/v1.14.2...v1.15.0) (2026-12-27)
 
 
