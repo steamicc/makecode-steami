@@ -167,7 +167,10 @@ Please make sure to follow the coding guidelines and document your changes where
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+[GPL-3.0-or-later](LICENSE), with an [additional permission](LICENSE-EXCEPTION.md) to link with the
+software of STMicroelectronics under SLA0044 (Bluetooth and USB). `pxt` and `pxt-common-packages` come from Microsoft and keep their MIT license.
+
+The code published before this change was under the MIT license: its notice stays in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
 ## Contact
 

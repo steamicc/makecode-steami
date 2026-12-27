@@ -17,7 +17,7 @@
         "url": "git+https://github.com/steamicc/makecode-steami.git"
     },
     "author": "",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "homepage": "https://github.com/steamicc/makecode-steami#readme",
     "files": [
         "README.md",
