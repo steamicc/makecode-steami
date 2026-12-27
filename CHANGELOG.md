@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.2](https://github.com/steamicc/makecode-steami/compare/v1.14.1...v1.14.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* :bug: send console.log on the serial port of the board ([#51](https://github.com/steamicc/makecode-steami/issues/51)) ([4810411](https://github.com/steamicc/makecode-steami/commit/48104118ad6598445f2f8d633ac0aea0cdf90ac9))
+
 ## [1.14.1](https://github.com/steamicc/makecode-steami/compare/v1.14.0...v1.14.1) (2026-12-27)
 
 
