@@ -23,7 +23,6 @@ enum class ScreenOp {
     Compass = 11,
     Watch = 12,
     Face = 13,
-    CustomFace = 14,
     Pixel = 15,
     Line = 16,
     Circle = 17,
@@ -81,7 +80,7 @@ class ScreenOps {
             break;
         }
         case ScreenOp::Gauge:
-            screen.gauge(v(1), v(2), v(3), c);
+            screen.gauge(v(1), v(2), v(3), c, u8(static_cast<float>(screen.u(i16(4)))));
             break;
         case ScreenOp::Bar:
             screen.bar(v(1), v(2), i16(3), c);
@@ -105,19 +104,6 @@ class ScreenOps {
             if (v(1) >= 0 && v(1) <= static_cast<int>(SteamiFace::HEART))
                 screen.face(static_cast<SteamiFace>(u8(v(1))), v(2) != 0, c);
             break;
-        case ScreenOp::CustomFace: {
-            uint8_t rows[8] = {};
-            int k = 0;
-            for (const char *p = s; *p && k < 64; p++) {
-                if (*p == '#' || *p == '.') {
-                    if (*p == '#')
-                        rows[k / 8] |= 0x80 >> (k % 8);
-                    k++;
-                }
-            }
-            screen.face(rows, v(1) != 0, c);
-            break;
-        }
         case ScreenOp::Pixel:
             // A point of the grid of 128 is more than one pixel on a bigger screen.
             if (v(3) != 0)
