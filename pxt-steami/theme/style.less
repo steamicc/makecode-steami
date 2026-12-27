@@ -13,15 +13,24 @@
 @import (reference) "semantic.less";
 
 @font-face {
-  font-family: "Open Sans";
+  font-family: "Inter";
   font-style: normal;
   font-weight: 400;
-  src: local("Open Sans Regular"), local("OpenSans-Regular"),
-    data-uri("../docs/static/fonts/Open_Sans/OpenSans-Regular.woff2")
-      format("woff2"),
-    /* Chrome 26+, Opera 23+, Firefox 39+ */
-      data-uri("../docs/static/fonts/Open_Sans/OpenSans-Regular.woff")
-      format("woff"); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+  src: data-uri("../docs/static/fonts/Inter/Inter-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  src: data-uri("../docs/static/fonts/Inter/Inter-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  src: data-uri("../docs/static/fonts/Inter/Inter-700.woff2") format("woff2");
 }
 
 /*******************************
@@ -30,10 +39,6 @@
 
 .ui.button.download-button {
   &:extend(.ui.secondary.button all);
-}
-
-.ui.button.editortools-btn {
-  &:extend(.ui.blue.button all);
 }
 
 .projectname-input {
@@ -48,32 +53,145 @@
   &:extend(.ui.blue.button all);
 }
 
-.restart-button,
-.play-button,
-.collapse-button,
-.mute-button:not(.red),
-.debug-button:not(.orange),
-.trace-button:not(.orange),
-.fullscreen-button {
-  background-color: #cfcfcf !important;
+/* The colours come from theme/color-themes: only its variables are used below,
+   so that the light, dark and high contrast themes all stay readable. */
+
+/* Header: the board first, then the name, as on the other STeaMi sites */
+.menubar .ui.menu.fixed {
+  border-bottom: 1px solid var(--pxt-header-stencil) !important;
 }
 
-/* Editor menu toggle */
-#menubar .ui.menu.fixed .item.editor-menuitem .ui.grid {
-  background: fade(@black, 20%) !important;
-  border: 3px solid rgba(233, 236, 239, 0.2);
+.menubar .ui.item.logo.organization {
+  order: 1;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
 }
 
-.sandboxfooter a:not(.thin) {
-  color: white !important;
+.menubar .ui.item.logo.organization::before,
+.menubar .ui.item.logo.organization::after,
+.menubar .ui.item.logo.brand::before {
+  display: none;
+}
+
+.menubar .ui.item.logo.brand {
+  order: 0;
+  padding-right: 0.6rem;
+}
+
+.menubar .ui.item.logo.brand img {
+  width: auto;
+  height: 2.4rem;
+}
+
+.menubar .ui.item.logo.organization .name {
+  color: var(--pxt-header-foreground);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.menubar .left.menu > .item {
+  order: 2;
+}
+
+.menubar .right.menu .common-menu-dropdown > .common-button.menu-button,
+.menubar .right.menu > .item,
+.menubar .right.menu > .item > .icon {
+  color: var(--pxt-header-foreground) !important;
+}
+
+.menubar .right.menu > .item:hover {
+  background: var(--pxt-header-background-hover) !important;
+}
+
+/* Blocks and JavaScript switch */
+.menubar .ui.menu.fixed .item.editor-menuitem .ui.grid {
+  background: var(--pxt-neutral-background3) !important;
+  border: 1px solid var(--pxt-neutral-stencil1);
+}
+
+.menubar .ui.menu.fixed .item.editor-menuitem .ui.grid .item {
+  color: var(--pxt-neutral-foreground3) !important;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.menubar .ui.menu.fixed .item.editor-menuitem .active ~ .item.toggle {
+  background: var(--pxt-primary-background) !important;
+}
+
+.menubar .ui.menu.fixed .item.editor-menuitem .ui.grid .item.active {
+  color: var(--pxt-primary-foreground) !important;
+}
+
+/* Main actions in the primary colour, the others discreet */
+body.pxt-theme-root .ui.button.positive.approve {
+  background-color: var(--pxt-primary-background);
+  color: var(--pxt-primary-foreground);
+}
+
+body.pxt-theme-root .ui.button.positive.approve:hover {
+  background-color: var(--pxt-primary-background-hover);
+  color: var(--pxt-primary-foreground-hover);
+}
+
+body.pxt-theme-root .ui.button.editortools-btn,
+body.pxt-theme-root .simtoolbar .ui.button:not(.red):not(.orange) {
+  background-color: var(--pxt-secondary-background);
+  color: var(--pxt-secondary-foreground);
+}
+
+body.pxt-theme-root .ui.button.editortools-btn:hover,
+body.pxt-theme-root .simtoolbar .ui.button:not(.red):not(.orange):hover {
+  background-color: var(--pxt-secondary-background-hover);
+  color: var(--pxt-secondary-foreground-hover);
+}
+
+body.pxt-theme-root #computertogglesim {
+  background-color: var(--pxt-target-background2);
+  color: var(--pxt-target-foreground2);
+}
+
+body.pxt-theme-root #computertogglesim .icon {
+  color: var(--pxt-target-foreground2) !important;
+}
+
+.projectsdialog .ui.segment.gallerysegment .ui.header.myproject-header > .view-all-button {
+  color: var(--pxt-link);
+}
+
+body.pxt-theme-root #computertogglesim {
+  border-right: 1px solid var(--pxt-target-stencil2);
+}
+
+/* Names of the categories: the coloured strip and the icon tell them apart, the
+   text stays readable (yellow or dark blue text was not) */
+body.pxt-theme-root .blocklyTreeRow:not(.blocklyTreeSelected) .blocklyTreeLabel {
+  color: var(--pxt-target-foreground3) !important;
+}
+
+/* Files of the project, in the JavaScript editor */
+body.pxt-theme-root #filelist .filemenu > .item:first-child,
+body.pxt-theme-root .filemenu > .item:first-child {
+  background-color: var(--pxt-secondary-background) !important;
+  color: var(--pxt-secondary-foreground) !important;
+}
+
+body.pxt-theme-root .filemenu > .item:first-child * {
+  color: var(--pxt-secondary-foreground) !important;
+}
+
+/* pxt draws the Microsoft logo in the previews of the themes */
+.theme-preview-container .logo,
+.theme-preview .logo {
+  display: none;
 }
 
 /* Scrollbars */
 ::-webkit-scrollbar-thumb {
   border-radius: 5px;
-  background-color: rgba(0, 0, 0, 0.8);
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0.8);
-  -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.8);
+  background-color: var(--pxt-neutral-alpha50);
 }
 
 /* Mobile */
@@ -93,10 +211,4 @@
 
 /* Large Monitor */
 @media only screen and (min-width: @largeMonitorBreakpoint) {
-}
-/* Mobile, Tablet AND thin screen */
-@media only screen and (max-width: @largestTabletScreen) and (max-height: @thinEditorBreakpoint) {
-  .sandboxfooter a:not(.thin) {
-    color: @black !important;
-  }
 }

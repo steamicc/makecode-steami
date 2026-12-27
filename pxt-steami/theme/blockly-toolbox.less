@@ -6,7 +6,6 @@
 /* Toolbox */
 .blocklyToolboxDiv, .monacoToolboxDiv {
     padding: 0.5rem;
-    border-right: solid 1px #282828;
 }
 
 /* Remove shadow around blockly blocks */
@@ -18,9 +17,9 @@
 div.blocklyTreeRow {
     border-radius: 4px;
     padding-left: 4px !important;
-    -webkit-box-shadow: inset 0px 0px 0px 1px rgba(0,0,0,0.4);
-    -moz-box-shadow: inset 0px 0px 0px 1px rgba(0,0,0,0.4);
-    box-shadow: inset 0px 0px 0px 1px rgba(0,0,0,0.4);
+    -webkit-box-shadow: inset 0px 0px 0px 1px var(--pxt-target-stencil3);
+    -moz-box-shadow: inset 0px 0px 0px 1px var(--pxt-target-stencil3);
+    box-shadow: inset 0px 0px 0px 1px var(--pxt-target-stencil3);
 }
 div.blocklyTreeRoot div div div div div.blocklyTreeRow {
     border-left-width: 1px !important;
@@ -28,9 +27,9 @@ div.blocklyTreeRoot div div div div div.blocklyTreeRow {
 
 /* Highlight category item */
 div.blocklyTreeRow.blocklyTreeSelected, div.blocklyTreeRoot div div div div div.blocklyTreeRow.blocklyTreeSelected {
-    -webkit-box-shadow: inset 0px 0px 0px 2px #fc3;
-    -moz-box-shadow: inset 0px 0px 0px 2px #fc3;
-    box-shadow: inset 0px 0px 0px 2px #fc3;
+    -webkit-box-shadow: inset 0px 0px 0px 2px #ffbf23;
+    -moz-box-shadow: inset 0px 0px 0px 2px #ffbf23;
+    box-shadow: inset 0px 0px 0px 2px #ffbf23;
 }
 
 /* This removes any padding at the top of the toolbox */
@@ -40,23 +39,11 @@ div.blocklyTreeRoot {
 
 /* Blockly Text */
 span.blocklyTreeLabel {
-    font-family: "Gotham SSm A","Gotham SSm B","Montserrat","Lucida Grande","Lucida Sans Unicode","Lucida Sans",Geneva,Verdana,sans-serif  !important;
-    text-transform: uppercase !important;
     font-size:1rem !important;
-}
-
-svg.blocklySvg {
-    background: #00487C; /* For browsers that do not support gradients */
-}
-
-.monacoFlyout {
-    background: rgba(40, 40, 40, 0.9);
 }
 
 .blocklyToolboxDiv, .monacoToolboxDiv {
     padding: 0.5rem;
-    border-right: solid 1px #282828;
-    background-color: #cfcfcf !important;
 }
 
 /* Search box */
@@ -65,11 +52,11 @@ svg.blocklySvg {
     margin-top: 0.1rem;
 }
 .blocklySearchInputField {
-    border: 1px solid @darkGrey !important;
+    border: 1px solid var(--pxt-target-stencil3) !important;
     border-radius: 2.5rem !important;
 }
 .blocklySearchInputField:focus {
-    border: 1px solid @blue !important;
+    border: 1px solid var(--pxt-focus-border) !important;
 }
 
 /* Mobile */
