@@ -5,14 +5,6 @@
         },
 
         {
-            "name": "pxt",
-            "path": "./pxt/",
-        },
-        {
-            "name": "pxt-common-packages",
-            "path": "./pxt-common-packages/",
-        },
-        {
             "name": "pxt-steami",
             "path": "./pxt-steami/",
         },
@@ -70,7 +62,7 @@
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32-STEAM32_WB55RG/inc/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32-STEAM32_WB55RG/model/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32-STEAM32_WB55RG/samples/*",
-            "${workspaceFolder:pxt-common-packages}/libs/base/*",
+            "${workspaceFolder:pxt-steami}/node_modules/pxt-common-packages/libs/base/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/pxtapp/*",
         ],
         "explorer.fileNesting.enabled": true,
@@ -92,8 +84,6 @@
             "**/.DS_Store": true,
             "**/Thumbs.db": true,
             "**/node_modules": true,
-            "pxt": true,
-            "pxt-common-packages": true,
             "pxt-steami": true,
             "pxt-steami-backend": true,
         },

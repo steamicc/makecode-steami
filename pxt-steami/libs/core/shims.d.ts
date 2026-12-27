@@ -33,7 +33,8 @@ declare namespace control {
      * Blocks the calling thread until the specified event is raised.
      */
     //% help=control/wait-for-event async
-    //% blockId=control_wait_for_event block="wait for event|from %src|with value %value" shim=control::waitForEvent
+    //% blockId=control_wait_for_event block="wait for event|from %src|with value %value"
+    //% src.label="source" value.label="value" shim=control::waitForEvent
     function waitForEvent(src: int32, value: int32): void;
 
     /**
@@ -272,6 +273,7 @@ declare namespace loops {
      */
     //% help=loops/pause weight=99 deprecated=true
     //% async block="pause %pause=timePicker|ms"
+    //% ms.label="value"
     //% blockId=device_pause_deprecated shim=loops::pause
     function pause(ms: int32): void;
 }

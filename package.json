@@ -57,8 +57,6 @@
     "nodemonConfig": {
         "verbose": true,
         "watch": [
-            "pxt",
-            "pxt-common-packages",
             "pxt-steami",
             "pxt-steami-backend"
         ],

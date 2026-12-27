@@ -13,7 +13,7 @@ jobs:
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                node-version: [16.x, 18.x, 20.x]
+                node-version: [24.x]
         container:
             image: letssteam/makecode-toolchain:latest
             options: --user 1001 --security-opt no-new-privileges

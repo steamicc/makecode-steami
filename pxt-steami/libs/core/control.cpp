@@ -60,6 +60,7 @@ void onEvent(int src, int value, Action handler, int flags = 0) {
  */
 //% help=control/wait-for-event async
 //% blockId=control_wait_for_event block="wait for event|from %src|with value %value"
+//% src.label="source" value.label="value"
 void waitForEvent(int src, int value) {
     pxt::waitForEvent(src, value);
 }
