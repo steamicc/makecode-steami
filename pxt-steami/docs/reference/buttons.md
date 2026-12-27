@@ -33,7 +33,8 @@ forever(function () {
 ## Wait for a button
 
 ``||buttons:button pressed within||`` waits for the time you choose. It gives the button that was
-pressed, or 0 when nobody pressed.
+pressed, or 0 when nobody pressed. Only the presses made during the wait count: to miss none in a
+``||loops:forever||`` loop, use ``||buttons:on button||`` or ``was pressed``.
 
 ```blocks
 if (buttons.pressedWithin(5000) == buttons.button(BoardButton.B)) {

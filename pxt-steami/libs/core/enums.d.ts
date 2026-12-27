@@ -27,6 +27,35 @@
     }
 
 
+    declare const enum ScreenOp {
+    Clear = 0,
+    Title = 1,
+    Subtitle = 2,
+    Text = 3,
+    TextAt = 4,
+    Value = 5,
+    Gauge = 7,
+    Bar = 8,
+    Graph = 9,
+    Menu = 10,
+    Compass = 11,
+    Watch = 12,
+    Face = 13,
+    CustomFace = 14,
+    Pixel = 15,
+    Line = 16,
+    Circle = 17,
+    Rectangle = 18,
+    Triangle = 19,
+    Arc = 20,
+    Decimals = 21,
+    Info = 22,
+    TextWidth = 23,
+    TextHeight = 24,
+    ToPixels = 25,
+    }
+
+
     declare const enum EventFlags {
     //%
     QueueIfBusy = 16,  // MESSAGE_BUS_LISTENER_QUEUE_IF_BUSY
