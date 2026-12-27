@@ -188,6 +188,87 @@ body.pxt-theme-root .filemenu > .item:first-child * {
   display: none;
 }
 
+/* Banner of the home page: the name on the left, the drawing on the right.
+   The drawing is one long scene. pxt's overlay, painted like the band, hides its left part:
+   each width below stops between two characters, given as a multiple of the drawing height.
+   Measure these again if hero.png changes. */
+.hero-scene(@height, @right, @shown) {
+  background-position: right @right bottom 1.25rem !important;
+  background-size: auto @height !important;
+
+  .gradient-overlay {
+    width: calc(~"100% - @{right}" - (@height * @shown));
+  }
+}
+
+body.pxt-theme-root .ui.segment.getting-started-segment.hero {
+  background-color: var(--pxt-primary-background);
+  background-repeat: no-repeat !important;
+  border-bottom: 1px solid var(--pxt-header-stencil) !important;
+  .hero-scene(250px, 4rem, 2.02);
+
+  .gradient-overlay {
+    background: var(--pxt-primary-background);
+  }
+
+  /* no wider than the name, or its background covers the drawing in high contrast */
+  .hero-banner-contents {
+    width: auto;
+  }
+
+  .hero-banner-contents .description {
+    align-items: center;
+    width: min-content;
+    height: auto;
+    overflow: visible;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--pxt-primary-foreground);
+  }
+
+  @media only screen and (min-width: 1030px) {
+    .hero-scene(250px, 4rem, 2.599);
+  }
+  @media only screen and (min-width: 1270px) {
+    .hero-scene(250px, 4rem, 3.534);
+  }
+  @media only screen and (min-width: 1560px) {
+    .hero-scene(250px, 4rem, 4.765);
+  }
+  @media only screen and (min-width: 1740px) {
+    .hero-scene(250px, 4rem, 5.461);
+  }
+  @media only screen and (max-width: @largestTabletScreen) {
+    .hero-scene(205px, 2.5rem, 2.02);
+  }
+  @media only screen and (max-width: @largestMobileScreen) {
+    .hero-scene(100px, 1rem, 3.534);
+
+    .hero-banner-contents .description {
+      font-size: 1.25rem;
+    }
+  }
+  @media only screen and (max-width: 560px) {
+    .hero-scene(95px, 1rem, 2.02);
+  }
+
+  /* pxt makes the band lower in short windows */
+  @media only screen and (max-height: @tallEditorBreakpoint) and (min-width: @tabletBreakpoint) {
+    .hero-scene(135px, 4rem, 2.599);
+
+    .hero-banner-contents .description {
+      font-size: 2rem;
+    }
+  }
+  @media only screen and (max-height: @tallEditorBreakpoint) and (min-width: 900px) {
+    .hero-scene(135px, 4rem, 3.534);
+  }
+  @media only screen and (max-height: @tallEditorBreakpoint) and (min-width: 1110px) {
+    .hero-scene(135px, 4rem, 5.461);
+  }
+}
+
 /* Scrollbars */
 ::-webkit-scrollbar-thumb {
   border-radius: 5px;
