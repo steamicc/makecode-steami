@@ -11,9 +11,5 @@
             "https://microsoft.github.io/ml4f/",
             "https://jacdac.github.io/jacdac-docs/tools/makecode-editor-extension"
         ]
-    },
-
-    "galleries": {
-        "Tutorials": "tutorials"
     }
 }
