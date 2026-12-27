@@ -54,6 +54,29 @@ forever(function () {
 })
 ```
 
+## Listen to the sound
+
+The level is an estimate in decibels: the microphone is not calibrated. About 40 dB is a quiet room, and
+60 dB someone who speaks.
+
+```blocks
+sensors.onLoudSound(70, function () {
+    leds.setLedRGB(AllColors.Red)
+    pause(200)
+    leds.setLedRGBOff()
+})
+```
+
+``||sensors:sound frequency||`` finds the strongest note, of a flute or of a whistle for example.
+
+```blocks
+forever(function () {
+    screen.clear()
+    screen.value(sensors.soundFrequency(), "Hz")
+    pause(200)
+})
+```
+
 ## Read the battery
 
 ```blocks

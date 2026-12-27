@@ -134,7 +134,9 @@ enum BoardSensor {
     //% block="color sensor"
     Color,
     //% block="gesture sensor"
-    Gesture
+    Gesture,
+    //% block="microphone"
+    Microphone
 }
 
 enum SensorDetail {
@@ -148,7 +150,7 @@ enum SensorDetail {
  * Measure with the sensors of the board. A block starts its sensor by itself the first time.
  */
 //% weight=96 color=#2f7d32 icon="\uf2c9" block="Sensors"
-//% groups='["Climate", "Distance", "Movement", "Compass", "Battery", "Light, color and gesture (V1a and V1b)", "Check the sensors"]'
+//% groups='["Climate", "Distance", "Movement", "Compass", "Sound", "Battery", "Light, color and gesture (V1a and V1b)", "Microphone in detail", "Check the sensors"]'
 namespace sensors {
     // The numbers of Op in sensors.cpp.
     const enum Op {
@@ -169,7 +171,11 @@ namespace sensors {
         CalibrateCompass = 14,
         CalibrateAndSaveCompass = 15,
         Start = 16,
-        IsCalibrated = 17
+        IsCalibrated = 17,
+        SoundLevel = 18,
+        SoundFrequency = 19,
+        SoundReady = 20,
+        SoundWindow = 21
     }
 
     /**
@@ -392,6 +398,91 @@ namespace sensors {
     //% help=sensors group="Compass" weight=80
     export function calibrationWorked(): boolean {
         return calibrated;
+    }
+
+    /**
+     * How loud the sound is, in decibels. It is an estimate: the microphone is not calibrated.
+     */
+    //% blockId=sensors_sound_level block="sound level (dB)"
+    //% help=sensors group="Sound" weight=100 blockGap=8
+    export function soundLevel(): number {
+        return _read(Op.SoundLevel, 0);
+    }
+
+    /**
+     * Run code when a sound becomes louder than a level.
+     * @param limit the level in decibels, eg: 70
+     */
+    //% blockId=sensors_on_loud_sound block="on sound louder than $limit dB"
+    //% limit.min=30 limit.max=120 limit.defl=70
+    //% help=sensors group="Sound" weight=95 blockGap=8
+    export function onLoudSound(limit: number, handler: () => void): void {
+        let before = false;
+        control.runInParallel(() => {
+            while (true) {
+                const is = isLoud(limit);
+                if (is && !before) handler();
+                before = is;
+                pause(50);
+            }
+        });
+    }
+
+    /**
+     * True when the sound is louder than a level.
+     * @param limit the level in decibels, eg: 70
+     */
+    //% blockId=sensors_is_loud block="sound louder than $limit dB"
+    //% limit.min=30 limit.max=120 limit.defl=70
+    //% help=sensors group="Sound" weight=90 blockGap=8
+    export function isLoud(limit: number): boolean {
+        return soundLevel() > limit;
+    }
+
+    /**
+     * The frequency of the strongest note that the microphone hears, or 0 when the sound is too quiet.
+     * @param limit the level under which the answer is 0, in decibels, eg: 50
+     */
+    //% blockId=sensors_sound_frequency block="sound frequency (Hz)||above $limit dB"
+    //% limit.min=30 limit.max=120 limit.defl=50
+    //% help=sensors group="Sound" weight=85
+    export function soundFrequency(limit?: number): number {
+        const hertz = _read(Op.SoundFrequency, limit || 50);
+        return hertz > 0 ? hertz : 0;
+    }
+
+    /**
+     * Choose how long each measurement of the sound level lasts.
+     * @param ms the time in milliseconds, from 1 to 4000, eg: 100
+     */
+    //% blockId=sensors_set_sound_window block="measure the sound level over $ms ms"
+    //% ms.min=1 ms.max=4000 ms.defl=100
+    //% help=sensors group="Microphone in detail" weight=100 blockGap=8 advanced=true
+    export function setSoundWindow(ms: number): void {
+        _read(Op.SoundWindow, ms);
+    }
+
+    /**
+     * True when a measurement of the sound level ended since the last time that the program read one.
+     */
+    //% blockId=sensors_is_sound_ready block="new sound level"
+    //% help=sensors group="Microphone in detail" weight=95 blockGap=8 advanced=true
+    export function isSoundReady(): boolean {
+        return _read(Op.SoundReady, 0) === 1;
+    }
+
+    /**
+     * Record the sound: a list of samples from -32768 to 32767, 16 for each millisecond.
+     * @param count how many samples, up to 4000, eg: 160
+     */
+    //% blockId=sensors_sound_samples block="$count samples of sound"
+    //% count.min=1 count.max=4000 count.defl=160
+    //% help=sensors group="Microphone in detail" weight=90 advanced=true
+    export function soundSamples(count: number): number[] {
+        const record = _record(count);
+        const list: number[] = [];
+        for (let i = 0; i < record.length; i += 2) list.push(record.getNumber(NumberFormat.Int16LE, i));
+        return list;
     }
 
     /**

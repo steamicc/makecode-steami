@@ -1,14 +1,16 @@
 {
-  "temperature": "température",
-  "relative humidity": "humidité relative",
-  "pressure": "pression",
-  "distance": "distance",
-  "lean forward or backward": "pencher en avant ou en arrière",
-  "lean left or right": "pencher à gauche ou à droite",
-  "rotation speed": "vitesse de rotation",
-  "compass heading": "cap de la boussole",
   "battery charge": "charge de la batterie",
   "battery current": "courant de la batterie",
+  "compass heading": "cap de la boussole",
+  "distance": "distance",
+  "drop the board": "lâcher",
+  "lean forward or backward": "pencher en avant ou en arrière",
+  "lean left or right": "pencher à gauche ou à droite",
+  "pressure": "pression",
+  "relative humidity": "humidité relative",
+  "rotation speed": "vitesse de rotation",
   "shake the board": "secouer",
-  "drop the board": "lâcher"
+  "sound frequency": "fréquence du son",
+  "sound level": "niveau sonore",
+  "temperature": "température"
 }

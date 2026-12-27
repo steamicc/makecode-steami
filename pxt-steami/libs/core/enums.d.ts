@@ -163,6 +163,10 @@ declare namespace buttons {
     CalibrateAndSaveCompass = 15,
     Start = 16,
     IsCalibrated = 17,
+    SoundLevel = 18,
+    SoundFrequency = 19,
+    SoundReady = 20,
+    SoundWindow = 21,
     }
 
 // Auto-generated. Do not edit. Really.

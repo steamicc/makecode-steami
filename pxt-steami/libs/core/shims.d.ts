@@ -463,6 +463,12 @@ declare namespace sensors {
     function _read(op: int32, value: number): number;
 
     /**
+     * Record `count` samples of the microphone, on 16 bits. Shorter when the microphone does not answer.
+     */
+    //% async shim=sensors::_record
+    function _record(count: int32): Buffer;
+
+    /**
      * An axis of the last measurement, 0 to 2, or 3 for the strength. It does not sleep, so nobody can measure
      * something else between _read() and this.
      */

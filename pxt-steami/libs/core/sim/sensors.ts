@@ -22,6 +22,8 @@ namespace pxsim {
             turnY: { icon: 'y', unit: '°/s', min: -500, max: 500, step: 10, value: 0 },
             turnZ: { icon: 'z', unit: '°/s', min: -500, max: 500, step: 10, value: 0 },
             heading: { icon: '🧭', unit: '°', min: 0, max: 359, value: 0 },
+            sound: { icon: '🎤', unit: 'dB', min: 20, max: 120, value: 45 },
+            pitch: { icon: '🎵', unit: 'Hz', min: 60, max: 4000, step: 10, value: 440 },
             battery: { icon: '🔋', unit: '%', min: 0, max: 100, value: 80 },
             current: { icon: '⚡', unit: 'mA', min: -200, max: 200, step: 10, value: -60 }
         };
@@ -69,6 +71,10 @@ namespace pxsim {
                     return localization.lf('rotation speed') + ' ' + name.charAt(4).toLowerCase();
                 case 'heading':
                     return localization.lf('compass heading');
+                case 'sound':
+                    return localization.lf('sound level');
+                case 'pitch':
+                    return localization.lf('sound frequency');
                 case 'battery':
                     return localization.lf('battery charge');
                 case 'current':
@@ -165,7 +171,8 @@ namespace pxsim.sensors {
         'BQ27441',
         '',
         '',
-        ''
+        '',
+        'IMP34DT05'
     ];
     const FULL_CAPACITY = 500;
 
@@ -253,9 +260,28 @@ namespace pxsim.sensors {
             case 16:
                 state.started[value] = true;
                 return chips[value] ? 1 : 0;
+            case 18:
+                return state.get('sound');
+            case 19:
+                return state.get('sound') < value ? NaN : state.get('pitch');
+            case 20:
+                return 1;
         }
         // A V1c board has no light sensor, and this one keeps no calibration.
         return 0;
+    }
+
+    // A pure note, as loud and as high as the sliders say. 94 dB is a wave of 16400, with the same gain as the board.
+    export function _record(count: number): void {
+        const done = getResume();
+        const state = boardSensors();
+        const size = Math.max(0, Math.min(4000, count | 0));
+        const top = Math.min(32767, 16400 * Math.pow(10, (state.get('sound') - 94) / 20));
+        const step = (2 * Math.PI * state.get('pitch')) / 16000;
+        const data = new Uint8Array(size * 2);
+        const view = new DataView(data.buffer);
+        for (let i = 0; i < size; i++) view.setInt16(2 * i, Math.round(top * Math.sin(step * i)), true);
+        runtime.schedule(() => done(new RefBuffer(data)), size / 16);
     }
 
     export function _axis(i: number): number {

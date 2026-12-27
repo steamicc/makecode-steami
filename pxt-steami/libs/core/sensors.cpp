@@ -11,6 +11,7 @@
 #include <SteamiISM330DL.h>
 #include <SteamiLight.h>
 #include <SteamiMagnetometer.h>
+#include <SteamiMicrophone.h>
 #include <SteamiPressure.h>
 #include <SteamiTemperature.h>
 
@@ -35,7 +36,11 @@ enum class Op {
     CalibrateCompass,
     CalibrateAndSaveCompass,
     Start,
-    IsCalibrated
+    IsCalibrated,
+    SoundLevel,
+    SoundFrequency,
+    SoundReady,
+    SoundWindow
 };
 
 static SteamiTemperature temperature;
@@ -50,6 +55,7 @@ static SteamiBattery battery;
 static SteamiLight light;
 static SteamiColor color;
 static SteamiGesture gesture;
+static SteamiMicrophone microphone;
 
 // The last three axes read: they belong to the same measurement.
 static SteamiVector axes;
@@ -128,6 +134,8 @@ template <typename F> static void withSensor(int sensor, F f) {
         return f(color);
     case 11:
         return f(gesture);
+    case 12:
+        return f(microphone);
     }
 }
 
@@ -194,6 +202,15 @@ static float read(Op op, float value) {
     }
     case Op::IsCalibrated:
         return isCalibrated(i);
+    case Op::SoundLevel:
+        return microphone.read();
+    case Op::SoundFrequency:
+        return microphone.frequency(value);
+    case Op::SoundReady:
+        return microphone.levelReady();
+    case Op::SoundWindow:
+        microphone.setWindow(i < 1 ? 1 : i > 4000 ? 4000 : i);
+        return 0;
     }
     return NAN;
 }
@@ -209,6 +226,23 @@ TNumber _read(int op, TNumber value) {
     const float result = read(static_cast<Op>(op), number);
     lock.notify();
     return fromFloat(result);
+}
+
+/**
+ * Record `count` samples of the microphone, on 16 bits. Shorter when the microphone does not answer.
+ */
+//% async
+Buffer _record(int count) {
+    count = count < 0 ? 0 : count > 4000 ? 4000 : count;
+    auto samples = mkBuffer(NULL, count * sizeof(int16_t));
+    // The program knows nothing of it yet: keep it from the garbage collector while this sleeps.
+    registerGCObj(samples);
+    lock.wait();
+    const size_t read = microphone.readInto(reinterpret_cast<int16_t *>(samples->data), count);
+    lock.notify();
+    samples->length = read * sizeof(int16_t);
+    unregisterGCObj(samples);
+    return samples;
 }
 
 /**
