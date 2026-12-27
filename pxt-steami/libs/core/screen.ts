@@ -208,7 +208,7 @@ namespace screen {
      * @param place where to write
      * @param size how many times bigger, eg: 1
      */
-    //% place.fieldEditor="imagedropdown" place.fieldOptions.columns="3"
+    //% place.fieldEditor="screenplace" place.fieldOptions.columns="3"
     //% place.fieldOptions.width="240" place.fieldOptions.maxRows="3" place.defl=ScreenPlace.Center
     //% blockId=screen_text block="show text $text||at the $place size $size color $color"
     //% text.shadow=text text.defl="Hello" size.min=1 size.max=4 size.defl=1 color.shadow=screen_color
@@ -254,7 +254,7 @@ namespace screen {
      * @param name the name, over the number
      * @param place where to write
      */
-    //% place.fieldEditor="imagedropdown" place.fieldOptions.columns="3"
+    //% place.fieldEditor="screenplace" place.fieldOptions.columns="3"
     //% place.fieldOptions.width="240" place.fieldOptions.maxRows="3" place.defl=ScreenPlace.Center
     //% blockId=screen_value block="`pictures.value` show value $value||unit $unit name $name at the $place color $color"
     //% unit.shadow=text name.shadow=text color.shadow=screen_color
