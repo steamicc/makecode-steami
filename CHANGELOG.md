@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.3.0](https://github.com/steamicc/makecode-steami/compare/v1.2.0...v1.3.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: ship the blocks of the other modules of the jacdac kit a ([#31](https://github.com/steamicc/makecode-steami/issues/31)) ([25495fd](https://github.com/steamicc/makecode-steami/commit/25495fdd69a084ed1ced9a816c58b5967c3122e8))
+
 # [1.2.0](https://github.com/steamicc/makecode-steami/compare/v1.1.0...v1.2.0) (2026-12-27)
 
 
