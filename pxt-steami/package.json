@@ -53,6 +53,6 @@
         "dapjs": "^2.3.0",
         "pxt-common-packages": "14.2.1",
         "pxt-core": "13.3.3",
-        "pxt-jacdac": "github:steamicc/pxt-jacdac#a33c0c239d22d880d57ab18a17f2d4bc218b2bfd"
+        "pxt-jacdac": "github:steamicc/pxt-jacdac#4f3a829ee653520248409f9d51de266a2836e37d"
     }
 }
