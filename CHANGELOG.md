@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.1](https://github.com/steamicc/makecode-steami/compare/v1.4.0...v1.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* :fire: remove the sign-in, the microsoft logo and the micro:bit tutorials ([#37](https://github.com/steamicc/makecode-steami/issues/37)) ([bdbdffd](https://github.com/steamicc/makecode-steami/commit/bdbdffd86816effe3915d5ab6c36c08cd4178b93))
+
 # [1.4.0](https://github.com/steamicc/makecode-steami/compare/v1.3.0...v1.4.0) (2026-12-27)
 
 
