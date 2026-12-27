@@ -1,25 +1,31 @@
 # Transferring programs to your @boardname@
 
-Most of the time you'll be writing and testing your programs in the [simulator](/device/simulator). Once you've finished your program though, you can **compile** it and run it on your @boardname@. Transferring your program to the @boardname@ is as simple as clicking the **Download** button, or by saving a file to a drive on your computer.
+Try your program in the [simulator](/device/simulator) first. Then send it to the board: with a click from the editor, or as a file.
 
-## Transfer using a WebUSB connection
+## With a click #webusb
 
-With some newer browsers, you can transfer your program to the @boardname@ with a single click. If your browser supports WebUSB, you can use the **one-click download** feature to send your programs to the @boardname@. See the [WebUSB](/device/usb/webusb) page to learn how to pair your @boardname@ with a computer and transfer your programs with a single click.
+Chrome and Edge, on a computer, can write the program on the board directly.
 
-## Downloading your program as file
+1. Connect the board to the computer with a USB cable.
+2. Click the **...** button next to **Download**, then **Connect Device**.
+3. In the window of the browser, choose **STeaMi CMSIS-DAP**, then **Connect**.
+4. Click **Download**. The program starts on the board at the end of the download.
 
-If your browser doesn't support WebUSB or you want to use your computer's file system to transfer your program instead, you can download it to the @boardname@ as a file. When you plug your @boardname@ into USB, a new drive is created with the **@drivename@** label. This is where you'll save your program.
+The browser remembers the board: next time, **Download** is enough.
 
-The basic steps are:
+Once the board is connected, **Show data Device** gives the text and the graphs that the program sends with the ``||console:console||`` blocks.
 
-1. Connect your @boardname@ to your computer with a USB cable.
-2. Click **Download** to download the `.hex` file.
-3. Move the `.hex` file from your computer onto the **@drivename@** drive. The next section has instructions for the browser that you're using.
+## As a file
 
-### ~hint
+With another browser, or if the board cannot be connected:
 
-#### Transfer problems?
+1. Click **Download** to save the program: its name ends with `.hex`.
+2. Copy this file to the **STeaMi** drive, which appears when the board is plugged in.
 
-Transfer not working? See some [troubleshooting tips](/device/usb/troubleshoot).
+The drive goes away then comes back: this is normal, the program is starting.
 
-### ~
+## Troubleshooting #troubleshoot
+
+* **The board is not in the window of the browser.** Try another USB cable: some of them only charge.
+* **The board may be in use by another application.** Close the other tabs and programs that use the board: the Python editor, the wiki, the Arduino IDE. Then try again.
+* **The download fails.** Unplug the board, plug it back, then try again. When the download fails, the editor saves the program: copy the file to the **STeaMi** drive.

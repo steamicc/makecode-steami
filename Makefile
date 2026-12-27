@@ -45,6 +45,21 @@ $(PXT) : install-makecode-steami
 
 .NOTPARALLEL : $(PXT) setup
 
+# The connection to the board, shared with the wiki and the Python editor, for the editor extension
+CONNECTION := pxt-steami/editor/prepend/board-connection.js
+
+$(CONNECTION) : pxt-steami/editor/board-connection.mjs pxt-steami/package.json
+	cd pxt-steami || exit 1
+	node_modules/.bin/esbuild editor/board-connection.mjs --bundle --format=iife --global-name=SteamiBoard --target=es2020 --outfile=editor/prepend/board-connection.js
+
+buildtarget ci serve staticpkg : $(CONNECTION)
+
+.PHONY : test-usb
+test-usb : $(CONNECTION)
+	@cd pxt-steami/editor || exit 1
+	node ../node_modules/typescript/bin/tsc || true # the types of the core have known errors
+	cd ../.. && node --test pxt-steami/editor/test/*.test.cjs
+
 # Create build rule by aliasing pxt buildtarget command
 .PHONY : build
 build : buildtarget
