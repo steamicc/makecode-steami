@@ -56,6 +56,34 @@ void onEvent(int src, int value, Action handler, int flags = 0) {
 }
 
 /**
+ * Registers an event handler, with the flags given to the message bus.
+ */
+//%
+void internalOnEvent(int src, int value, Action handler, int flags = 16) {
+    registerWithDal(src, value, handler, flags);
+}
+
+/**
+ * Reset the device.
+ */
+//% weight=30 async help=control/reset blockGap=8
+//% blockId="control_reset" block="reset"
+void reset() {
+    target_reset();
+}
+
+/**
+ * Block the current fiber for the given microseconds
+ * @param micros number of micro-seconds to wait. eg: 4
+ */
+//% help=control/wait-micros weight=29 async
+//% blockId="control_wait_us" block="wait (µs)%micros"
+//% micros.label="microseconds"
+void waitMicros(int micros) {
+    sleep_us(micros);
+}
+
+/**
  * Blocks the calling thread until the specified event is raised.
  */
 //% help=control/wait-for-event async

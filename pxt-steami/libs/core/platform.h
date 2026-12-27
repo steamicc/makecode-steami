@@ -7,6 +7,7 @@
 #include "STM32Pin.h"
 #include "STM32SPI.h"
 #include "STM32Serial.h"
+#include "STM32SingleWireSerial.h"
 #include "Timer.h"
 
 #include "pinmap.h"
@@ -66,7 +67,7 @@ struct F4_Settings {
 #define CODAL_TIMER Timer
 #define CODAL_SPI codal::STM32SPI
 #define CODAL_I2C codal::STM32I2C
-#define CODAL_JACDAC_WIRE_SERIAL codal::ZSingleWireSerial
+#define CODAL_JACDAC_WIRE_SERIAL codal::STM32SingleWireSerial
 
 #define PERF_NOW() (TIM5->CNT)
 

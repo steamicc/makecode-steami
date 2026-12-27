@@ -30,6 +30,28 @@ declare namespace control {
     function onEvent(src: int32, value: int32, handler: () => void, flags?: int32): void;
 
     /**
+     * Registers an event handler, with the flags given to the message bus.
+     */
+    //% flags.defl=16 shim=control::internalOnEvent
+    function internalOnEvent(src: int32, value: int32, handler: () => void, flags?: int32): void;
+
+    /**
+     * Reset the device.
+     */
+    //% weight=30 async help=control/reset blockGap=8
+    //% blockId="control_reset" block="reset" shim=control::reset
+    function reset(): void;
+
+    /**
+     * Block the current fiber for the given microseconds
+     * @param micros number of micro-seconds to wait. eg: 4
+     */
+    //% help=control/wait-micros weight=29 async
+    //% blockId="control_wait_us" block="wait (µs)%micros"
+    //% micros.label="microseconds" shim=control::waitMicros
+    function waitMicros(micros: int32): void;
+
+    /**
      * Blocks the calling thread until the specified event is raised.
      */
     //% help=control/wait-for-event async
@@ -159,6 +181,32 @@ declare namespace pins {
     //% blockId=pins_pulse_duration block="pulse duration (µs)"
     //% weight=19 shim=pins::pulseDuration
     function pulseDuration(): int32;
+}
+
+
+declare interface DigitalInOutPin {
+    /**
+     * Read a pin or connector as either 0 or 1
+     * @param name pin to read from
+     */
+    //% shim=DigitalInOutPinMethods::digitalRead
+    digitalRead(): boolean;
+
+    /**
+     * Set a pin or connector value to either 0 or 1.
+     * @param name pin to write to
+     * @param value value to set on the pin
+     */
+    //% shim=DigitalInOutPinMethods::digitalWrite
+    digitalWrite(value: boolean): void;
+
+    /**
+     * Set the pull direction of this pin.
+     * @param name pin to set the pull mode on
+     * @param pull one of the pull configurations: PullUp, PullDown, PullNone
+     */
+    //% shim=DigitalInOutPinMethods::setPull
+    setPull(pull: PinPullMode): void;
 }
 
 
