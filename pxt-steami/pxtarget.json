@@ -217,7 +217,9 @@
     },
 
     "appTheme": {
-        "accentColor": "#0089BF",
+        "accentColor": "#ffbf23",
+        "defaultColorTheme": "steami-light",
+        "highContrastColorTheme": "pxt-high-contrast",
         "logoUrl": "https://steami.cc/",
         "logo": "./static/logo.svg",
         "docsLogo": "./static/logo.svg",
@@ -348,9 +350,6 @@
             "zh-CN",
             "zh-TW"
         ],
-        "monacoColors": {
-            "editor.background": "#39474e"
-        },
         "monacoFieldEditors": ["soundeffect-editor", "image-editor"],
         "browserDbPrefixes": {
             "1": "v1",

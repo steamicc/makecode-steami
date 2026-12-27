@@ -2,7 +2,7 @@
      User Global Variables
 *******************************/
 
-@fontName  : 'Open Sans';
+@fontName  : 'Inter';
 
 @red:#CC2936;
 @yellow:#FDC400;
