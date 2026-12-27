@@ -17,4 +17,8 @@ hex=$(find "$site/hexcache" -name '*.hex' -size +100k 2>/dev/null | wc -l)
 tracked=$(grep -rl instrumentationKey "$site" --include='*.html' || true)
 [ -z "$tracked" ] || fail "Telemetry found in: $(echo "$tracked" | head -5 | tr '\n' ' ')"
 
+# pxt sends the images of appTheme to the servers of MakeCode: on this site, only a full address works.
+broken=$(grep -rl '"@cdnUrl@/blob/' "$site" --include='*.html' || true)
+[ -z "$broken" ] || fail "Image missing from the site in: $(echo "$broken" | head -5 | tr '\n' ' ')"
+
 echo "Site ready: $hex compiled firmware file(s), no telemetry, $(du -sh "$site" | cut -f1)."
