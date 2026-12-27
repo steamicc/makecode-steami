@@ -3,7 +3,7 @@
     "description": "STeaMi's Makecode editor",
     "version": "0.0.1",
     "author": "nedseb",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "scripts": {
         "build": "make build",
         "clean": "make clean",
