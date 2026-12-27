@@ -28,7 +28,6 @@ namespace pxsim {
             current: { icon: '⚡', unit: 'mA', min: -200, max: 200, step: 10, value: -60 }
         };
         private moving: { move: string; until: number };
-        private panel: HTMLElement;
         started: Map<boolean> = {};
         axes = [0, 0, 0];
 
@@ -87,22 +86,8 @@ namespace pxsim {
             return name;
         }
 
-        private row(id: string): HTMLElement {
-            if (!this.panel || !this.panel.isConnected) {
-                this.panel = document.createElement('div');
-                this.panel.className = 'sim-sensors';
-                document.body.appendChild(this.panel);
-                document.body.classList.add('with-sensors');
-            }
-            if (this.panel.querySelector(`[data-id="${id}"]`)) return null;
-            const row = document.createElement(id === 'moves' ? 'div' : 'label');
-            row.dataset.id = id;
-            this.panel.appendChild(row);
-            return row;
-        }
-
         private show(name: string): void {
-            const row = this.row(name);
+            const row = panelRow(name);
             if (!row) return;
             const slider = this.sliders[name];
             const label = this.name(name);
@@ -131,7 +116,7 @@ namespace pxsim {
         }
 
         private showMoves(): void {
-            const row = this.row('moves');
+            const row = panelRow('moves', 'div');
             if (!row) return;
             for (const [move, icon] of [
                 ['shake', '👋'],

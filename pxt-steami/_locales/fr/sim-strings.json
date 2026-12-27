@@ -12,5 +12,7 @@
   "shake the board": "secouer",
   "sound frequency": "fréquence du son",
   "sound level": "niveau sonore",
-  "temperature": "température"
+  "temperature": "température",
+  "connect the pad to GND": "relier la pastille à GND",
+  "file of the USB drive": "fichier du lecteur USB"
 }

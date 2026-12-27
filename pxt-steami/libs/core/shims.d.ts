@@ -481,6 +481,78 @@ declare namespace sensors {
     //% shim=sensors::_about
     function _about(sensor: int32, chip: boolean): string;
 }
+declare namespace pads {
+
+    /**
+     * Read a pad (0), write 0 or 1 (1, 2), or choose its mode: input with pull-up, input, output (3 to 5).
+     */
+    //% async shim=pads::_pad
+    function _pad(pad: int32, op: int32): int32;
+}
+declare namespace usbFile {
+
+    /**
+     * Name the file of the USB drive. The content stays.
+     */
+    //% async shim=usbFile::_setName
+    function _setName(name: string, extension: string): boolean;
+
+    /**
+     * Add a line at the end of the file.
+     */
+    //% async shim=usbFile::_writeLine
+    function _writeLine(text: string): boolean;
+
+    /**
+     * True when the file holds nothing.
+     */
+    //% async shim=usbFile::_isEmpty
+    function _isEmpty(): boolean;
+
+    /**
+     * Erase the content of the file.
+     */
+    //% async shim=usbFile::_clear
+    function _clear(): boolean;
+}
+declare namespace steami {
+
+    /**
+     * A text about the board: its release (0), where the release comes from (1), its name (2).
+     */
+    //% async shim=steami::_text
+    function _text(what: int32): string;
+
+    /**
+     * The revision code kept in the board, or -1.
+     */
+    //% async shim=steami::_revision
+    function _revision(): int32;
+
+    /**
+     * True when the board has the chip of a function, a `BoardFunction`.
+     */
+    //% async shim=steami::_has
+    function _has(feature: int32): boolean;
+
+    /**
+     * Keep a name in the board. The other settings stay.
+     */
+    //% async shim=steami::_setName
+    function _setName(name: string): boolean;
+
+    /**
+     * Write the release and the chips of the board on the serial port.
+     */
+    //% async shim=steami::_printInfo
+    function _printInfo(): void;
+
+    /**
+     * The addresses that answer on the internal I2C bus, one byte each.
+     */
+    //% async shim=steami::_scan
+    function _scan(): Buffer;
+}
 declare namespace screen {
 
     /**

@@ -41,7 +41,6 @@
     Compass = 11,
     Watch = 12,
     Face = 13,
-    CustomFace = 14,
     Pixel = 15,
     Line = 16,
     Circle = 17,
