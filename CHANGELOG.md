@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.4.0](https://github.com/steamicc/makecode-steami/compare/v1.3.0...v1.4.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: ship the blocks of the jacdac kit b and climate action kit ([#32](https://github.com/steamicc/makecode-steami/issues/32)) ([6b0511a](https://github.com/steamicc/makecode-steami/commit/6b0511a37748e35e5b1dc25966ac1693c6a15030))
+
 # [1.3.0](https://github.com/steamicc/makecode-steami/compare/v1.2.0...v1.3.0) (2026-12-27)
 
 
