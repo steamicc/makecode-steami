@@ -9,12 +9,22 @@
         "libs/core",
         "libs/settings",
         "libs/jacdac",
+        "libs/jacdac-accelerometer",
         "libs/jacdac-button",
+        "libs/jacdac-distance",
+        "libs/jacdac-humidity",
         "libs/jacdac-led",
+        "libs/jacdac-led-strip",
         "libs/jacdac-light-level",
         "libs/jacdac-magnetic-field-level",
         "libs/jacdac-potentiometer",
-        "libs/jacdac-rotary-encoder"
+        "libs/jacdac-reflected-light",
+        "libs/jacdac-relay",
+        "libs/jacdac-rotary-encoder",
+        "libs/jacdac-servo",
+        "libs/jacdac-soil-moisture",
+        "libs/jacdac-temperature",
+        "libs/jacdac-vibration-motor"
     ],
     "cloud": {
         "workspace": false,
