@@ -207,6 +207,18 @@ namespace radio {
     }
 
     /**
+     * True when a board announced something since the last time this block looked.
+     * @param name the name of the board, eg: "STeaMi-51A0"
+     */
+    //% blockId=radio_is_new block="new announcement from $name"
+    //% name.shadow=text name.defl="STeaMi-51A0"
+    //% help=radio group="Boards nearby" weight=82 blockGap=8
+    export function hasNews(name: string): boolean {
+        listen(true);
+        return _about(3, name) !== 0;
+    }
+
+    /**
      * The names of the STeaMi boards heard in the last 3 seconds, the strongest signal first.
      */
     //% blockId=radio_boards block="boards nearby"

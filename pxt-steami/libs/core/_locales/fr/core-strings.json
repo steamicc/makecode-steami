@@ -272,6 +272,8 @@
   "radio.announceText|block": "annoncer le texte $text",
   "radio.announceText|param|text|defl": "Bonjour",
   "radio.boardsNearby|block": "cartes proches",
+  "radio.hasNews|block": "nouvelle annonce de $name",
+  "radio.hasNews|param|name|defl": "STeaMi-51A0",
   "radio.isHeard|block": "la carte $name est entendue",
   "radio.isHeard|param|name|defl": "STeaMi-51A0",
   "radio.isReady|block": "la radio est prête",

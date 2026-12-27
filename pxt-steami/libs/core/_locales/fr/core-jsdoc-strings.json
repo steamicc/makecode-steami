@@ -156,6 +156,8 @@
   "radio.announceText": "Annonce un texte court en continu, jusqu'à l'annonce suivante.",
   "radio.announceText|param|text": "15 lettres au plus",
   "radio.boardsNearby": "Les noms des cartes STeaMi entendues dans les 3 dernières secondes, le signal le plus fort en premier.",
+  "radio.hasNews": "Vrai quand une carte a annoncé quelque chose depuis la dernière fois que ce bloc a regardé.",
+  "radio.hasNews|param|name": "le nom de la carte",
   "radio.isHeard": "Vrai quand une carte a annoncé quelque chose dans les 3 dernières secondes.",
   "radio.isHeard|param|name": "le nom de la carte",
   "radio.isReady": "Vrai quand la radio de la carte fonctionne.",
