@@ -20,10 +20,17 @@ function allowMessageSimulators() {
 }
 
 /**
+ * The language of the texts of the site, without the region: fr for fr-FR.
+ */
+function siteLanguage() {
+    return pxt.Util.userLanguage().split('-')[0].toLowerCase();
+}
+
+/**
  * A static site has no translation service: the tour in French is a page of its own.
  */
 function chooseTour() {
-    if (/^fr/i.test(pxt.Util.userLanguage()))
+    if (siteLanguage() === 'fr')
         pxt.appTarget.appTheme.tours = { editor: '/tours/editor-tour-fr' };
 }
 
@@ -32,7 +39,7 @@ function chooseTour() {
  * Add those of the site each time that the simulator starts.
  */
 async function loadSimulatorTexts() {
-    const code = pxt.Util.normalizeLanguageCode(pxt.Util.userLanguage())[0];
+    const code = siteLanguage();
     if (/^en/.test(code)) return;
     try {
         const texts = await pxt.Util.httpGetJsonAsync(
@@ -53,7 +60,7 @@ async function loadSimulatorTexts() {
  * Some texts of MakeCode name buttons as in English, or have no translation: those of the site replace them.
  */
 async function loadEditorTexts() {
-    const code = pxt.Util.normalizeLanguageCode(pxt.Util.userLanguage())[0];
+    const code = siteLanguage();
     if (/^en/.test(code)) return;
     try {
         const texts = await pxt.Util.httpGetJsonAsync(
