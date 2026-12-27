@@ -41,10 +41,11 @@ namespace pxsim {
         }
     }
 
-    export class DalBoard extends CoreBoard implements LedBoard {
+    export class DalBoard extends CoreBoard implements LedBoard, ControlMessageBoard {
         ledState: LedState;
         buttonState: CommonButtonState;
         edgeConnectorState: EdgeConnectorState;
+        controlMessageState: ControlMessageState;
 
         viewHost: visuals.BoardHost;
         view: SVGSVGElement;
@@ -56,12 +57,17 @@ namespace pxsim {
 
             this.bus.setNotify(DAL.DEVICE_ID_NOTIFY, DAL.DEVICE_ID_NOTIFY_ONE);
 
+            // messages of the simulators of extensions, as Jacdac
+            this.controlMessageState = new ControlMessageState(this);
+
             //LEDs
             this.builtinParts['leds'] = this.ledState = new LedState([]);
         }
 
         receiveMessage(msg: SimulatorMessage) {
             if (!runtime || runtime.dead) return;
+
+            super.receiveMessage(msg);
 
             switch (msg.type || '') {
                 case 'eventbus': {

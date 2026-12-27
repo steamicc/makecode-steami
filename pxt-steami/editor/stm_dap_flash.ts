@@ -107,7 +107,8 @@ export class STMDAPWrapper implements pxt.packetio.PacketIOWrapper {
     }
 
     sendCustomEventAsync(type: string, payload: Uint8Array): Promise<void> {
-        throw new Error('Method not implemented.');
+        // the packets of the simulators, as Jacdac, stay in the simulator
+        return Promise.resolve();
     }
 
     isTargetReady(): boolean {
