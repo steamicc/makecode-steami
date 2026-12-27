@@ -63,6 +63,15 @@
                 text-align: right;
             }
 
+            /* The file of the USB drive: a line of any length. */
+            .sim-sensors [data-id='usbfile'] output {
+                flex: 1;
+                overflow: hidden;
+                text-align: left;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
             .sim-sensors button {
                 flex: 1;
                 font: inherit;
