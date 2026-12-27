@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.1](https://github.com/steamicc/makecode-steami/compare/v1.14.0...v1.14.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* :lipstick: replace the MakeCode logo of the waiting screen by the STeaMi one ([#58](https://github.com/steamicc/makecode-steami/issues/58)) ([0dcb159](https://github.com/steamicc/makecode-steami/commit/0dcb159b04b087d5c8dccf92536ffef8cf15f973))
+
 # [1.14.0](https://github.com/steamicc/makecode-steami/compare/v1.13.0...v1.14.0) (2026-12-27)
 
 
