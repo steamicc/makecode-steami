@@ -32,6 +32,8 @@ forever(function () {
 
 ## Wait for a button
 
+``||buttons:next button pressed||`` waits as long as needed, and gives the button.
+
 ``||buttons:button pressed within||`` waits for the time you choose. It gives the button that was
 pressed, or 0 when nobody pressed. Only the presses made during the wait count: to miss none in a
 ``||loops:forever||`` loop, use ``||buttons:on button||`` or ``was pressed``.

@@ -125,6 +125,10 @@ namespace pxsim.buttons {
         wait(Infinity, () => resume());
     }
 
+    export function nextPress(): void {
+        const resume = getResume();
+        wait(Infinity, button => resume(button));
+    }
     export function pressedWithin(ms: number): void {
         const resume = getResume();
         wait(Math.max(0, ms), button => resume(button));

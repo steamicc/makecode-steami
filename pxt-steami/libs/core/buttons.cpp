@@ -173,6 +173,16 @@ void waitForPress() {
 }
 
 /**
+ * Wait until a button is pressed, whichever it is, and give this button.
+ */
+//% blockId=buttons_next_press block="next button pressed"
+//% async help=buttons weight=82 blockGap=8
+int nextPress() {
+    waitForPress();
+    return lastPressed;
+}
+
+/**
  * Wait until a button is pressed, and give this button. Give 0 when nobody pressed in time.
  * @param ms the longest wait, in milliseconds, eg: 5000
  */
