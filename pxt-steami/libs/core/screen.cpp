@@ -5,6 +5,11 @@ namespace screen {
 
 static ScreenOps ops;
 
+// For the radio, which shows its activity there.
+SteamiScreen &shared() {
+    return ops.screen;
+}
+
 static RefCollection *asRefCollection(TValue v) {
     return reinterpret_cast<RefCollection *>(v);
 }

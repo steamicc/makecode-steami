@@ -65,6 +65,8 @@
         "screen.cpp",
         "pictures.jres",
         "screen.ts",
+        "radio.cpp",
+        "radio.ts",
         "config.ts",
         "_locales/fr/core-strings.json",
         "_locales/fr/core-jsdoc-strings.json"
@@ -72,7 +74,7 @@
 
     "dependencies": {},
     "codal": {
-        "libraries": ["steamicc/arduino-steami-lib#v0.104.0"]
+        "libraries": ["steamicc/arduino-steami-lib#v0.105.0"]
     },
     "testFiles": [],
 
