@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.16.0](https://github.com/steamicc/makecode-steami/compare/v1.15.3...v1.16.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the blocks of the pins of the edge connector ([#59](https://github.com/steamicc/makecode-steami/issues/59)) ([15fccd0](https://github.com/steamicc/makecode-steami/commit/15fccd03749903496b6a215cbe330de2d67079d3))
+
 ## [1.15.3](https://github.com/steamicc/makecode-steami/compare/v1.15.2...v1.15.3) (2026-12-27)
 
 
