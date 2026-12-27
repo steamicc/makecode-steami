@@ -43,30 +43,6 @@
                 "icon": "/static/providers/github-mark.png",
                 "identity": false,
                 "order": 3
-            },
-            "microsoft": {
-                "id": "microsoft",
-                "name": "Microsoft",
-                "icon": "/static/providers/microsoft-logo.svg",
-                "identity": true,
-                "redirect": true,
-                "order": 1
-            },
-            "google": {
-                "id": "google",
-                "name": "Google",
-                "icon": "/static/providers/google-logo.svg",
-                "identity": true,
-                "redirect": true,
-                "order": 2
-            },
-            "clever": {
-                "id": "clever",
-                "name": "Clever",
-                "icon": "/static/providers/clever-logo.png",
-                "identity": true,
-                "redirect": true,
-                "order": 3
             }
         }
     },
@@ -249,18 +225,8 @@
         "footerLogo": "./static/logo.svg",
         "cardLogo": "./static/icons/apple-touch-icon.png",
         "appLogo": "./static/icons/apple-touch-icon.png",
-        "organization": "Microsoft MakeCode",
-        "organizationUrl": "https://makecode.com/",
-        "organizationLogo": "./static/Microsoft_logo_rgb_W-white_D-square.png",
-        "organizationWideLogo": "./static/Microsoft_logo_rgb_W-white_D.png",
-        "homeScreenHero": {
-            "imageUrl": "./static/hero.svg",
-            "name": "Flashing Heart",
-            "url": "/projects/flashing-heart",
-            "description": "New? Start here!",
-            "cardType": "tutorial"
-        },
-        "homeScreenHeroGallery": "/hero-banner",
+        "organization": "STeaMi",
+        "organizationUrl": "https://steami.cc/",
         "homeUrl": "https://makecode.steami.cc/",
         "embedUrl": "https://makecode.steami.cc/",
         "shareUrl": "https://makecode.steami.cc/",
@@ -284,7 +250,6 @@
             "debugExtensionCode",
             "bluetoothUartConsole",
             "bluetoothPartialFlashing",
-            "identity",
             "blocksErrorList"
         ],
         "bluetoothUartFilters": [
@@ -447,7 +412,6 @@
         "hideReplaceMyCode": true,
         "matchWebUSBDeviceInSim": true,
         "condenseProfile": true,
-        "cloudProfileIcon": "/static/profile/microbit-cloud.png",
         "timeMachine": true,
         "timeMachineDiffInterval": 600000,
         "timeMachineSnapshotInterval": 1800000
