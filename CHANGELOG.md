@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.11.0](https://github.com/steamicc/makecode-steami/compare/v1.10.0...v1.11.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the sensor blocks ([#47](https://github.com/steamicc/makecode-steami/issues/47)) ([f773a34](https://github.com/steamicc/makecode-steami/commit/f773a343cd006d158c3133dd62c7f68b7e000145))
+
 # [1.10.0](https://github.com/steamicc/makecode-steami/compare/v1.9.0...v1.10.0) (2026-12-27)
 
 
