@@ -182,6 +182,12 @@ body.pxt-theme-root .filemenu > .item:first-child * {
   color: var(--pxt-secondary-foreground) !important;
 }
 
+/* index.html of pxt-core shows the Microsoft logo while the editor opens */
+body .ui.loader.main.msft:after {
+  background-image: data-uri("../docs/static/avatar.svg");
+  background-size: 100%;
+}
+
 /* pxt draws the Microsoft logo in the previews of the themes */
 .theme-preview-container .logo,
 .theme-preview .logo {
