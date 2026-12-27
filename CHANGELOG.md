@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.15.2](https://github.com/steamicc/makecode-steami/compare/v1.15.1...v1.15.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* :lipstick: show the steami icon in the tab of the browser ([#66](https://github.com/steamicc/makecode-steami/issues/66)) ([5fab46a](https://github.com/steamicc/makecode-steami/commit/5fab46a4110852faa246dc2701ef88122fe4767a))
+
 ## [1.15.1](https://github.com/steamicc/makecode-steami/compare/v1.15.0...v1.15.1) (2026-12-27)
 
 
