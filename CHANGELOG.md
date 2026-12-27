@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.5.0](https://github.com/steamicc/makecode-steami/compare/v1.4.1...v1.5.0) (2026-12-27)
+
+
+### Features
+
+* :lipstick: give the editor the look of the steami sites, light and dark ([#38](https://github.com/steamicc/makecode-steami/issues/38)) ([2132e9c](https://github.com/steamicc/makecode-steami/commit/2132e9cc7f8372debd506ef973354822f0f9090d))
+
 ## [1.4.1](https://github.com/steamicc/makecode-steami/compare/v1.4.0...v1.4.1) (2026-12-27)
 
 
