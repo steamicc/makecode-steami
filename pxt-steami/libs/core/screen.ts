@@ -94,7 +94,7 @@ enum ScreenInfo {
  * Write and draw on the screen of the board. The drawings show by themselves when the program pauses.
  */
 //% weight=98 color=#0e8c8c icon="\uf26c" block="Screen"
-//% groups='["Screen", "Faces", "Text", "Values", "Shapes", "Colors and sizes"]'
+//% groups='["Screen", "Faces", "Text", "Widgets", "Shapes", "Colors and sizes"]'
 namespace screen {
     // The numbers of ScreenOp in screenops.h.
     const enum Op {
@@ -111,7 +111,6 @@ namespace screen {
         Compass = 11,
         Watch = 12,
         Face = 13,
-        CustomFace = 14,
         Pixel = 15,
         Line = 16,
         Circle = 17,
@@ -255,7 +254,7 @@ namespace screen {
     //% blockId=screen_value block="show value $value||unit $unit name $name at the $place color $color"
     //% unit.shadow=text name.shadow=text color.shadow=screen_color
     //% expandableArgumentMode="toggle" inlineInputMode=inline
-    //% help=screen group="Values" weight=100 blockGap=8
+    //% help=screen group="Widgets" weight=100 blockGap=8
     export function value(value: number, unit?: string, name?: string, place?: ScreenPlace, color?: number): void {
         run(Op.Value, [or(color, WHITE), value, place === undefined ? ScreenPlace.Center : place], unit, name);
     }
@@ -265,13 +264,14 @@ namespace screen {
      * @param value the number
      * @param min the number at the start of the dial, eg: 0
      * @param max the number at the end of the dial, eg: 100
+     * @param thickness the thickness of the dial, on the grid of 128
      */
-    //% blockId=screen_gauge block="show gauge $value from $min to $max||color $color"
-    //% max.defl=100 color.shadow=screen_color
+    //% blockId=screen_gauge block="show gauge $value from $min to $max||color $color thickness $thickness"
+    //% max.defl=100 color.shadow=screen_color thickness.min=1 thickness.max=30 thickness.defl=8
     //% inlineInputMode=inline
-    //% help=screen group="Values" weight=95 blockGap=8
-    export function gauge(value: number, min: number, max: number, color?: number): void {
-        run(Op.Gauge, [or(color, LIGHT), value, min, max]);
+    //% help=screen group="Widgets" weight=95 blockGap=8
+    export function gauge(value: number, min: number, max: number, color?: number, thickness?: number): void {
+        run(Op.Gauge, [or(color, LIGHT), value, min, max, thickness || 0]);
     }
 
     /**
@@ -283,7 +283,7 @@ namespace screen {
     //% blockId=screen_bar block="show bar $value up to $max||lower by $down color $color"
     //% max.defl=100 color.shadow=screen_color
     //% inlineInputMode=inline
-    //% help=screen group="Values" weight=90 blockGap=8
+    //% help=screen group="Widgets" weight=90 blockGap=8
     export function bar(value: number, max: number, down?: number, color?: number): void {
         run(Op.Bar, [or(color, LIGHT), value, max, down || 0]);
     }
@@ -297,9 +297,38 @@ namespace screen {
     //% blockId=screen_graph block="show graph of $values from $min to $max||color $color"
     //% values.shadow=lists_create_with values.defl=math_number max.defl=100 color.shadow=screen_color
     //% inlineInputMode=inline
-    //% help=screen group="Values" weight=85 blockGap=8
+    //% help=screen group="Widgets" weight=85 blockGap=8
     export function graph(values: number[], min: number, max: number, color?: number): void {
         run(Op.Graph, [or(color, LIGHT), min, max].concat(values));
+    }
+
+    // As many points as the graph shows well.
+    const HISTORY = 60;
+    let history: number[] = [];
+
+    /**
+     * Add a number at the right of a curve, and show the curve of the last 60 numbers.
+     * @param value the new number
+     * @param min the number at the bottom, eg: 0
+     * @param max the number at the top, eg: 100
+     */
+    //% blockId=screen_add_to_graph block="add $value to the graph from $min to $max||color $color"
+    //% max.defl=100 color.shadow=screen_color
+    //% inlineInputMode=inline
+    //% help=screen group="Widgets" weight=87 blockGap=8
+    export function addToGraph(value: number, min: number, max: number, color?: number): void {
+        history.push(value);
+        if (history.length > HISTORY) history.shift();
+        graph(history, min, max, color);
+    }
+
+    /**
+     * Forget the numbers of the curve, to start another one.
+     */
+    //% blockId=screen_clear_graph block="empty the graph"
+    //% help=screen group="Widgets" weight=86 blockGap=8
+    export function clearGraph(): void {
+        history = [];
     }
 
     /**
@@ -310,7 +339,7 @@ namespace screen {
     //% blockId=screen_menu block="show menu $items selected $selected||color $color"
     //% items.shadow=lists_create_with items.defl=text color.shadow=screen_color
     //% inlineInputMode=inline
-    //% help=screen group="Values" weight=80 blockGap=8
+    //% help=screen group="Widgets" weight=80 blockGap=8
     export function menu(items: string[], selected: number, color?: number): void {
         if (items.length) run(Op.Menu, [or(color, WHITE), selected], items.join("\n"));
     }
@@ -321,7 +350,7 @@ namespace screen {
      */
     //% blockId=screen_compass block="show compass $heading °||color $color"
     //% color.shadow=screen_color
-    //% help=screen group="Values" weight=75 blockGap=8
+    //% help=screen group="Widgets" weight=75 blockGap=8
     export function compass(heading: number, color?: number): void {
         run(Op.Compass, [or(color, LIGHT), heading]);
     }
@@ -335,7 +364,7 @@ namespace screen {
     //% blockId=screen_watch block="show watch $hours h $minutes min $seconds s||color $color"
     //% color.shadow=screen_color
     //% inlineInputMode=inline
-    //% help=screen group="Values" weight=70 blockGap=8
+    //% help=screen group="Widgets" weight=70 blockGap=8
     export function watch(hours: number, minutes: number, seconds: number, color?: number): void {
         run(Op.Watch, [or(color, LIGHT), hours, minutes, seconds]);
     }
@@ -347,7 +376,7 @@ namespace screen {
      */
     //% blockId=screen_decimals block="show values with $count decimals"
     //% count.min=0 count.max=4 count.defl=1
-    //% help=screen group="Values" weight=65
+    //% help=screen group="Widgets" weight=65
     export function setDecimals(count: number): void {
         run(Op.Decimals, [0, count]);
     }
@@ -365,34 +394,6 @@ namespace screen {
     //% help=screen group="Faces" weight=100 blockGap=8
     export function face(face: ScreenFace, size?: ScreenSize, color?: number): void {
         run(Op.Face, [or(color, YELLOW), face, size || 0]);
-    }
-
-    let drawingSize = ScreenSize.Big;
-    let drawingColor = YELLOW;
-
-    /**
-     * Show your own drawing, 8 squares wide and 8 squares high.
-     * @param drawing the squares
-     */
-    //% blockId=screen_custom_face block="show drawing"
-    //% gridLiteral=1 imageLiteralColumns=8 imageLiteralRows=8
-    //% help=screen group="Faces" weight=95 blockGap=8
-    export function drawing(drawing: string): void {
-        run(Op.CustomFace, [drawingColor, drawingSize], drawing);
-    }
-
-    // A block with a grid keeps no other parameter when the editor makes blocks from JavaScript.
-    /**
-     * Choose the size and the color of your next drawings. Without this block, they are big and yellow.
-     * @param size the whole screen, or a part of it that leaves room for texts
-     */
-    //% blockId=screen_drawing_style block="show next drawings $size color $color"
-    //% color.shadow=screen_color
-    //% inlineInputMode=inline
-    //% help=screen group="Faces" weight=90
-    export function setDrawingStyle(size: ScreenSize, color: number): void {
-        drawingSize = size;
-        drawingColor = color;
     }
 
     /**

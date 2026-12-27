@@ -14,27 +14,38 @@ screen.value(180, "°C")
 screen.gauge(180, 0, 250)
 ```
 
-## Show a face, then your own drawing
+## Show a face
 
 ```blocks
 screen.face(ScreenFace.Happy)
 pause(2000)
 screen.clear()
-screen.setDrawingStyle(ScreenSize.Small, 0xff0000)
-screen.drawing(`
-    . # # . . # # .
-    # # # # # # # #
-    # # # # # # # #
-    # # # # # # # #
-    . # # # # # # .
-    . . # # # # . .
-    . . . # # . . .
-    . . . . . . . .
-    `)
+screen.face(ScreenFace.Heart, ScreenSize.Small, 0xff0000)
+screen.title("STeaMi")
 ```
 
-``||screen:show next drawings||`` chooses the size and the color of your drawings. A small one leaves
-room for texts.
+A small face leaves room for texts. Clear the screen between two faces: the new one is drawn over the old one.
+
+## Use the widgets
+
+A widget is a ready-made drawing for the round screen. Several widgets fit together: a value goes well inside a gauge.
+
+* **value**: a number, with its unit and its name
+* **gauge**: a dial around the screen
+* **bar**: a level under the center
+* **graph**: a curve
+* **menu**: a list with one selected line
+* **compass** and **watch**: a dial with its hands
+
+This program draws the curve of the last measurements:
+
+```blocks
+forever(function () {
+    screen.clear()
+    screen.addToGraph(Math.randomRange(20, 80), 0, 100)
+    pause(500)
+})
+```
 
 ## Choose in a menu
 
