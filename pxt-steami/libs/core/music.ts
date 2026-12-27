@@ -320,7 +320,7 @@ namespace music {
      */
     //% blockId=melody_editor block="$melody" blockHidden=true
     //% duplicateShadowOnDrag
-    //% melody.fieldEditor="melody"
+    //% melody.fieldEditor="melody" melody.defl="C D E F G A B C5 "
     //% melody.fieldOptions.decompileLiterals=true
     //% melody.fieldOptions.decompileIndirectFixedInstances="true"
     //% melody.fieldOptions.decompileArgumentAsString="true"
