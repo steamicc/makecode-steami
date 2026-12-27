@@ -82,7 +82,7 @@ namespace pxsim {
 
 namespace pxsim.pads {
     export function _pad(pad: number, op: number): void {
-        const done = getResume();
+        const done = answerSoon();
         const state = boardParts().boardPads;
         if (pad < 0 || pad > 3) return done(0);
         if (op === 0) return done(state.read(pad));
@@ -94,11 +94,11 @@ namespace pxsim.pads {
 
 namespace pxsim.usbFile {
     export function _setName(name: string, extension: string): void {
-        getResume()(boardParts().boardUsbFile.setName(name, extension));
+        answerSoon()(boardParts().boardUsbFile.setName(name, extension));
     }
 
     export function _writeLine(text: string): void {
-        const done = getResume();
+        const done = answerSoon();
         const file = boardParts().boardUsbFile;
         file.lines.push(text);
         file.show();
@@ -107,14 +107,14 @@ namespace pxsim.usbFile {
     }
 
     export function _isEmpty(): void {
-        const done = getResume();
+        const done = answerSoon();
         const file = boardParts().boardUsbFile;
         file.show();
         done(!file.lines.length);
     }
 
     export function _clear(): void {
-        const done = getResume();
+        const done = answerSoon();
         const file = boardParts().boardUsbFile;
         file.lines = [];
         file.show();
@@ -135,30 +135,30 @@ namespace pxsim.steami {
     ];
 
     export function _text(what: number): void {
-        getResume()(what === 0 ? 'V1c' : what === 1 ? 'config' : boardParts().boardName);
+        answerSoon()(what === 0 ? 'V1c' : what === 1 ? 'config' : boardParts().boardName);
     }
 
     export function _revision(): void {
-        getResume()(131);
+        answerSoon()(131);
     }
 
     export function _has(feature: number): void {
         // Neither light, color nor gesture on a V1c.
-        getResume()(feature >= 0 && feature < 18 && (feature < 8 || feature > 10));
+        answerSoon()(feature >= 0 && feature < 18 && (feature < 8 || feature > 10));
     }
 
     export function _setName(name: string): void {
         boardParts().boardName = name;
-        getResume()(true);
+        answerSoon()(true);
     }
 
     export function _printInfo(): void {
-        const done = getResume();
+        const done = answerSoon();
         control.__log(1, 'STeaMi V1c\n' + chips.map(([address, name]) => `0x${address.toString(16)} ${name}\n`).join(''));
         done(undefined);
     }
 
     export function _scan(): void {
-        getResume()(new RefBuffer(new Uint8Array(chips.map(([address]) => address))));
+        answerSoon()(new RefBuffer(new Uint8Array(chips.map(([address]) => address))));
     }
 }

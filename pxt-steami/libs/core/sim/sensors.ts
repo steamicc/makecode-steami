@@ -210,7 +210,7 @@ namespace pxsim.sensors {
     }
 
     export function _read(op: number, value: number): void {
-        const done = getResume();
+        const done = answerSoon();
         // Nobody can turn this board: the calibration works, after its time.
         if (op === 14 || op === 15) runtime.schedule(() => done(1), value * 1000);
         else done(measure(op, value));
@@ -258,7 +258,7 @@ namespace pxsim.sensors {
 
     // A pure note, as loud and as high as the sliders say. 94 dB is a wave of 16400, with the same gain as the board.
     export function _record(count: number): void {
-        const done = getResume();
+        const done = answerSoon();
         const state = boardSensors();
         const size = Math.max(0, Math.min(4000, count | 0));
         const top = Math.min(32767, 16400 * Math.pow(10, (state.get('sound') - 94) / 20));
