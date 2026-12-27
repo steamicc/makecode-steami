@@ -14,6 +14,7 @@ gh-pages
 **/_locales/*
 !**/_locales/fr
 package-lock.json
+!/tools/examples/package-lock.json
 .vscode/ipch
 *.DS_STORE
 .pxt/
@@ -33,3 +34,10 @@ pxt-steami-backend/https/**/*.pem
 pxt-steami-backend/https/**/*.key
 pxt-steami-backend/https/**/*.crt
 pxt-steami-backend/https/**/*.cert
+
+# Written by tools/examples/build.py
+/pxt-steami/docs/examples.md
+/pxt-steami/docs/examples/
+/pxt-steami/docs/gallery/
+/tools/examples/.cache/
+__pycache__/

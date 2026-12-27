@@ -11,5 +11,27 @@
             "https://microsoft.github.io/ml4f/",
             "https://jacdac.github.io/jacdac-docs/tools/makecode-editor-extension"
         ]
+    },
+    "galleries": {
+        "Premiers programmes": "gallery/premiers",
+        "Bases de la programmation": "gallery/bases",
+        "Premiers montages": "gallery/montages",
+        "LED, boutons et pads": "gallery/led-boutons",
+        "Buzzer et microphone": "gallery/son",
+        "Écran": "gallery/ecran",
+        "Mouvement et boussole": "gallery/mouvement",
+        "Distance": "gallery/distance",
+        "Température, humidité, pression": "gallery/environnement",
+        "Batterie": "gallery/batterie",
+        "Broches et bus": "gallery/broches",
+        "Radio et Bluetooth": "gallery/radio",
+        "Jeux et défis": "gallery/jeux",
+        "Instruments de mesure": "gallery/instruments",
+        "Musique et sons": "gallery/musique",
+        "Objets et animations": "gallery/objets",
+        "Simuler et modéliser": "gallery/modeles",
+        "Cybersécurité": "gallery/cyber",
+        "Mesurer la consommation": "gallery/consommation",
+        "Calibrer les capteurs": "gallery/calibrer"
     }
 }

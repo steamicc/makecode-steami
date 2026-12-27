@@ -311,6 +311,7 @@
   "radio.textOf|block": "texte annoncé par $name",
   "radio.textOf|param|name|defl": "STeaMi-51A0",
   "radio|block": "Radio",
+  "randint|block": "nombre au hasard de %min|à %limit",
   "screen.addToGraph|block": "`pictures.graph` ajouter $value au graphique de $min à $max||couleur $color",
   "screen.arc|block": "dessiner un arc centre x $x y $y rayon $radius début $start ° ouverture $angle ° épaisseur $thickness couleur $color||unité $unit",
   "screen.bar|block": "`pictures.bar` afficher la barre $value sur $max||plus bas de $down couleur $color",
