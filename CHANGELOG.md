@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.2.0](https://github.com/steamicc/makecode-steami/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: ship jacdac and the button blocks with the editor ([#28](https://github.com/steamicc/makecode-steami/issues/28)) ([6fc0080](https://github.com/steamicc/makecode-steami/commit/6fc0080eee11fad2222e6b4305713a03323f07ff))
+
 # [1.1.0](https://github.com/steamicc/makecode-steami/compare/v1.0.2...v1.1.0) (2026-12-27)
 
 
