@@ -18,6 +18,8 @@ jobs:
             issues: write # to be able to comment on released issues
             pull-requests: write # to be able to comment on released pull requests
             id-token: write # to enable use of OIDC for npm provenance
+        outputs:
+            tag: ${{ steps.released.outputs.tag }}
         strategy:
             matrix:
                 node-version: [24.x]
@@ -59,3 +61,25 @@ jobs:
               run: |
                   git config --unset core.hooksPath
                   npx semantic-release
+            # semantic-release leaves HEAD on its release commit, with the new
+            # tag. No release: HEAD is the commit pushed on main, without a tag.
+            - name: Read the released version
+              id: released
+              run: |
+                  tag=$(git tag --points-at HEAD --list 'v*' | tail -n 1)
+                  echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+    # Separate job, so that only it gets actions: write.
+    deploy:
+        name: Deploy the editor
+        needs: release
+        if: needs.release.outputs.tag != ''
+        runs-on: ubuntu-latest
+        permissions:
+            actions: write
+        steps:
+            - name: Dispatch the deployment
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ needs.release.outputs.tag }}
+              run: gh workflow run deploy.yml -R "$GITHUB_REPOSITORY" --ref main -f ref="$TAG"

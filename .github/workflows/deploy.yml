@@ -1,0 +1,80 @@
+name: Deploy
+
+# Builds the static editor and publishes it on GitHub Pages, at
+# https://makecode.steami.cc. Never on a push: release.yml dispatches this
+# workflow after a new release. It can also be run by hand from the Actions tab
+# (input ref: a branch, a tag or a commit; main by default), always on the
+# branch main, the only one that the github-pages environment accepts.
+#
+# On a pull request that touches the deployment, the site is built and checked,
+# not published.
+
+on:
+    workflow_dispatch:
+        inputs:
+            ref:
+                description: Branch, tag or commit to deploy
+                required: true
+                default: main
+                type: string
+    pull_request:
+        paths:
+            - .github/workflows/deploy.yml
+            - .github/scripts/check-static-site.sh
+            - pxt-steami/docfiles/**
+
+permissions:
+    contents: read
+
+# One deployment at a time, and never cancel one that is running.
+concurrency:
+    group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+    cancel-in-progress: false
+
+jobs:
+    build:
+        name: Build the static editor
+        runs-on: ubuntu-latest
+        container:
+            image: letssteam/makecode-toolchain:latest
+            options: --user 1001 --security-opt no-new-privileges
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  # Empty on a pull request: its merge commit.
+                  ref: ${{ inputs.ref }}
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24.x
+            - run: npm run setup
+            - run: npm run build
+            - run: npm run package
+            - name: Check the site
+              run: .github/scripts/check-static-site.sh static
+            - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+              with:
+                  path: static
+
+    deploy:
+        name: Deploy to GitHub Pages
+        needs: build
+        if: github.event_name == 'workflow_dispatch'
+        runs-on: ubuntu-latest
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+        steps:
+            # GitHub at times does not list the artifact yet (« Found 0 artifact(s) »,
+            # seen on micropython-steami-editor): the same one is then deployed again.
+            - id: deploy
+              continue-on-error: true
+              uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+            - if: steps.deploy.outcome == 'failure'
+              run: sleep 30
+            - id: retry
+              if: steps.deploy.outcome == 'failure'
+              uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
