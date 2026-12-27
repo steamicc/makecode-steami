@@ -445,6 +445,15 @@ declare namespace buttons {
     //% help=buttons weight=75 shim=buttons::button
     function button(button: BoardButton): int32;
 }
+declare namespace music {
+
+    /**
+     * Play a square wave on the buzzer until the next call, or make it silent. The buzzer has no volume: a
+     * wave that is high for less time is less loud. At 100 it is high for half of the time, as tone() does.
+     */
+    //% shim=music::_buzzer
+    function _buzzer(frequency: int32, volume: int32): void;
+}
 declare namespace screen {
 
     /**

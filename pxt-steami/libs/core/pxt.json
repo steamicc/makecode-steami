@@ -53,6 +53,8 @@
         "usb.cpp",
         "leds.cpp",
         "buttons.cpp",
+        "music.cpp",
+        "music.ts",
         "screenops.h",
         "screen.cpp",
         "screen.ts",
