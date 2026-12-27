@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.8.0](https://github.com/steamicc/makecode-steami/compare/v1.7.0...v1.8.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the screen blocks, drawn by the code of the board in the simulator ([#43](https://github.com/steamicc/makecode-steami/issues/43)) ([0be8b8d](https://github.com/steamicc/makecode-steami/commit/0be8b8dbd653b67d58bd76c522dd378fb21d19fa))
+
 # [1.7.0](https://github.com/steamicc/makecode-steami/compare/v1.6.0...v1.7.0) (2026-12-27)
 
 
