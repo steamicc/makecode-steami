@@ -123,6 +123,7 @@
   "music.changeTempoBy|block": "changer le tempo de $value bpm",
   "music.isPlaying|block": "un son est en cours",
   "music.melodyEditor|block": "$melody",
+  "music.melodyEditor|param|melody|defl": "C D E F G A B C5 ",
   "music.noteFrequency|block": "$name",
   "music.playMelody|block": "jouer la mélodie $melody au tempo $tempo bpm||$mode",
   "music.playNotes|block": "jouer les notes $notes||$mode",
