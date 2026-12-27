@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.17.0](https://github.com/steamicc/makecode-steami/compare/v1.16.2...v1.17.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: round to decimals, wait for the next button, change case, measure a list ([#70](https://github.com/steamicc/makecode-steami/issues/70)) ([30d1640](https://github.com/steamicc/makecode-steami/commit/30d1640dbfd5b80893f5d547d93689f7649c94dc))
+
 ## [1.16.2](https://github.com/steamicc/makecode-steami/compare/v1.16.1...v1.16.2) (2026-12-27)
 
 
