@@ -454,6 +454,27 @@ declare namespace music {
     //% shim=music::_buzzer
     function _buzzer(frequency: int32, volume: int32): void;
 }
+declare namespace sensors {
+
+    /**
+     * Read a sensor. Other fibers may run meanwhile.
+     */
+    //% async shim=sensors::_read
+    function _read(op: int32, value: number): number;
+
+    /**
+     * An axis of the last measurement, 0 to 2, or 3 for the strength. It does not sleep, so nobody can measure
+     * something else between _read() and this.
+     */
+    //% shim=sensors::_axis
+    function _axis(i: int32): number;
+
+    /**
+     * The name of the chip of a sensor, or what is wrong with it.
+     */
+    //% shim=sensors::_about
+    function _about(sensor: int32, chip: boolean): string;
+}
 declare namespace screen {
 
     /**

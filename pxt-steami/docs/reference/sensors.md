@@ -1,0 +1,72 @@
+# Sensors
+
+The sensors of the board. A block starts its sensor by itself, the first time that the program uses it.
+In the simulator, a slider appears under the board for each sensor of the program.
+
+## Measure the air
+
+```blocks
+forever(function () {
+    screen.clear()
+    screen.title("AIR")
+    screen.value(sensors.temperature(), "°C")
+    pause(1000)
+})
+```
+
+The board warms its own sensor: it shows a few degrees more than the air of the room.
+
+## Measure a distance
+
+``||sensors:distance||`` gives -1 when the sensor sees nothing.
+
+```blocks
+forever(function () {
+    if (sensors.isNear(100)) {
+        music.tone(1000, 100)
+    }
+    pause(200)
+})
+```
+
+## React to a movement
+
+```blocks
+sensors.onMove(BoardMove.Shaken, function () {
+    leds.setLedRGB(AllColors.Red)
+})
+sensors.onMove(BoardMove.ScreenDown, function () {
+    leds.setLedRGBOff()
+})
+```
+
+## Find the north
+
+Calibrate the compass first: turn the board in every direction until the end. Then hold it flat, far from
+magnets and iron.
+
+```blocks
+sensors.calibrateCompass(12)
+forever(function () {
+    screen.clear()
+    screen.compass(sensors.heading())
+    pause(100)
+})
+```
+
+## Read the battery
+
+```blocks
+screen.gauge(sensors.battery(BatteryValue.Charge), 0, 100)
+```
+
+## Light, color and gesture
+
+These sensors are on the V1a and V1b boards. A V1c board does not have them: their blocks give 0, and
+``||sensors:ready||`` is false.
+
+```blocks
+if (sensors.isReady(BoardSensor.Light)) {
+    screen.value(sensors.light())
+}
+```

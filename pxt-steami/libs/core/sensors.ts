@@ -1,0 +1,511 @@
+enum DistanceUnit {
+    //% block="mm"
+    Millimeters,
+    //% block="cm"
+    Centimeters,
+    //% block="m"
+    Meters
+}
+
+enum BoardAxis {
+    //% block="x"
+    X,
+    //% block="y"
+    Y,
+    //% block="z"
+    Z,
+    //% block="strength"
+    Strength
+}
+
+enum AxesOf {
+    //% block="acceleration"
+    Acceleration,
+    //% block="rotation"
+    Rotation,
+    //% block="magnetic field"
+    MagneticField
+}
+
+// In the order of SteamiISM330DL::Orientation.
+enum BoardPosition {
+    //% block="screen up"
+    ScreenUp = 1,
+    //% block="screen down"
+    ScreenDown = 0,
+    //% block="top edge down"
+    TopDown = 2,
+    //% block="bottom edge down"
+    BottomDown = 3,
+    //% block="left edge down"
+    LeftDown = 5,
+    //% block="right edge down"
+    RightDown = 4,
+    //% block="moving"
+    Moving = 6
+}
+
+enum BoardMove {
+    //% block="shaken"
+    Shaken = 10,
+    //% block="falling"
+    Falling = 11,
+    //% block="screen up"
+    ScreenUp = 1,
+    //% block="screen down"
+    ScreenDown = 0,
+    //% block="top edge down"
+    TopDown = 2,
+    //% block="bottom edge down"
+    BottomDown = 3,
+    //% block="left edge down"
+    LeftDown = 5,
+    //% block="right edge down"
+    RightDown = 4
+}
+
+enum BatteryValue {
+    //% block="charge (\\%)"
+    Charge,
+    //% block="voltage (V)"
+    Voltage,
+    //% block="current (mA)"
+    Current,
+    //% block="remaining capacity (mAh)"
+    Capacity,
+    //% block="full capacity (mAh)"
+    FullCapacity,
+    //% block="time left (min)"
+    MinutesLeft,
+    //% block="health (\\%)"
+    Health,
+    //% block="temperature (°C)"
+    Temperature
+}
+
+enum LightChannel {
+    //% block="red"
+    Red,
+    //% block="green"
+    Green,
+    //% block="blue"
+    Blue
+}
+
+// In the order of SteamiGesture::Direction.
+enum HandGesture {
+    //% block="none"
+    None,
+    //% block="left"
+    Left,
+    //% block="right"
+    Right,
+    //% block="up"
+    Up,
+    //% block="down"
+    Down,
+    //% block="near"
+    Near,
+    //% block="far"
+    Far
+}
+
+enum BoardSensor {
+    //% block="thermometer"
+    Thermometer,
+    //% block="humidity sensor"
+    Humidity,
+    //% block="pressure sensor"
+    Pressure,
+    //% block="distance sensor"
+    Distance,
+    //% block="accelerometer"
+    Accelerometer,
+    //% block="gyroscope"
+    Gyroscope,
+    //% block="magnetometer"
+    Magnetometer,
+    //% block="compass"
+    Compass,
+    //% block="battery"
+    Battery,
+    //% block="light sensor"
+    Light,
+    //% block="color sensor"
+    Color,
+    //% block="gesture sensor"
+    Gesture
+}
+
+enum SensorDetail {
+    //% block="state"
+    State,
+    //% block="chip"
+    Chip
+}
+
+/**
+ * Measure with the sensors of the board. A block starts its sensor by itself the first time.
+ */
+//% weight=96 color=#2f7d32 icon="\uf2c9" block="Sensors"
+//% groups='["Climate", "Distance", "Movement", "Compass", "Battery", "Light, color and gesture (V1a and V1b)", "Check the sensors"]'
+namespace sensors {
+    // The numbers of Op in sensors.cpp.
+    const enum Op {
+        Temperature = 0,
+        Humidity = 1,
+        DewPoint = 2,
+        Pressure = 3,
+        Altitude = 4,
+        Distance = 5,
+        ReadAxes = 6,
+        Axis = 7,
+        Orientation = 8,
+        Heading = 9,
+        Battery = 10,
+        Light = 11,
+        Color = 12,
+        Gesture = 13,
+        CalibrateCompass = 14,
+        CalibrateAndSaveCompass = 15,
+        Start = 16,
+        IsCalibrated = 17
+    }
+
+    /**
+     * The temperature in degrees Celsius. The board warms its own sensor by a few degrees.
+     */
+    //% blockId=sensors_temperature block="temperature (°C)"
+    //% help=sensors group="Climate" weight=100 blockGap=8
+    export function temperature(): number {
+        return _read(Op.Temperature, 0);
+    }
+
+    /**
+     * How much water the air holds, in percent of what it could hold.
+     */
+    //% blockId=sensors_humidity block="relative humidity (\\%)"
+    //% help=sensors group="Climate" weight=95 blockGap=8
+    export function humidity(): number {
+        return _read(Op.Humidity, 0);
+    }
+
+    /**
+     * The pressure of the air in hectopascals.
+     */
+    //% blockId=sensors_pressure block="pressure (hPa)"
+    //% help=sensors group="Climate" weight=90 blockGap=8
+    export function pressure(): number {
+        return _read(Op.Pressure, 0);
+    }
+
+    /**
+     * The temperature at which the water of the air becomes dew.
+     */
+    //% blockId=sensors_dew_point block="dew point (°C)"
+    //% help=sensors group="Climate" weight=85 blockGap=8
+    export function dewPoint(): number {
+        return _read(Op.DewPoint, 0);
+    }
+
+    /**
+     * The altitude, computed from the pressure of the air.
+     * @param seaLevel the pressure at the level of the sea, that the weather changes, eg: 1013.25
+     */
+    //% blockId=sensors_altitude block="altitude (m)||for $seaLevel hPa at sea level"
+    //% seaLevel.defl=1013.25
+    //% help=sensors group="Climate" weight=80
+    export function altitude(seaLevel?: number): number {
+        return _read(Op.Altitude, seaLevel || 1013.25);
+    }
+
+    /**
+     * How far the thing in front of the board is, or -1 when the sensor sees nothing.
+     * @param unit the unit
+     */
+    //% blockId=sensors_distance block="distance ($unit)"
+    //% help=sensors group="Distance" weight=100 blockGap=8
+    export function distance(unit: DistanceUnit): number {
+        const mm = _read(Op.Distance, 0);
+        if (!(mm >= 0)) return -1;
+        return unit === DistanceUnit.Centimeters ? mm / 10 : unit === DistanceUnit.Meters ? mm / 1000 : mm;
+    }
+
+    /**
+     * True when something is nearer than a distance.
+     * @param limit the distance in millimeters, eg: 100
+     */
+    //% blockId=sensors_is_near block="something nearer than $limit mm"
+    //% limit.defl=100
+    //% help=sensors group="Distance" weight=95
+    export function isNear(limit: number): boolean {
+        const mm = distance(DistanceUnit.Millimeters);
+        return mm >= 0 && mm < limit;
+    }
+
+    /**
+     * Run code when the board moves, or when it takes a position.
+     * @param move the movement or the position
+     */
+    //% blockId=sensors_on_move block="on board $move"
+    //% help=sensors group="Movement" weight=100 blockGap=8
+    export function onMove(move: BoardMove, handler: () => void): void {
+        let before = true;
+        const now = () => {
+            if (move === BoardMove.Shaken) return isShaken();
+            if (move === BoardMove.Falling) return isFalling();
+            return position() === (move as number);
+        };
+        control.runInParallel(() => {
+            before = now();
+            while (true) {
+                pause(50);
+                const is = now();
+                if (is && !before) handler();
+                before = is;
+            }
+        });
+    }
+
+    /**
+     * The acceleration, in g. A board at rest measures the gravity: 1 g.
+     * @param axis the axis, or the strength of the three together
+     */
+    //% blockId=sensors_acceleration block="acceleration $axis (g)"
+    //% help=sensors group="Movement" weight=95 blockGap=8
+    export function acceleration(axis: BoardAxis): number {
+        return axisOf(AxesOf.Acceleration, axis);
+    }
+
+    /**
+     * How fast the board turns, in degrees per second.
+     * @param axis the axis, or the strength of the three together
+     */
+    //% blockId=sensors_rotation block="rotation speed $axis (°/s)"
+    //% help=sensors group="Movement" weight=90 blockGap=8
+    export function rotation(axis: BoardAxis): number {
+        return axisOf(AxesOf.Rotation, axis);
+    }
+
+    /**
+     * True when someone shakes the board.
+     * @param limit the acceleration to go over, in g, eg: 2
+     */
+    //% blockId=sensors_is_shaken block="board shaken||more than $limit g"
+    //% limit.defl=2
+    //% help=sensors group="Movement" weight=85 blockGap=8
+    export function isShaken(limit?: number): boolean {
+        return acceleration(BoardAxis.Strength) > (limit || 2);
+    }
+
+    /**
+     * True when the board falls: it does not feel its weight any more.
+     * @param limit the acceleration to go under, in g, eg: 0.3
+     */
+    //% blockId=sensors_is_falling block="board falling||less than $limit g"
+    //% limit.defl=0.3
+    //% help=sensors group="Movement" weight=80 blockGap=8
+    export function isFalling(limit?: number): boolean {
+        return acceleration(BoardAxis.Strength) < (limit || 0.3);
+    }
+
+    /**
+     * True when the board is in a position.
+     * @param place the position
+     */
+    //% blockId=sensors_is_position block="board has $place"
+    //% help=sensors group="Movement" weight=75 blockGap=8
+    export function isPosition(place: BoardPosition): boolean {
+        return position() === place;
+    }
+
+    /**
+     * The position of the board, or -1 when the sensor does not answer.
+     */
+    //% blockId=sensors_position block="position of the board"
+    //% help=sensors group="Movement" weight=70 blockGap=8
+    export function position(): number {
+        return _read(Op.Orientation, 0);
+    }
+
+    /**
+     * The three axes x, y and z of one measurement, in a list.
+     * @param what what to measure
+     */
+    //% blockId=sensors_axes block="x, y and z of $what"
+    //% help=sensors group="Movement" weight=65
+    export function axes(what: AxesOf): number[] {
+        _read(Op.ReadAxes, what);
+        return [_axis(0), _axis(1), _axis(2)];
+    }
+
+    /**
+     * Where the top of the board points, in degrees from the north, clockwise. Calibrate the compass first.
+     * @param tilted false when the board is flat, true to correct the measurement when it leans
+     */
+    //% blockId=sensors_heading block="compass heading (°)||board leaning $tilted"
+    //% tilted.shadow=toggleYesNo
+    //% help=sensors group="Compass" weight=100 blockGap=8
+    export function heading(tilted?: boolean): number {
+        return _read(Op.Heading, tilted ? 1 : 0);
+    }
+
+    /**
+     * Where the top of the board points: N, NE, E, SE, S, SW, W or NW. Hold the board flat.
+     */
+    //% blockId=sensors_direction block="compass direction"
+    //% help=sensors group="Compass" weight=95 blockGap=8
+    export function direction(): string {
+        const angle = heading();
+        if (!(angle >= 0)) return "";
+        return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(angle / 45) % 8];
+    }
+
+    /**
+     * The magnetic field, in microteslas. A magnet or iron nearby changes it.
+     * @param axis the axis, or the strength of the three together
+     */
+    //% blockId=sensors_magnetic_field block="magnetic field $axis (µT)"
+    //% help=sensors group="Compass" weight=90 blockGap=8
+    export function magneticField(axis: BoardAxis): number {
+        return axisOf(AxesOf.MagneticField, axis);
+    }
+
+    let calibrated = false;
+
+    /**
+     * Calibrate the compass: turn the board in every direction until the end.
+     * @param seconds how long it lasts, eg: 12
+     * @param save true to keep the result in the board after the program
+     */
+    //% blockId=sensors_calibrate_compass block="calibrate the compass for $seconds s||and save it $save"
+    //% seconds.min=5 seconds.max=60 seconds.defl=12 save.shadow=toggleYesNo
+    //% help=sensors group="Compass" weight=85 blockGap=8
+    export function calibrateCompass(seconds: number, save?: boolean): void {
+        calibrated = _read(save ? Op.CalibrateAndSaveCompass : Op.CalibrateCompass, seconds) === 1;
+    }
+
+    /**
+     * True when the last calibration of the program worked. It fails when the board did not turn enough.
+     */
+    //% blockId=sensors_calibration_worked block="the calibration worked"
+    //% help=sensors group="Compass" weight=80
+    export function calibrationWorked(): boolean {
+        return calibrated;
+    }
+
+    /**
+     * A value of the battery. The time left is -1 when the battery does not lose its charge.
+     * @param value what to read
+     */
+    //% blockId=sensors_battery block="battery $value"
+    //% help=sensors group="Battery" weight=100 blockGap=8
+    export function battery(value: BatteryValue): number {
+        return _read(Op.Battery, value);
+    }
+
+    /**
+     * True while the battery charges.
+     */
+    //% blockId=sensors_is_charging block="battery charging"
+    //% help=sensors group="Battery" weight=95
+    export function isCharging(): boolean {
+        return battery(BatteryValue.Current) > 0;
+    }
+
+    /**
+     * How much light the sensor receives, without unit. Always 0 on a V1c board, which has no light sensor.
+     */
+    //% blockId=sensors_light block="light"
+    //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=100 blockGap=8 advanced=true
+    export function light(): number {
+        return _read(Op.Light, 0);
+    }
+
+    /**
+     * How much light of a color the sensor receives, without unit. Always 0 on a V1c board.
+     * @param channel the color
+     */
+    //% blockId=sensors_color_channel block="amount of $channel light"
+    //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=95 blockGap=8 advanced=true
+    export function colorChannel(channel: LightChannel): number {
+        return _read(Op.Color, channel);
+    }
+
+    /**
+     * The color in front of the sensor, for the blocks of the screen. Always black on a V1c board.
+     */
+    //% blockId=sensors_color block="color seen"
+    //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=90 blockGap=8 advanced=true
+    export function color(): number {
+        return _read(Op.Color, 3);
+    }
+
+    /**
+     * Wait for a gesture of the hand. Gives "none" at the end of the time, and at once on a V1c board.
+     * @param ms how long to wait, in milliseconds, eg: 2000
+     */
+    //% blockId=sensors_wait_gesture block="gesture seen within $ms ms"
+    //% ms.shadow=timePicker ms.defl=2000
+    //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=85 blockGap=8 advanced=true
+    export function waitForGesture(ms: number): number {
+        return _read(Op.Gesture, ms);
+    }
+
+    /**
+     * A gesture, to compare with the one that the sensor saw.
+     */
+    //% blockId=sensors_gesture block="gesture $name"
+    //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=80 advanced=true
+    export function gesture(name: HandGesture): number {
+        return name;
+    }
+
+    /**
+     * Start a sensor at the beginning of the program, instead of at its first measurement.
+     * @param sensor the sensor
+     */
+    //% blockId=sensors_start block="start the $sensor"
+    //% help=sensors group="Check the sensors" weight=100 blockGap=8 advanced=true
+    export function start(sensor: BoardSensor): void {
+        _read(Op.Start, sensor);
+    }
+
+    /**
+     * Start a sensor, and tell if it answers.
+     * @param sensor the sensor
+     */
+    //% blockId=sensors_is_ready block="$sensor ready"
+    //% help=sensors group="Check the sensors" weight=95 blockGap=8 advanced=true
+    export function isReady(sensor: BoardSensor): boolean {
+        return _read(Op.Start, sensor) === 1;
+    }
+
+    /**
+     * A text about a sensor: "ok" or what is wrong, or the name of its chip.
+     * @param detail what to tell
+     * @param sensor the sensor
+     */
+    //% blockId=sensors_about block="$detail of the $sensor"
+    //% help=sensors group="Check the sensors" weight=90 blockGap=8 advanced=true
+    export function about(detail: SensorDetail, sensor: BoardSensor): string {
+        const ready = isReady(sensor);
+        if (detail === SensorDetail.State && ready) return "ok";
+        return _about(sensor, detail === SensorDetail.Chip);
+    }
+
+    /**
+     * True when a sensor uses a calibration kept in the board.
+     * @param sensor the sensor
+     */
+    //% blockId=sensors_is_calibrated block="calibration of the $sensor in use"
+    //% help=sensors group="Check the sensors" weight=85 advanced=true
+    export function isCalibrated(sensor: BoardSensor): boolean {
+        return _read(Op.IsCalibrated, sensor) === 1;
+    }
+
+    function axisOf(what: AxesOf, axis: BoardAxis): number {
+        _read(Op.ReadAxes, what);
+        return _axis(axis);
+    }
+}

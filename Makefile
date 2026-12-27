@@ -52,6 +52,8 @@ build : buildtarget
 # Create package rule by aliasing pxt staticpkg command
 .PHONY : package
 package : staticpkg
+	@# The static site has no translation service: it reads these files.
+	mkdir -p static/locales && cp -r pxt-steami/_locales/. static/locales/
 
 static/target.json : staticpkg
 

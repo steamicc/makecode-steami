@@ -143,4 +143,26 @@ declare namespace leds {
 declare namespace buttons {
 }
 
+
+    declare const enum Op {
+    Temperature = 0,
+    Humidity = 1,
+    DewPoint = 2,
+    Pressure = 3,
+    Altitude = 4,
+    Distance = 5,
+    ReadAxes = 6,
+    Axis = 7,
+    Orientation = 8,
+    Heading = 9,
+    Battery = 10,
+    Light = 11,
+    Color = 12,
+    Gesture = 13,
+    CalibrateCompass = 14,
+    CalibrateAndSaveCompass = 15,
+    Start = 16,
+    IsCalibrated = 17,
+    }
+
 // Auto-generated. Do not edit. Really.

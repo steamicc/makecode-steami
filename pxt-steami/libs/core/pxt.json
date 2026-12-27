@@ -55,6 +55,8 @@
         "buttons.cpp",
         "music.cpp",
         "music.ts",
+        "sensors.cpp",
+        "sensors.ts",
         "screenops.h",
         "screen.cpp",
         "screen.ts",
