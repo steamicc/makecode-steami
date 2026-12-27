@@ -59,6 +59,8 @@
         "sensors.ts",
         "board.cpp",
         "board.ts",
+        "edge.cpp",
+        "edge.ts",
         "screenops.h",
         "screen.cpp",
         "pictures.jres",
