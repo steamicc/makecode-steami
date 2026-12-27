@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.15.0](https://github.com/steamicc/makecode-steami/compare/v1.14.2...v1.15.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: send data to the computer with blocks for beginners ([#56](https://github.com/steamicc/makecode-steami/issues/56)) ([31f70ff](https://github.com/steamicc/makecode-steami/commit/31f70ff128dbe2498eba2267744d758216d4f502))
+
 ## [1.14.2](https://github.com/steamicc/makecode-steami/compare/v1.14.1...v1.14.2) (2026-12-27)
 
 
