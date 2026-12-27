@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.6.0](https://github.com/steamicc/makecode-steami/compare/v1.5.0...v1.6.0) (2026-12-27)
+
+
+### Features
+
+* :lipstick: add a steami banner to the home page ([#40](https://github.com/steamicc/makecode-steami/issues/40)) ([154f103](https://github.com/steamicc/makecode-steami/commit/154f10306be87f3b6bddc67d24a058886a53e541))
+
 # [1.5.0](https://github.com/steamicc/makecode-steami/compare/v1.4.1...v1.5.0) (2026-12-27)
 
 
