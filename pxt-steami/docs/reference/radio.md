@@ -42,6 +42,8 @@ radio.onReceivedValue(function (name, value) {
 })
 ```
 
+A text can have a name too, for a question and its answer: ``||radio:radio send text question = ...||``.
+
 ## Announcements
 
 An announcement repeats all the time, and the boards nearby read the last one.
@@ -53,6 +55,8 @@ forever(function () {
     pause(200)
 })
 ```
+
+``||radio:announce Door = 1||`` announces under a name that you choose: another board reads it with ``||radio:number announced by Door||``.
 
 ## Boards nearby
 

@@ -7,6 +7,7 @@ namespace radio {
     let onText: (receivedText: string) => void;
     let onNumber: (receivedNumber: number) => void;
     let onValue: (name: string, value: number) => void;
+    let onNamedText: (name: string, text: string) => void;
     let receiving = false;
     let lastSender = "";
 
@@ -22,7 +23,9 @@ namespace radio {
                     const value = _part(1);
                     const sender = _part(2);
                     lastSender = sender ? "STeaMi-" + sender : "";
-                    if (kind === 0 || kind === 3) {
+                    if (kind === 3 && name) {
+                        if (onNamedText) onNamedText(name, value);
+                    } else if (kind === 0 || kind === 3) {
                         if (onText) onText(value);
                     } else if (name) {
                         if (onValue) onValue(name, parseFloat(value));
@@ -61,9 +64,21 @@ namespace radio {
      */
     //% blockId=radio_send_value block="radio send value $name = $value"
     //% name.shadow=text name.defl="x"
-    //% help=radio group="Messages" weight=90
+    //% help=radio group="Messages" weight=90 blockGap=8
     export function sendValue(name: string, value: number): void {
         _send(1, name, value, "");
+    }
+
+    /**
+     * Send a text with its name to all the boards of the group. It takes about half a second.
+     * @param name the name, eg: "answer"
+     * @param text the text
+     */
+    //% blockId=radio_send_named_text block="radio send text $name = $text"
+    //% name.shadow=text name.defl="answer" text.shadow=text text.defl="Hello"
+    //% help=radio group="Messages" weight=85
+    export function sendNamedText(name: string, text: string): void {
+        _send(2, name, 0, text);
     }
 
     /**
@@ -111,6 +126,17 @@ namespace radio {
     }
 
     /**
+     * Run code when a text with a name arrives.
+     */
+    //% blockId=radio_on_named_text block="on radio received"
+    //% draggableParameters=reporter
+    //% help=radio group="Received" weight=88
+    export function onReceivedNamedText(handler: (name: string, namedText: string) => void): void {
+        onNamedText = handler;
+        receive();
+    }
+
+    /**
      * The name of the board that sent the last message.
      */
     //% blockId=radio_sender block="sender of the last message"
@@ -126,7 +152,7 @@ namespace radio {
     //% blockId=radio_advertise_number block="announce number $value"
     //% help=radio group="Announce" weight=100 blockGap=8
     export function announceNumber(value: number): void {
-        _advertise(1, value, "");
+        _advertise(1, "", value, "");
     }
 
     /**
@@ -137,7 +163,19 @@ namespace radio {
     //% text.shadow=text text.defl="Hello"
     //% help=radio group="Announce" weight=95 blockGap=8
     export function announceText(text: string): void {
-        _advertise(2, 0, text);
+        _advertise(2, "", 0, text);
+    }
+
+    /**
+     * Announce a whole number under a name that you choose, instead of the name of the board.
+     * @param name the name, eg: "Door"
+     * @param value from -32768 to 32767
+     */
+    //% blockId=radio_advertise_named block="announce $name = $value"
+    //% name.shadow=text name.defl="Door"
+    //% help=radio group="Announce" weight=92 blockGap=8
+    export function announceNamed(name: string, value: number): void {
+        _advertise(1, name, value, "");
     }
 
     /**
@@ -146,7 +184,7 @@ namespace radio {
     //% blockId=radio_advertise_name block="announce the name of the board"
     //% help=radio group="Announce" weight=90 blockGap=8
     export function announceName(): void {
-        _advertise(0, 0, "");
+        _advertise(0, "", 0, "");
     }
 
     /**

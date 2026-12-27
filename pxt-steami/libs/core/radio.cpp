@@ -96,18 +96,21 @@ String _part(int what) {
 }
 
 /**
- * Announce the name of the board alone (0), with an integer (1) or with a text (2).
+ * Announce a name alone (0), with an integer (1) or with a text (2). An empty name is the one of the board.
  */
 //% async
-bool _advertise(int what, TNumber value, String text) {
+bool _advertise(int what, String name, TNumber value, String text) {
+    std::string n = copy(name);
     const std::string t = copy(text);
     const double number = toDouble(value);
     SteamiRadio &radio = get();
+    if (n.empty())
+        n = radio.name();
     if (what == 1)
-        return radio.advertise(number);
+        return radio.advertise(n, number);
     if (what == 2)
-        return radio.advertise(radio.name(), t);
-    return radio.advertise();
+        return radio.advertise(n, t);
+    return radio.advertise(n);
 }
 
 /**

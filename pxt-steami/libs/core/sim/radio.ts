@@ -76,13 +76,19 @@ namespace pxsim {
             if (this.queue.length > 8) this.queue.shift();
         }
 
+        // "Door=1" is an announcement of the other board under the name Door.
+        hears(name: string): boolean {
+            return name === BoardRadioState.OTHER || this.announced.startsWith(name + '=');
+        }
+
         number(): number {
             const value = Math.round(+this.announced.replace(/^[^=]*=/, ''));
             return isFinite(value) && Math.abs(value) <= 32767 ? value : 0;
         }
 
         text(): string {
-            return isFinite(+this.announced) ? '' : this.announced;
+            const text = this.announced.replace(/^[^=]*=/, '');
+            return isFinite(+text) ? '' : text;
         }
 
         // The last message that the program sent, or its announcement.
@@ -142,10 +148,10 @@ namespace pxsim.radio {
         return what === 0 ? last.name : what === 1 ? last.value : BoardRadioState.OTHER.slice(-4);
     }
 
-    export function _advertise(what: number, value: number, text: string): void {
+    export function _advertise(what: number, as: string, value: number, text: string): void {
         const done = getResume();
-        const name = 'STeaMi-0000';
-        const refused = (what === 1 && Math.abs(Math.round(value)) > 32767) || (what === 2 && text.length > 15);
+        const name = as || 'STeaMi-0000';
+        const refused = (what === 1 && Math.abs(Math.round(value)) > 32767) || (what === 2 && name.length + text.length > 26);
         if (!refused) boardRadio().write(`📢 ${name}${what === 1 ? ' : ' + Math.round(value) : what === 2 ? ' : ' + text : ''}`);
         done(!refused);
     }
@@ -162,7 +168,7 @@ namespace pxsim.radio {
         const radio = boardRadio();
         radio.show();
         radio.showSignal();
-        if (name !== BoardRadioState.OTHER) return done(0);
+        if (!radio.hears(name)) return done(0);
         const fresh = radio.fresh;
         if (what === 3) radio.fresh = false;
         done(what === 0 ? 1 : what === 1 ? radio.signal : what === 2 ? radio.number() : fresh ? 1 : 0);
@@ -174,7 +180,7 @@ namespace pxsim.radio {
         if (what === 0) return done('STeaMi-0000');
         radio.show();
         radio.showSignal();
-        done(name === BoardRadioState.OTHER ? radio.text() : '');
+        done(radio.hears(name) ? radio.text() : '');
     }
 
     export function _devices(prefix: string): void {
