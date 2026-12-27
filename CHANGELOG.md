@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.1.0](https://github.com/steamicc/makecode-steami/compare/v1.0.2...v1.1.0) (2026-12-27)
+
+
+### Features
+
+* :sparkles: add the settings library, in the internal flash ([#24](https://github.com/steamicc/makecode-steami/issues/24)) ([b626fbc](https://github.com/steamicc/makecode-steami/commit/b626fbcc8365e384f6f2e23f2198fa320501f2b6)), closes [#15](https://github.com/steamicc/makecode-steami/issues/15)
+* :sparkles: declare the jacdac connector, for pxt-jacdac ([#25](https://github.com/steamicc/makecode-steami/issues/25)) ([4a8240b](https://github.com/steamicc/makecode-steami/commit/4a8240b060e9770474b89f930f5aa3cfb41e9491)), closes [#15](https://github.com/steamicc/makecode-steami/issues/15)
+
 ## [1.0.2](https://github.com/steamicc/makecode-steami/compare/v1.0.1...v1.0.2) (2024-11-12)
 
 
