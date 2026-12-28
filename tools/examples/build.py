@@ -103,8 +103,16 @@ def follow(version):
     files, sha256 = archive(version)
     catalogue = json.loads(fetch(CATALOGUE)[0])
     texts = json.loads(TEXTS.read_text())
-    skip = json.loads(PIN.read_text()).get('skip', {}) if PIN.exists() else {}
+    pin = json.loads(PIN.read_text()) if PIN.exists() else {}
+    skip, others = pin.get('skip', {}), pin.get('others', [])
     known = {e['id']: e for e in catalogue['exemples']}
+
+    def entry_of(i):
+        link = known[i].get('lien') or {}
+        said = i in texts or described(translated(files, i)[1])[0]
+        return {'id': i, 'title': known[i]['titre'], **({} if said else {'description': known[i]['description']}),
+                **({'url': link['url'], 'page': link['page']} if link else {})}
+
     rows = []
     for entry in json.loads(files.read('classement.json'))['entrees']:
         for row in entry['rubriques']:
@@ -112,14 +120,12 @@ def follow(version):
             for i in row['programmes']:
                 if i in skip or i not in known or not translated(files, i)[0]:
                     continue
-                link = known[i].get('lien') or {}
-                said = i in texts or described(translated(files, i)[1])[0]
-                examples.append({'id': i, 'title': known[i]['titre'],
-                                 **({} if said else {'description': known[i]['description']}),
-                                 **({'url': link['url'], 'page': link['page']} if link else {})})
+                examples.append(entry_of(i))
             if examples:
                 rows.append({'key': row['cle'], 'name': row['nom'], 'level': row['niveau'], 'examples': examples})
-    PIN.write_text(json.dumps({'version': version, 'sha256': sha256, 'skip': skip, 'rows': rows},
+    # The programs that the wiki shows and that classement.json leaves out: a page, but no card.
+    others = [entry_of(e['id']) if e['id'] in known else e for e in others]
+    PIN.write_text(json.dumps({'version': version, 'sha256': sha256, 'skip': skip, 'others': others, 'rows': rows},
                               ensure_ascii=False, indent=2) + '\n')
     # The home page reads its rows here: this file is not generated, only its galleries are.
     path = PXT / 'targetconfig.json'
@@ -177,25 +183,33 @@ def build():
     banners = json.loads(BANNERS.read_text())['examples']
     if stray := set(banners) - {e['id'] for r in rows for e in r['examples']}:
         sys.exit(f'banners.json speaks of examples that are not here: {", ".join(sorted(stray))}')
+
+    def write_page(example):
+        program, source = translated(files, example['id'])
+        if not program:
+            sys.exit(f'{example["id"]}: no translation any more ({source}). Run build.py --follow.')
+        about, hardware, credits = described(source)
+        about = [texts[example['id']]] if example['id'] in texts else about or [example['description']]
+        (pages / f'{slug(example["id"])}.md').write_text(page(pin['version'], example, program, about, hardware, credits))
+        return about
+
     count, whole = 0, ''
     for row in rows:
         cards = []
         for example in row['examples']:
-            program, source = translated(files, example['id'])
-            if not program:
-                sys.exit(f'{example["id"]}: no translation any more ({source}). Run build.py --follow.')
-            about, hardware, credits = described(source)
-            about = [texts[example['id']]] if example['id'] in texts else about or [example['description']]
-            (pages / f'{slug(example["id"])}.md').write_text(page(pin['version'], example, program, about, hardware, credits))
+            about = write_page(example)
             cards.append(card(row, example, shortened(about), picture(example['id'], banners)))
             count += 1
         cards = f'## {row["name"]}\n\n```codecard\n{json.dumps(cards, ensure_ascii=False, indent=2)}\n```\n'
         (gallery / f'{row["key"]}.md').write_text(f'{GENERATED}# {row["name"]}\n\n{cards}')
         whole += '\n' + cards
+    for example in pin.get('others', []):
+        write_page(example)
     (PXT / 'docs' / 'examples.md').write_text(f'{GENERATED}# Exemples\n{whole}')
     if plain := [e['id'] for r in rows for e in r['examples'] if e['id'] not in banners]:
         print(f'No drawing in banners.json, their cards show the simulator: {", ".join(plain)}')
-    print(f'{count} examples in {len(rows)} rows, {len(galleries(rows))} of them on the home page.')
+    print(f'{count} examples in {len(rows)} rows, {len(galleries(rows))} of them on the home page, '
+          f'and {len(pin.get("others", []))} without a card.')
 
 
 if __name__ == '__main__':

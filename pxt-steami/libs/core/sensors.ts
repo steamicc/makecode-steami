@@ -398,6 +398,28 @@ namespace sensors {
     }
 
     /**
+     * A position, to compare with the position of the board.
+     * @param place the position
+     */
+    //% blockId=sensors_position_value block="position $place"
+    //% help=sensors group="Movement" weight=69 blockGap=8
+    export function positionValue(place: BoardPosition): number {
+        return place;
+    }
+
+    /**
+     * The name of a position, to show it: "SCREEN_UP", for example. The same names as in MicroPython.
+     * @param position the position
+     */
+    //% blockId=sensors_position_name block="name of $position"
+    //% position.shadow=sensors_position
+    //% help=sensors group="Movement" weight=68 blockGap=8
+    export function positionName(position: number): string {
+        const names = ["SCREEN_DOWN", "SCREEN_UP", "TOP_EDGE_DOWN", "BOTTOM_EDGE_DOWN", "RIGHT_EDGE_DOWN", "LEFT_EDGE_DOWN", "MOVING"];
+        return names[position] || "";
+    }
+
+    /**
      * The three axes x, y and z of one measurement, in a list.
      * @param what what to measure
      */
@@ -613,6 +635,18 @@ namespace sensors {
     //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=80 advanced=true
     export function gesture(name: HandGesture): number {
         return name;
+    }
+
+    /**
+     * The name of a gesture, to show it: "LEFT", for example. The same names as in MicroPython.
+     * @param gesture the gesture
+     */
+    //% blockId=sensors_gesture_name block="name of $gesture"
+    //% gesture.shadow=sensors_wait_gesture
+    //% help=sensors group="Light, color and gesture (V1a and V1b)" weight=75 advanced=true
+    export function gestureName(gesture: number): string {
+        const names = ["NONE", "LEFT", "RIGHT", "UP", "DOWN", "NEAR", "FAR"];
+        return names[gesture] || "NONE";
     }
 
     /**

@@ -26,6 +26,16 @@ screen.title("STeaMi")
 
 A small face leaves room for texts. Clear the screen between two faces: the new one is drawn over the old one.
 
+To keep a face in a variable, or to give it to a function:
+
+```blocks
+let mood = screen.faceValue(ScreenFace.Sad)
+if (sensors.temperature() > 20) {
+    mood = screen.faceValue(ScreenFace.Happy)
+}
+screen.showFace(mood)
+```
+
 ## Use the widgets
 
 A widget is a ready-made drawing for the round screen. Several widgets fit together: a value goes well inside a gauge.

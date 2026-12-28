@@ -56,6 +56,20 @@ sensors.onMove(BoardMove.ScreenDown, function () {
 })
 ```
 
+## Know the position
+
+``||sensors:position||`` tells how the board lies. Compare it with one position, or show its name:
+
+```blocks
+forever(function () {
+    if (sensors.position() == sensors.positionValue(BoardPosition.ScreenDown)) {
+        music.tone(1000, 100)
+    }
+    console.log(sensors.positionName(sensors.position()))
+    pause(500)
+})
+```
+
 ## Find the north
 
 Calibrate the compass first: turn the board in every direction until the end. Then hold it flat, far from

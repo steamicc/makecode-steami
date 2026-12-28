@@ -53,6 +53,7 @@
         "loops.ts",
         "usb.cpp",
         "leds.cpp",
+        "leds.ts",
         "buttons.cpp",
         "music.cpp",
         "music.ts",

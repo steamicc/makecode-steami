@@ -6,6 +6,9 @@ import { crc32, deflateSync } from 'node:zlib';
 const core = new URL('../../pxt-steami/libs/core/', import.meta.url);
 const SCREEN = 240;
 const SIZE = 80; // twice the size in the blocks, for the fine screens
+// The disc, as parts of the picture: smaller, and lower than the middle, to stay clear of the notch at the top of a block.
+const DISC = 0.84;
+const DOWN = 0.04;
 const [WHITE, YELLOW, GREEN, BLUE, ORANGE] = [0xffffff, 0xffff00, 0x33dd55, 0x66bbff, 0xffaa33];
 
 // --- The screen of the simulator ---------------------------------------------
@@ -37,7 +40,7 @@ const wave = Array.from({ length: 40 }, (_, i) => 50 + 38 * Math.sin(i / 5));
 // The part of the screen to show, in pixels, how much its center is higher, and what to draw. The fine drawings are
 // shown closer: a block is small.
 const WIDGETS = {
-    value: [84, 26, () => run(VALUE, [WHITE, 21, CENTER], '°C')],
+    value: [76, 27, () => run(VALUE, [WHITE, 21, CENTER], '°C')],
     gauge: [240, 0, () => run(GAUGE, [YELLOW, 70, 0, 100, 22])],
     bar: [190, 0, () => run(BAR, [GREEN, 65, 100, -22])],
     graph: [150, 0, () => run(GRAPH, [BLUE, 0, 100, ...wave])],
@@ -68,8 +71,8 @@ function picture(part, up) {
             const sum = [0, 0, 0];
             let count = 0;
             for (let i = 0; i < samples * samples; i++) {
-                const dx = (x + ((i % samples) + 0.5) / samples) / SIZE - 0.5;
-                const dy = (y + (Math.floor(i / samples) + 0.5) / samples) / SIZE - 0.5;
+                const dx = ((x + ((i % samples) + 0.5) / samples) / SIZE - 0.5) / DISC;
+                const dy = ((y + (Math.floor(i / samples) + 0.5) / samples) / SIZE - 0.5 - DOWN) / DISC;
                 if (Math.hypot(dx, dy) > 0.5) continue;
                 const px = Math.floor(SCREEN / 2 + dx * part);
                 const py = Math.floor(SCREEN / 2 - up + dy * part);

@@ -402,6 +402,31 @@ namespace screen {
     }
 
     /**
+     * A face, to keep in a variable or to give to a function.
+     * @param face the face
+     */
+    //% blockId=screen_face_value block="face $face"
+    //% face.fieldEditor="imagedropdown" face.fieldOptions.columns="4"
+    //% face.fieldOptions.width="320" face.fieldOptions.maxRows="4"
+    //% help=screen group="Faces" weight=60 blockGap=8 advanced=true
+    export function faceValue(face: ScreenFace): number {
+        return face;
+    }
+
+    /**
+     * Show a face that a variable holds.
+     * @param face the face
+     * @param size the whole screen, or a part of it that leaves room for texts
+     */
+    //% blockId=screen_show_face block="show the chosen face $face||$size color $color"
+    //% face.shadow=screen_face_value color.shadow=screen_color
+    //% inlineInputMode=inline
+    //% help=screen group="Faces" weight=55 advanced=true
+    export function showFace(face: number, size?: ScreenSize, color?: number): void {
+        run(Op.Face, [or(color, YELLOW), face, size || 0]);
+    }
+
+    /**
      * Light a point of the screen.
      * @param x from left to right, eg: 64
      * @param y from top to bottom, eg: 64

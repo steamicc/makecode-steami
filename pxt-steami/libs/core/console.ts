@@ -29,10 +29,12 @@ namespace console {
 
     export function add(priority: ConsolePriority, message: any) {
         if (priority < minPriority) return;
-        let text = inspect(message);
+        const text = inspect(message);
         // add new line
-        text += "\n";
-        // send to listeners
+        send(priority, text + "\n");
+    }
+
+    function send(priority: ConsolePriority, text: string) {
         for (let i = 0; i < listeners.length; ++i)
             listeners[i](priority, text);
     }
@@ -60,6 +62,18 @@ namespace console {
     //% value.shadow=text
     export function log(value: any): void {
         add(ConsolePriority.Log, value);
+    }
+
+    /**
+     * Send a text to the computer and stay on the same line: the next text follows it.
+     * @param value the text, or a number
+     */
+    //% weight=80
+    //% help=console
+    //% blockId=console_write block="send text $value without a new line"
+    //% value.shadow=text
+    export function write(value: any): void {
+        if (ConsolePriority.Log >= minPriority) send(ConsolePriority.Log, inspect(value));
     }
 
     /**

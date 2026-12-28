@@ -15,6 +15,7 @@
     "galleries": {
         "Premiers programmes": "gallery/premiers",
         "Bases de la programmation": "gallery/bases",
+        "Mesurer avec les capteurs": "gallery/mesurer",
         "Premiers montages": "gallery/montages",
         "LED, boutons et pads": "gallery/led-boutons",
         "Buzzer et microphone": "gallery/son",
@@ -30,7 +31,9 @@
         "Musique et sons": "gallery/musique",
         "Objets et animations": "gallery/objets",
         "Simuler et modéliser": "gallery/modeles",
+        "À plusieurs cartes": "gallery/plusieurs",
         "Cybersécurité": "gallery/cyber",
+        "Réseaux de cartes": "gallery/scenarios",
         "Mesurer la consommation": "gallery/consommation",
         "Calibrer les capteurs": "gallery/calibrer"
     }
