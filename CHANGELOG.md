@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.26.0](https://github.com/steamicc/makecode-steami/compare/v1.25.1...v1.26.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: Show the Jacdac modules on the round screen with one block ([#99](https://github.com/steamicc/makecode-steami/issues/99)) ([64ad7a5](https://github.com/steamicc/makecode-steami/commit/64ad7a5453c9dbfed0ca2b36bd2e14914a86e544))
+
 ## [1.25.1](https://github.com/steamicc/makecode-steami/compare/v1.25.0...v1.25.1) (2026-12-28)
 
 
