@@ -24,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PXT = HERE.parent.parent / 'pxt-steami'
 PIN = HERE / 'examples.json'
 TEXTS = HERE / 'texts.json'  # written by hand, where the first lines of the program say it badly
+OWN = HERE / 'own.json'  # the examples written here, for what MicroPython has no program for: first in their row
 BANNERS = HERE / 'banners.json'  # the drawing of the wiki for each card, else a picture of the simulator
 SAMPLE = 'https://github.com/steamicc/micropython-steami-sample/releases'
 CATALOGUE = 'https://python.steami.cc/exemples/index.json'
@@ -166,6 +167,14 @@ def page(version, example, program, about, hardware, credits):
     return '\n'.join(out)
 
 
+def own_page(example):
+    out = [GENERATED + f'# {example["title"]}\n', ' '.join([example['about'], *example['details']]) + '\n',
+           f'**Matériel :** {example["hardware"]}\n', '```blocks\n' + example['program'] + '```\n',
+           '```package\n' + '\n'.join(example['packages']) + '\n```\n',
+           f'En savoir plus : [{example["page"]}]({example["url"]}).\n']
+    return '\n'.join(out)
+
+
 def build():
     pin = json.loads(PIN.read_text())
     rows = pin['rows']
@@ -193,9 +202,17 @@ def build():
         (pages / f'{slug(example["id"])}.md').write_text(page(pin['version'], example, program, about, hardware, credits))
         return about
 
+    own = json.loads(OWN.read_text())
+    if stray := {e['row'] for e in own} - {r['key'] for r in rows}:
+        sys.exit(f'own.json names rows that are not here: {", ".join(sorted(stray))}')
     count, whole = 0, ''
     for row in rows:
         cards = []
+        for example in (e for e in own if e['row'] == row['key']):
+            (pages / f'{slug(example["id"])}.md').write_text(own_page(example))
+            image = example['banner'].replace('/', '-') + '.webp'
+            cards.append(card({'level': example['level']}, example, example['about'], image))
+            count += 1
         for example in row['examples']:
             about = write_page(example)
             cards.append(card(row, example, shortened(about), picture(example['id'], banners)))

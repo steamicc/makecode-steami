@@ -12,6 +12,7 @@
         "libs/jacdac-accelerometer",
         "libs/jacdac-button",
         "libs/jacdac-distance",
+        "libs/jacdac-explorer",
         "libs/jacdac-humidity",
         "libs/jacdac-led",
         "libs/jacdac-led-strip",
