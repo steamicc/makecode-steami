@@ -59,7 +59,6 @@
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32/system/Middlewares/ST/STM32_USB_Device_Library/Core/Src/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32/system/Middlewares/ST/STM32_USB_Device_Library/Class/WebUSB/Inc/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32/system/Middlewares/ST/STM32_USB_Device_Library/Class/WebUSB/Src/*",
-            "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32-STEAM32_WB55RG/inc/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32-STEAM32_WB55RG/model/*",
             "${workspaceFolder:pxt-steami}/libs/blocksprj/built/codal/libraries/codal-stm32-STEAM32_WB55RG/samples/*",
             "${workspaceFolder:pxt-steami}/node_modules/pxt-common-packages/libs/base/*",
