@@ -10,8 +10,11 @@ done
 
 # Without these files, the browser cannot compile a program: a static site has
 # no compile service.
+# One file for each set of C++ sources: core, with settings, with jacdac. The
+# packaging goes on when one of them does not link.
+expected=3
 hex=$(find "$site/hexcache" -name '*.hex' -size +100k 2>/dev/null | wc -l)
-[ "$hex" -gt 0 ] || fail "No compiled firmware in hexcache."
+[ "$hex" -eq "$expected" ] || fail "$hex compiled firmware file(s) in hexcache, not $expected. Look for a link error in the build. A new set of C++ sources changes this number."
 
 # Application Insights would send the visits to Microsoft, without asking.
 tracked=$(grep -rl instrumentationKey "$site" --include='*.html' || true)
