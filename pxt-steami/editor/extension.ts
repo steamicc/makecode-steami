@@ -104,6 +104,36 @@ function initSharing(view: any) {
     return openShortLinks(view, client);
 }
 
+/**
+ * MakeCode does not translate all the texts of Blockly, as the names that a screen reader gives to the operators.
+ */
+async function loadBlocklyTexts() {
+    const code = siteLanguage();
+    if (/^en/.test(code)) return;
+    try {
+        const texts = await pxt.Util.httpGetJsonAsync(
+            `${pxt.webConfig.commitCdnUrl}locales/${code}/blockly-strings.json`,
+        );
+        Object.assign((pxt.blocks.requireBlockly() as any).Msg, texts);
+    } catch (e) {
+        pxt.debug(`no Blockly texts in ${code}`);
+    }
+}
+
+/**
+ * MakeCode reads the titles of the category Logic before the texts of the site are loaded: give it those of the site.
+ */
+function translateLogicTitles(
+    toolbox: pxt.editor.ToolboxDefinition,
+    before: pxt.Map<string>,
+): pxt.editor.ToolboxDefinition {
+    const keys = ['Conditionals', 'Comparison', 'Boolean'];
+    const after = pxt.Util.getLocalizedStrings();
+    const titles = new Map(keys.map(key => [before[key] || key, after[key] || key] as [string, string]));
+    const blocks = toolbox.logic.blocks.map(block => ({ ...block, group: titles.get(block.group) || block.group }));
+    return { logic: { groups: [...titles.values(), 'other'], blocks } };
+}
+
 pxt.editor.initExtensionsAsync = function (
     opts: pxt.editor.ExtensionOptions,
 ): Promise<pxt.editor.ExtensionResult> {
@@ -125,7 +155,8 @@ pxt.editor.initExtensionsAsync = function (
     choosePrivacyPage();
     void completeHomeFooter();
     allowMessageSimulators();
-    const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]).then(() => initSharing(opts.projectView));
+    const textsBefore = pxt.Util.getLocalizedStrings();
+    const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts(), loadBlocklyTexts()]).then(() => initSharing(opts.projectView));
 
     const res: pxt.editor.ExtensionResult = {
         hexFileImporters: [sharedProjectImporter],
@@ -147,5 +178,9 @@ pxt.editor.initExtensionsAsync = function (
     ]);
 
     res.mkPacketIOWrapper = usb.mkSteamiPacketIOWrapper;
-    return texts.then(() => res);
+    return texts.then(() => {
+        if (pxt.Util.getLocalizedStrings() !== textsBefore)
+            res.toolboxOptions = { blocklyToolbox: translateLogicTitles(opts.blocklyToolbox, textsBefore) };
+        return res;
+    });
 };
