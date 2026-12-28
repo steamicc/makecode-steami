@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.23.0](https://github.com/steamicc/makecode-steami/compare/v1.22.0...v1.23.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: add blocks for time and limits, hide the low-level ones ([#78](https://github.com/steamicc/makecode-steami/issues/78)) ([3ceb1b2](https://github.com/steamicc/makecode-steami/commit/3ceb1b2ed1203d3d85d9fad476c0d0e2155705be))
+
 # [1.22.0](https://github.com/steamicc/makecode-steami/compare/v1.21.0...v1.22.0) (2026-12-28)
 
 
