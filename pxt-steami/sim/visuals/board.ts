@@ -100,8 +100,14 @@ namespace pxsim.visuals {
             stroke-width: 1px;
         }
 
-        #rgbledcircle:hover {
-            r:8px;
+        .sim-led-light {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.08s;
+        }
+
+        .sim-led-lit .sim-led-light {
+            opacity: 1;
         }
 
         #SLIDE_HOVER {
@@ -328,6 +334,12 @@ namespace pxsim.visuals {
         wireframe?: boolean;
     }
 
+    // A colour of the LED, a little less raw than on a screen: a real light is never pure red.
+    function softer(color: string): string {
+        const parts = color.slice(1).match(/../g).map(part => Math.max(parseInt(part, 16), 0x38));
+        return `rgb(${parts.join(', ')})`;
+    }
+
     export class SteamiBoardSvg implements BoardView {
         public element: SVGSVGElement;
         private style: SVGStyleElement;
@@ -520,57 +532,52 @@ namespace pxsim.visuals {
         }
 
         private updateLed() {
-            const led = this.element.getElementById('LED6') as SVGElement;
             const color = this.board.ledState.color();
-            if (color) this.makeLedGlow(led, color, 7);
-            else
-                led.querySelectorAll('*').forEach(element =>
-                    element.removeAttribute('filter'),
-                );
+            // Off, the light keeps its last colour while it fades.
+            if (color) this.element.style.setProperty('--led', softer(color));
+            this.element.classList.toggle('sim-led-lit', !!color);
         }
 
-        private makeLedGlow(led: SVGElement, color: string, intensity: number) {
-            const filterId = `glow-${color.replace('#', '')}-${intensity}`;
-            let glowFilter = this.element.getElementById(filterId);
-
-            if (!glowFilter) {
-                glowFilter = svg.child(this.defs, 'filter', {
-                    id: filterId,
-                    x: '-50%',
-                    y: '-50%',
-                    width: '200%',
-                    height: '200%',
-                });
-
-                svg.child(glowFilter, 'feGaussianBlur', {
-                    stdDeviation: (intensity / 2).toString(),
-                    result: 'blur',
-                });
-
-                svg.child(glowFilter, 'feFlood', {
-                    'flood-color': color,
-                    'flood-opacity': '1',
-                    result: 'color',
-                });
-
-                svg.child(glowFilter, 'feComposite', {
-                    in: 'color',
-                    in2: 'blur',
-                    operator: 'in',
-                    result: 'coloredBlur',
-                });
-
-                let merge = svg.child(glowFilter, 'feMerge', {});
-                for (let i = 0; i < Math.max(2, intensity); i++) {
-                    svg.child(merge, 'feMergeNode', { in: 'coloredBlur' });
-                }
-                svg.child(merge, 'feMergeNode', { in: 'SourceGraphic' });
-            }
-
-            const elements = led.querySelectorAll('*');
-            Array.from(elements).forEach(element => {
-                element.setAttribute('filter', `url(#${filterId})`);
-            });
+        // The light of the LED: a halo on the board, under the component, and a bright lens over it.
+        private buildLed() {
+            const led = this.element.getElementById('LED6') as SVGElement;
+            const lens = this.element.getElementById('circle6684');
+            const [cx, cy] = [lens.getAttribute('cx'), lens.getAttribute('cy')];
+            const light = (id: string, r: number, stops: [string, string, number][], before: Element) => {
+                const gradient = svg.child(this.defs, 'radialGradient', { id });
+                stops.forEach(([offset, color, opacity]) =>
+                    svg.child(gradient, 'stop', {
+                        offset,
+                        style: `stop-color: ${color}; stop-opacity: ${opacity}`,
+                    }),
+                );
+                const circle = svg.child(led, 'circle', { cx, cy, r, class: 'sim-led-light', fill: `url(#${id})` });
+                led.insertBefore(circle, before);
+            };
+            light(
+                'led-halo',
+                28,
+                [
+                    ['0%', 'var(--led)', 0.95],
+                    ['30%', 'var(--led)', 0.7],
+                    ['55%', 'var(--led)', 0.3],
+                    ['80%', 'var(--led)', 0.08],
+                    ['100%', 'var(--led)', 0],
+                ],
+                led.firstElementChild,
+            );
+            light(
+                'led-lens',
+                12,
+                [
+                    ['0%', '#fff', 1],
+                    ['12%', '#fff', 0.95],
+                    ['36%', 'var(--led)', 0.95],
+                    ['60%', 'var(--led)', 0.75],
+                    ['100%', 'var(--led)', 0],
+                ],
+                null,
+            );
         }
 
         private buildDom() {
@@ -590,6 +597,7 @@ namespace pxsim.visuals {
             this.style.textContent = STEAMI_STYLE;
 
             this.defs = <SVGDefsElement>svg.child(this.element, 'defs', {});
+            this.buildLed();
             this.g = <SVGGElement>svg.elt('g');
             this.element.appendChild(this.g);
 
