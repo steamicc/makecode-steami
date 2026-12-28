@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+Makes the .hex file of a program for another page, which opens this one in a hidden frame: the wiki, for
+« Essayer sur la carte ». It says { type: 'steami-compile-ready' } to that page, then answers each
+{ type: 'steami-compile', id, code } with { type: 'steami-compiled', id, hex } or { …, id, error }.
+
+It only turns a text into another one: any page may ask. Copied to the static site by `make package`.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Compile a program</title>
+        <meta name="robots" content="noindex" />
+    </head>
+    <body>
+        <script src="/jquery.js"></script>
+        <script src="/embed.js"></script>
+        <script>
+            ksRunnerReady(function () {
+                var last = Promise.resolve(); // one program at a time
+
+                function compile(code) {
+                    return pxt.runner.generateHexFileAsync({ code: code }).then(function (hex) {
+                        if (!hex) throw new Error('The program does not compile.');
+                        return { hex: hex };
+                    });
+                }
+
+                window.addEventListener('message', function (event) {
+                    var asked = event.data;
+                    if (!asked || asked.type !== 'steami-compile' || typeof asked.code !== 'string') return;
+                    last = last
+                        .then(function () {
+                            return compile(asked.code);
+                        })
+                        .catch(function (error) {
+                            return { error: String((error && error.message) || error) };
+                        })
+                        .then(function (answer) {
+                            answer.type = 'steami-compiled';
+                            answer.id = asked.id;
+                            event.source.postMessage(answer, event.origin);
+                        });
+                });
+
+                if (window.parent !== window) window.parent.postMessage({ type: 'steami-compile-ready' }, '*');
+            });
+        </script>
+    </body>
+</html>
