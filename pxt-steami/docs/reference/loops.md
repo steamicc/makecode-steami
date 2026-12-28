@@ -35,8 +35,8 @@ music.tone(1000, 100)
 
 ### ~
 
-Put the wait in ``||loops:forever||`` instead. Here, the counter moves, and the board plays a note after five
-seconds:
+Put the wait in ``||loops:forever||`` instead. Here, the counter moves, and the board plays a note each time
+it reaches 5:
 
 ```blocks
 let seconds = 0

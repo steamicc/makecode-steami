@@ -267,7 +267,6 @@
   "leds.setLed|block": "mettre la LED %color à %on",
   "leds.toggleLed|block": "inverser l'état de la LED %color",
   "leds|block": "LED",
-  "loops.__longTimePicker|block": "%ms",
   "loops.everyInterval|block": "toutes les $interval ms",
   "loops.forever|block": "répéter indéfiniment",
   "loops.pause|block": "pause %pause=timePicker|ms",
