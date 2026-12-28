@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.24.1](https://github.com/steamicc/makecode-steami/compare/v1.24.0...v1.24.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: share a project in its link, without a server ([#91](https://github.com/steamicc/makecode-steami/issues/91)) ([b9b062e](https://github.com/steamicc/makecode-steami/commit/b9b062e321ec987b246ebcd1067f0719c16000f1))
+
 # [1.24.0](https://github.com/steamicc/makecode-steami/compare/v1.23.0...v1.24.0) (2026-12-28)
 
 
