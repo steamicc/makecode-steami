@@ -22,9 +22,6 @@ setup: deepclean $(PXT) $(PXT_INSTALL_LIBRARIES)
 .PHONY : clean
 clean : ;@$(call _clean)
 
-.PHONY : clean-local-certificates
-clean-local-certificates : ;@$(call _clean_pxt_steami_backend_certificates)
-
 .PHONY : deepclean
 deepclean : ;@$(call _deepclean)
 
@@ -112,19 +109,13 @@ package : staticpkg
 
 static/target.json : staticpkg
 
+# On this computer only. As on GitHub Pages, no server of the project is needed.
+STATICSERVE_PORT ?= 5000
+
 .PHONY : staticserve
-staticserve : static/target.json pxt-steami-backend/https/fastify.cert pxt-steami-backend/https/fastify.key pxt-steami-backend/node_modules/.package-lock.json
+staticserve : static/target.json
 	@echo "Serve static editor"
-	nodemon pxt-steami-backend/server.js
-
-.PHONY : localcertificates
-localcertificates: pxt-steami-backend/https/fastify.cert pxt-steami-backend/https/fastify.key pxt-steami-backend/https/rootCA.pem
-
-.PHONY : install-cert-for-local-dev
-install-cert-for-local-dev : localcertificates
-	@$(call _install_cert_for_local_dev)
-
-pxt-steami-backend/https/fastify.cert pxt-steami-backend/https/fastify.key pxt-steami-backend/https/rootCA.pem & : ;@$(call _generate_localcertificates)
+	python3 -m http.server --bind 127.0.0.1 --directory static $(STATICSERVE_PORT)
 
 # A useful debug Make Target - found from
 # http://lists.gnu.org/archive/html/help-make/2005-08/msg00137.html

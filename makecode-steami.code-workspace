@@ -8,10 +8,6 @@
             "name": "pxt-steami",
             "path": "./pxt-steami/",
         },
-        {
-            "name": "pxt-steami-backend",
-            "path": "./pxt-steami-backend/",
-        },
     ],
 
     "settings": {
@@ -84,7 +80,6 @@
             "**/Thumbs.db": true,
             "**/node_modules": true,
             "pxt-steami": true,
-            "pxt-steami-backend": true,
         },
 
         "files.associations": {
