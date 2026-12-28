@@ -294,10 +294,7 @@
         "monacoToolbox": true,
         "hasAudio": true,
         "socialOptions": {
-            "orgTwitterHandle": "MSMakeCode",
-            "hashtags": "MakeCode",
-            "discourse": "https://forum.makecode.com/",
-            "discourseCategory": "micro:bit"
+            "hashtags": "STeaMi,MakeCode"
         },
         "blocklyOptions": {
             "grid": {
