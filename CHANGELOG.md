@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.20.0](https://github.com/steamicc/makecode-steami/compare/v1.19.0...v1.20.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: show the drawings of the wiki on the cards of the examples ([#75](https://github.com/steamicc/makecode-steami/issues/75)) ([9238f60](https://github.com/steamicc/makecode-steami/commit/9238f6047300e9e8a13d2dbf2d135a6cf9d42dfe))
+
 # [1.19.0](https://github.com/steamicc/makecode-steami/compare/v1.18.0...v1.19.0) (2026-12-28)
 
 
