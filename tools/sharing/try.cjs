@@ -137,7 +137,7 @@ const FILES = {
             await closeDialog(page);
             const link = await share(page);
             assert.match(link, /^https:\/\/makecode\.steami\.cc\/#p=[A-Za-z0-9]{22}$/);
-            assert.ok(await dialog(page).locator('.project-qrcode').isVisible());
+            await dialog(page).locator('.project-qrcode').waitFor();
             assert.equal(await copies(page).count(), 1);
             const again = copies(page).getByRole('button', { name: /^Copier/ });
             await again.focus();
@@ -163,10 +163,18 @@ const FILES = {
             const config = project => ({ ...JSON.parse(project.files['pxt.json']), targetVersions: null });
             assert.deepEqual(config(opened), config(before));
             assert.ok(!other.url().includes('#p='));
-            // The Back button does not open it again.
+            // Again, once MakeCode is idle: the Back button does not open it once more.
+            await other.waitForTimeout(2000);
+            await other.evaluate(hash => (location.hash = hash), link.slice(link.indexOf('#')));
+            const three = async () => (await projects(other)).length === 3;
+            for (let tries = 100; !(await three()); tries--) {
+                assert.ok(tries, 'not opened again');
+                await other.waitForTimeout(200);
+            }
+            await other.waitForTimeout(2000);
             await other.goBack().catch(() => {});
             await other.waitForTimeout(3000);
-            assert.equal((await projects(other)).length, 2);
+            assert.ok(await three());
 
             const fresh = await open(local(link));
             await shown(fresh, 'Été 🌡');
@@ -217,6 +225,7 @@ const FILES = {
             await page.route(`${address}/**`, route => route.abort());
             await page.evaluate(() => (location.hash = `#p=${'B'.repeat(22)}`));
             await message(page).getByText('Le lien reste dans l’adresse').waitFor();
+            assert.match(page.url(), /#p=B{22}$/);
             await page.unroute(`${address}/**`);
             await page.getByRole('button', { name: 'Réessayer' }).click();
             await message(page).getByText('Aucun projet à ce lien').waitFor();
