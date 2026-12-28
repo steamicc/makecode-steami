@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.30.0](https://github.com/steamicc/makecode-steami/compare/v1.29.4...v1.30.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: show the released version in the editor ([#130](https://github.com/steamicc/makecode-steami/issues/130)) ([c83b39b](https://github.com/steamicc/makecode-steami/commit/c83b39ba562bfd0153c3cd52b69ebdb6fe2c4b88))
+
+
+### Features
+
+* :lipstick: give the pages of documentation the look of the editor ([#134](https://github.com/steamicc/makecode-steami/issues/134)) ([0f6b3eb](https://github.com/steamicc/makecode-steami/commit/0f6b3eb6630425ab4e111d08b83538a8bd768d4c))
+
 ## [1.29.4](https://github.com/steamicc/makecode-steami/compare/v1.29.3...v1.29.4) (2026-12-28)
 
 
