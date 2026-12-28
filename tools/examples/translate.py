@@ -4,6 +4,7 @@ The programs are those of micropython-steami-sample. What has no equivalent rais
 the reason: the example is then left out, never published half right.
 """
 import ast
+import copy
 import json
 import re
 
@@ -20,7 +21,9 @@ SENSOR = {
     ('Proximity', 'is_near'): ('sensors.isNear({0})', B),
     ('Accelerometer', 'is_shaken'): ('sensors.isShaken({0})', B), ('Accelerometer', 'is_falling'): ('sensors.isFalling({0})', B),
     ('Compass', 'heading'): ('sensors.heading()', N), ('Compass', 'direction'): ('sensors.direction()', S),
-    ('Microphone', 'read'): ('sensors.soundLevel()', N), ('Microphone', 'is_loud'): ('sensors.isLoud({0})', B),
+    ('Compass', 'heading_tilt_compensated'): ('sensors.heading(true)', N), ('Accelerometer', 'orientation'): ('sensors.position()', 'position'),
+    ('Gesture', 'read'): ('sensors.gestureName(sensors.waitForGesture(50))', S),
+    ('Microphone', 'read'): ('sensors.soundLevel()', N), ('Microphone', 'is_loud'): ('sensors.isLoud({0})', B), ('Microphone', 'level_ready'): ('sensors.isSoundReady()', B),
     ('Microphone', 'frequency'): ('sensors.soundFrequency({0})', N), ('Microphone', 'set_window'): ('sensors.setSoundWindow({0})', None),
     ('Battery', 'percent'): ('sensors.battery(BatteryValue.Charge)', N), ('Battery', 'voltage'): ('sensors.battery(BatteryValue.Voltage)', N),
     ('Battery', 'current'): ('sensors.battery(BatteryValue.Current)', N), ('Battery', 'is_charging'): ('sensors.isCharging()', B),
@@ -36,21 +39,35 @@ for k, a in (('Accelerometer', 'acceleration'), ('Gyroscope', 'rotation'), ('Mag
     for m, x in (('x', 'X'), ('y', 'Y'), ('z', 'Z'), ('strength', 'Strength')):
         SENSOR[k, m] = (f'sensors.{a}(BoardAxis.{x})', N)
 POSITIONS = {'screen_up': 'ScreenUp', 'screen_down': 'ScreenDown', 'top_down': 'TopDown', 'bottom_down': 'BottomDown',
+             'top_edge_down': 'TopDown', 'bottom_edge_down': 'BottomDown', 'left_edge_down': 'LeftDown', 'right_edge_down': 'RightDown',
              'left_down': 'LeftDown', 'right_down': 'RightDown', 'moving': 'Moving'}
 PLACES = {'CENTER': 'Center', 'N': 'Top', 'S': 'Bottom', 'E': 'Right', 'W': 'Left', 'NE': 'TopRight', 'NW': 'TopLeft', 'SE': 'BottomRight', 'SW': 'BottomLeft'}
 BUTTONS = {'A': 'A', 'B': 'B', 'MENU': 'Menu', 'UP': 'Up', 'DOWN': 'Down', 'LEFT': 'Left', 'RIGHT': 'Right'}
 MATH = {'fabs': 'abs', 'sqrt': 'sqrt', 'cos': 'cos', 'sin': 'sin', 'tan': 'tan', 'atan2': 'atan2', 'log': 'naturalLog', 'exp': 'exp', 'floor': 'floor', 'ceil': 'ceil', 'pow': 'pow', 'atan': 'atan', 'acos': 'acos', 'asin': 'asin'}
 CLASSES = {c for c, _ in SENSOR} | {'Screen', 'Buttons', 'Led', 'Radio', 'Gesture'}
+STATIC = {'Steami', 'Function', 'Pad'}
+CALIBRATED = {'magnetometer': 'Magnetometer', 'accelerometer': 'Accelerometer', 'microphone': 'Microphone'}
 COLORS = {'BLACK': '0x000000', 'DARK': '0x666666', 'GRAY': '0x999999', 'LIGHT': '0xbbbbbb', 'WHITE': '0xffffff', 'GREEN': '0x77ff77',
           'RED': '0xff5555', 'BLUE': '0x5555ff', 'YELLOW': '0xffff55'}
 LIBRARIES = {'steami', 'steami_screen', 'pyb', 'utime', 'time', 'random', 'math', 'machine'}
 RESERVED = {'screen', 'radio', 'music', 'sensors', 'buttons', 'leds', 'pads', 'edge', 'console', 'control', 'steami', 'usbFile', 'loops', 'forever', 'pause', 'input', 'pins',
             'note', 'let', 'new', 'function', 'var', 'case', 'switch', 'default', 'this', 'class', 'enum', 'void', 'text', 'config', 'serial', 'game', 'images', 'light', 'storage', 'settings', 'range', 'helpers', 'jacdac', 'modules', 'do', 'delete', 'typeof', 'export', 'const', 'Math', 'Array', 'String', 'Number', 'melody'}
 
+def number(t): return re.sub('button|position', N, t)
+def replaced(node, old, new):
+    """A copy of the tree with another node in the place of one of them."""
+    if node is old: return new
+    out = copy.copy(node)
+    for field, v in ast.iter_fields(node):
+        if isinstance(v, ast.AST): setattr(out, field, replaced(v, old, new))
+        elif isinstance(v, list): setattr(out, field, [replaced(x, old, new) if isinstance(x, ast.AST) else x for x in v])
+    return out
+
 class Translator:
     def __init__(self, source):
         self.tree = ast.parse(source)
         self.waits = '.wait_for_press(' in source
+        self.pads, self.text_radio = {}, False
         self.objects, self.functions, self.servos, self.colors, self.final, self.heard, self.handlers = {}, {}, {}, set(), False, {}, []
         self.types = {}      # (function or None, variable) -> type
         self.returns = {}
@@ -69,14 +86,14 @@ class Translator:
                 for a in s.names:
                     if s.module == 'steami_screen' and a.name not in COLORS: no('steami_screen.' + a.name)
                     if s.module == 'steami_screen': self.colors.add(a.name)
-                    if s.module == 'steami' and a.name not in CLASSES | {'tone', 'no_tone'}: no('steami.' + a.name)
+                    if s.module == 'steami' and a.name not in CLASSES | STATIC | {'tone', 'no_tone'} and not re.fullmatch(r'PAD_P\d+', a.name): no('steami.' + a.name)
                 continue
             if isinstance(s, ast.Import):
                 for a in s.names:
                     if a.name not in LIBRARIES: no('module ' + a.name)
                 continue
             if isinstance(s, ast.FunctionDef):
-                if s.name == 'steami_radio_take': continue
+                if s.name in ('steami_radio_take', 'steami_board_name', 'steami_calibration_stored'): continue
                 if s.args.defaults or s.args.vararg or s.args.kwonlyargs: no('valeurs par défaut')
                 self.functions[s.name] = s; continue
             if isinstance(s, ast.Assign) and isinstance(s.targets[0], ast.Name):
@@ -84,14 +101,18 @@ class Translator:
                 if n.startswith('steami_radio_') and isinstance(v, ast.List): continue
                 if isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id in CLASSES:
                     self.objects[n] = v.func.id; continue
+                if isinstance(v, ast.Call) and ast.unparse(v.func) == 'Pad':
+                    self.pads[n] = ast.unparse(v.args[0]).removeprefix('PAD_'); continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) == 'machine.PWM':
                     pin = v.args[0].args[0].value
                     if pin not in PINS: no('impulsions sur ' + pin)
                     self.servos[n] = (pin, next((k.value.value for k in v.keywords if k.arg == 'freq'), 1000)); continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) == 'pyb.ADC':
                     self.servos[n] = (v.args[0].value, 'analog'); continue
-                if isinstance(v, ast.Call) and ast.unparse(v.func) == 'machine.Pin':
-                    self.servos[n] = (v.args[0].value, 'digital'); continue
+                if isinstance(v, ast.Call) and ast.unparse(v.func) in ('machine.Pin', 'Pin'):
+                    self.servos[n] = (v.args[0].value, 'digital')
+                    if len(v.args) > 2: self.body.append(ast.Expr(ast.Call(ast.Name('steami_pull'), [v.args[0], v.args[2]], [])))
+                    continue
             if isinstance(s, ast.Expr) and ast.unparse(s).startswith('steami_radio_asked.append'): continue
             if isinstance(s, ast.Try): self.body += s.body; continue
             self.body.append(s)
@@ -101,12 +122,38 @@ class Translator:
                 if isinstance(n, ast.Name) and n.id in self.functions and n.id not in used:
                     used.add(n.id); todo.append(self.functions[n.id])
         self.functions = {k: v for k, v in self.functions.items() if k in used}
+        self.specialize()
         self.locals = {}
         for name, f in self.functions.items():
             g = {x for n in ast.walk(f) if isinstance(n, ast.Global) for x in n.names}
             args = {a.arg for a in f.args.args}
             stored = {n.id for n in ast.walk(f) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
             self.locals[name] = (stored | args) - g
+
+    def specialize(self):
+        """One function for each button, when the button is a parameter: the blocks of the buttons have a list, not a hole."""
+        for name, f in list(self.functions.items()):
+            args = [a.arg for a in f.args.args]
+            asked = {n.args[0].id for n in ast.walk(f) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.args and isinstance(n.args[0], ast.Name)
+                     and self.objects.get(ast.unparse(n.func.value)) == 'Buttons' and n.func.attr != 'wait_for_press'} & set(args)
+            if not asked: continue
+            if len(asked) > 1: no('deux boutons en paramètre')
+            i = args.index(asked.pop())
+            for scope in [*self.functions.values(), *self.body]:
+                for c in ast.walk(scope):
+                    if not (isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == name): continue
+                    b = c.args[i]
+                    if not (isinstance(b, ast.Constant) and b.value in BUTTONS): no('bouton variable')
+                    new = f'{name}_{b.value.lower()}'
+                    if new not in self.functions:
+                        g = self.functions[new] = copy.deepcopy(f)
+                        g.name = new; del g.args.args[i]
+                        for x in ast.walk(g):
+                            for field, v in ast.iter_fields(x):
+                                if isinstance(v, list): v[:] = [copy.copy(b) if isinstance(y, ast.Name) and y.id == args[i] else y for y in v]
+                                elif isinstance(v, ast.Name) and v.id == args[i]: setattr(x, field, copy.copy(b))
+                    c.func.id = new; del c.args[i]
+            del self.functions[name]
 
     def unknown(self, why):                            # an error only once the types are all known
         if self.final: no(why)
@@ -119,7 +166,8 @@ class Translator:
     def learn(self, key, t):
         if t is None: return
         old = self.types.get(key)
-        if old == t or old == 'any': return
+        if old == t or old == 'any' and t != S: return
+        if old == 'any' and not (key[0] in self.functions and self.written(*key)): return
         if old is None or old == '[]': self.types[key] = t
         elif t == '[]' and old.endswith('[]'): return
         else: self.types[key] = 'any'
@@ -135,7 +183,23 @@ class Translator:
         if isinstance(n, ast.Call) and ast.unparse(n.func) == 'str': return self.s(n.args[0])
         text, t, own = self.expr(n)
         if t == S: return text
+        if t == 'position': return f'sensors.positionName({text})'
         return f'convertToText({text})'
+    def formatted(self, n, spec):                      # {:.1f}
+        if not spec: return self.s(n)
+        digits = re.fullmatch(r'\.(\d)f', spec) or no('format ' + spec)
+        return f'convertToText({self.rounded(n, int(digits[1]))})'
+    def rounded(self, n, digits): return f'Math.roundDecimals({self.e(n)}, {digits})' if digits else f'Math.round({self.e(n)})'
+    def pieces(self, n):                               # 'a {} b'.format(x) -> texts and values
+        parts, values = re.split(r'\{(?::([^}]*))?\}', n.func.value.value), list(n.args)
+        for i, part in enumerate(parts):
+            if i % 2 == 0:
+                if '{' in part or '}' in part: no('format')
+                if part: yield part, None
+            else: yield values.pop(0), part or ''
+    def format(self, n):
+        out = [json.dumps(x, ensure_ascii=False) if spec is None else self.formatted(x, spec) for x, spec in self.pieces(n)]
+        return ' + '.join(out), S, 11 if len(out) > 1 else 20
 
     def expr(self, n):
         m = getattr(self, 'x_' + type(n).__name__, None) or no(type(n).__name__)
@@ -231,6 +295,7 @@ class Translator:
             if isinstance(n.op, ast.Pow): return ok(n.left)
             return isinstance(n.op, (ast.Add, ast.Mult, ast.Div, ast.FloorDiv)) and ok(n.left) and ok(n.right)
         if isinstance(n, ast.Call):
+            if isinstance(n.func, ast.Attribute) and n.func.attr == 'value' and self.servos.get(ast.unparse(n.func.value), ('', ''))[1] == 'digital': return True
             f = ast.unparse(n.func).split('.')[-1]
             if f in ('len', 'abs', 'fabs', 'ticks_ms', 'ticks_us', 'ticks_diff', 'ord'): return True
             return f in ('int', 'round', 'range', 'randint', 'choice', 'list', 'min') and bool(n.args) and all(map(ok, n.args))
@@ -283,6 +348,10 @@ class Translator:
             return ('' if o == '!=' else '!') + self.heard[a.id], 15
         if isinstance(a, ast.Name) and a.id in self.heard and o == '==' and self.final:
             return f'{self.heard[a.id]} && {self.e(a)} == {self.p(b, 9)}', 5
+        if isinstance(a, ast.Call) and isinstance(a.func, ast.Attribute) and a.func.attr == 'value' and self.objects.get(ast.unparse(a.func.value)) == 'Radio' and o in ('==', '!='):
+            heard = f'radio.isHeard({self.e(a.args[0])})'
+            if isinstance(b, ast.Constant) and b.value is None: return ('' if o == '!=' else '!') + heard, 15
+            if o == '==': return f'{heard} && {self.e(a)} == {self.p(b, 9)}', 5
         a, b = self.bits(a), self.bits(b)
         if isinstance(a, ast.BinOp) and isinstance(a.op, ast.Mod) and isinstance(b, ast.Constant) and b.value == 0 and o in ('==', '!='):
             return f'{self.p(a.left, 12)} % {self.p(a.right, 13)} {o} 0', 8
@@ -290,6 +359,8 @@ class Translator:
             if self.t2(x) == 'button':
                 if isinstance(y, ast.Constant) and y.value is None: return f'{self.e(x)} {o} 0', 8
                 if isinstance(y, ast.Constant): return f'{self.e(x)} {o} buttons.button(BoardButton.{BUTTONS[y.value]})', 8
+            if self.t2(x) == 'position' and isinstance(y, ast.Constant):
+                return f'{self.e(x)} {o} sensors.positionValue(BoardPosition.{POSITIONS.get(y.value.lower()) or no("position " + y.value)})', 8
         if isinstance(b, ast.Constant) and b.value is None: no('comparaison à None')
         return f'{self.p(a, 9)} {o} {self.p(b, 9)}', 8
     def t2(self, n):
@@ -302,6 +373,12 @@ class Translator:
             a = self.e(n.slice.lower) if n.slice.lower else '0'
             end = ', ' + self.e(n.slice.upper) if n.slice.upper else ''
             if t == S and a == '0' and n.slice.upper and not end.startswith(', -'): return f'{v}.substr(0{end})', S
+            if t == S:
+                low, high = n.slice.lower, n.slice.upper
+                back = isinstance(low, ast.UnaryOp) and isinstance(low.op, ast.USub)
+                if back and not high:
+                    if not isinstance(n.value, ast.Name): no('fin d’un texte calculé')
+                    return f'{v}.substr({v}.length - {self.e(low.operand)}, {self.e(low.operand)})', S
             return f'{v}.slice({a}{end})', t
         if isinstance(n.slice, ast.UnaryOp) and isinstance(n.slice.op, ast.USub): i = f'{v}.length - {self.e(n.slice.operand)}'
         else: i = self.e(n.slice)
@@ -310,6 +387,7 @@ class Translator:
     def x_Attribute(self, n):
         u = ast.unparse(n)
         if u == 'math.pi': return 'Math.PI', N
+        if u in ('Led.RED', 'Led.GREEN', 'Led.BLUE'): return f'leds.light(LedColor.{n.attr.capitalize()})', N
         if isinstance(n.value, ast.Name) and self.objects.get(n.value.id) == 'Screen':
             k = {'width': 'Width', 'height': 'Height', 'center_x': 'CenterX', 'center_y': 'CenterY', 'radius': 'Radius', 'max_chars': 'Letters'}.get(n.attr)
             if k: return f'screen.info(ScreenInfo.{k})', N
@@ -318,8 +396,7 @@ class Translator:
         out = []
         for v in n.values:
             if isinstance(v, ast.FormattedValue):
-                if v.format_spec: no('format')
-                out.append(self.s(v.value))
+                out.append(self.formatted(v.value, ast.literal_eval(v.format_spec) if v.format_spec else ''))
             else: out.append(self.e(v))
         return ' + '.join(out), S, 11
 
@@ -343,9 +420,11 @@ class Translator:
         kw = {k.arg: k.value for k in n.keywords}
         if isinstance(f, ast.Name): return self.call_name(f.id, args, kw, n)
         if not isinstance(f, ast.Attribute): no('appel')
+        if f.attr == 'format' and isinstance(f.value, ast.Constant): return self.format(n)
         if isinstance(f.value, ast.Name):
             o, m = f.value.id, f.attr
             if o in ('utime', 'time'): return self.call_time(m, args)
+            if o == 'math' and m == 'isnan': return f'{self.p(args[0], 9)} != {self.p(args[0], 9)}', B, 8  # only NaN is not itself
             if o == 'math': return f'Math.{MATH.get(m) or no("math." + m)}({", ".join(self.e(a) for a in args)})', N
             if o == 'random':
                 if m == 'randint': return f'randint({self.e(args[0])}, {self.e(args[1])})', N
@@ -354,19 +433,45 @@ class Translator:
                 no('random.' + m)
             if o in self.objects: return self.call_object(self.objects[o], m, args, kw)
             if o in self.servos: return self.call_pin(o, m, args)
+            if o in self.pads:
+                pad = 'BoardPad.' + self.pads[o]
+                if m == 'read': return f'pads.read({pad})', N
+                if m == 'set_input': return f'pads.setMode({pad}, PadMode.{"InputPullUp" if args and self.e(args[0]) == "true" else "Input"})', None
+                no('Pad.' + m)
+            if o == 'Steami':
+                if m == 'release_name': return 'steami.release()', S
+                if m == 'has' and ast.unparse(args[0]).startswith('Function.'): return f'steami.has(BoardFunction.{args[0].attr.capitalize()})', B
+                no('Steami.' + m)
         return self.call_method(f.value, f.attr, args)
+    def shown(self, f, name):
+        """True when the function shows this parameter as a face."""
+        return any(isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == 'face' and ast.unparse(n.args[0]) == name for n in ast.walk(self.functions[f]))
+    def written(self, f, name):
+        """True when the function only writes this parameter, given as a text here and as a number there."""
+        if self.types.get((f, name)) not in ('any', S) : return False
+        inside = {id(x.args[0]) for x in ast.walk(self.functions[f]) if isinstance(x, ast.Call) and isinstance(x.func, ast.Name) and x.func.id == 'str' and x.args}
+        uses = [n for n in ast.walk(self.functions[f]) if isinstance(n, ast.Name) and n.id == name]
+        return bool(uses) and all(id(n) in inside for n in uses)
     def call_name(self, f, args, kw, n):
-        a = [self.e(x) for x in args] if f not in ('str', 'print', 'tone') else []
+        a = [self.e(x) for x in args] if f not in ('str', 'print', 'tone', 'steami_pull') else []
         if f in self.functions:
-            for x, d in zip(args, self.functions[f].args.args): self.learn((f, d.arg), self.t(x))
+            for i, (x, d) in enumerate(zip(args, self.functions[f].args.args)):
+                if self.shown(f, d.arg): a[i] = f'screen.faceValue(ScreenFace.{x.value.capitalize()})' if isinstance(x, ast.Constant) else self.e(x); self.learn((f, d.arg), N)
+                elif self.written(f, d.arg): a[i] = self.s(x); self.learn((f, d.arg), S)
+                else: self.learn((f, d.arg), self.t(x))
             return f'{self.name(f)}({", ".join(a)})', self.returns.get(f)
+        if f == 'steami_pull': return f'edge.setPull(EdgePin.{args[0].value}, EdgePull.{"Up" if "UP" in ast.unparse(args[1]) else "Down"})', None
+        if f == 'steami_board_name': return 'steami.boardName()', S
+        if f == 'steami_calibration_stored': return f'sensors.isCalibrated(BoardSensor.{CALIBRATED.get(args[0].value) or no("étalonnage " + args[0].value)})', B
         t0 = self.t(args[0]) if args else None
         if f == 'str': return self.s(args[0]), S
         if f == 'print':
-            if kw: no('print()')
+            if kw and (list(kw) != ['end'] or len(args) != 1 or kw['end'].value != ''): no('print()')
+            if kw: return f'console.write({self.s(args[0])})', None
             if len(args) == 1:
                 x = args[0]
-                return f'console.log({self.e(x.args[0] if isinstance(x, ast.Call) and ast.unparse(x.func) == "str" else x)})', None
+                x = x.args[0] if isinstance(x, ast.Call) and ast.unparse(x.func) == 'str' else x
+                return f'console.log({self.s(x) if self.t(x) == "position" else self.e(x)})', None
             return 'console.log(' + (' + " " + '.join(self.s(x) if i else self.s(x) for i, x in enumerate(args)) or '""') + ')', None
         if f == 'int': return (a[0] if isinstance(args[0], ast.Constant) else f'parseInt({a[0]})' if t0 == S else f'Math.trunc({a[0]})'), N
         if f == 'float': return (f'parseFloat({a[0]})' if t0 == S else a[0]), N
@@ -386,7 +491,7 @@ class Translator:
         if f == 'tone':
             x = [self.e(y.args[0]) if isinstance(y, ast.Call) and ast.unparse(y.func) == 'int' else self.e(y) for y in args]
             return (f'music.ringTone({x[0]})' if len(x) == 1 or x[1] == '0' else f'music.playTone({x[0]}, {x[1]})'), None
-        if f in ('sleep', 'sleep_ms'): return self.call_time(f, args)
+        if f in ('sleep', 'sleep_ms', 'ticks_ms', 'ticks_diff'): return self.call_time(f, args)
         no('fonction ' + f)
     def call_time(self, m, args):
         if m == 'sleep':
@@ -427,8 +532,14 @@ class Translator:
     def call_object(self, k, m, args, kw):
         a = [self.e(x) for x in args if k != 'Led' and not isinstance(x, (ast.Starred, ast.Tuple)) and not (isinstance(x, ast.Name) and x.id in self.objects)]
         if m == 'begin': return '', B
+        if (k, m) == ('Compass', 'calibrate'): return f'sensors.calibrateCompass({a[0] if a else 12})', None
+        if (k, m) == ('Microphone', 'chip'): return 'sensors.about(SensorDetail.Chip, BoardSensor.Microphone)', S
+        if (k, m) == ('Microphone', 'is_loud') and not a: a = ['70']
+        if (k, m) == ('Radio', 'devices') and not (args and ast.unparse(args[0]).startswith("'STeaMi")): no('appareils qui ne sont pas des STeaMi')
         if k == 'Led':
             if not args: return ('leds.setLedRGBOff()' if m == 'off' else no('LED')), None
+            if not ast.unparse(args[0]).startswith('Led.') and m in ('on', 'off'):
+                return f'leds.setLight({self.e(args[0])}, {"true" if m == "on" else "false"})', None
             c = ast.unparse(args[0]).split('.')[-1].capitalize()
             if c not in ('Red', 'Green', 'Blue'):
                 if m == 'on' and c in ('Yellow', 'Magenta', 'Cyan', 'White'): return f'leds.setLedRGB(AllColors.{c})', None
@@ -457,10 +568,11 @@ class Translator:
             if m == 'advertise':
                 v = args[1] if len(args) > 1 else kw.get('value')
                 if v is None: return 'radio.announceName()', None
-                own = not args or ast.unparse(args[0]).endswith('.name()')
+                if self.t(v) == S and not self.text_radio: self.text_radio = self.changed = True
+                own = not args or ast.unparse(args[0]).endswith('.name()') or isinstance(args[0], ast.Name) and bool(self.given(args[0].id)) and all(ast.unparse(g).endswith('.name()') for g in self.given(args[0].id))
                 if self.t(v) == S: return (f'radio.announceText({self.e(v)})' if own else no('texte annoncé sous un nom')), None
                 return (f'radio.announceNumber({self.e(v)})' if own else f'radio.announceNamed({self.s(args[0])}, {self.e(v)})'), None
-            if m == 'value': no('valeur annoncée hors d\'une variable')
+            if m == 'value': return (f'radio.textOf({a[0]})', S) if self.text_radio else (f'radio.numberOf({a[0]})', N)
         if k == 'Screen': return self.call_screen(m, args, kw)
         if m == 'error':
             w = {'Temperature': 'Thermometer'}.get(k, k)
@@ -489,12 +601,19 @@ class Translator:
             if unit: tail = f', {z or 1}, {white}{unit}'
             return f'screen.textAt({self.s(args[0])}, {x}, {y}{tail})', None
         if m == 'value':
+            x = args[0]                                 # '{:.0f}'.format(x), alone, is a number
+            if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr == 'format' and isinstance(x.func.value, ast.Constant) and re.fullmatch(r'\{:\.\df\}', x.func.value.value):
+                digits = int(x.func.value.value[3])
+                args = [ast.Call(ast.Name('round'), x.args + ([ast.Constant(digits)] if digits else []), []), *args[1:]]
             t, unit, label = self.t(args[0]), kw.get('unit'), kw.get('label')
             if t == S or t is None or t == 'any':
                 if t != S: self.unknown('type affiché inconnu')
                 u = '' if unit is None or getattr(unit, 'value', 0) == '' else ' + " " + ' + self.s(unit)
-                if label: no('texte avec une étiquette')
-                return f'screen.text({self.e(args[0])}{u}, ScreenPlace.Center, 2{c})', None
+                text = f'screen.text({self.e(args[0])}{u}, ScreenPlace.Center, 2{c})'
+                if not label: return text, None
+                # The block of the values takes a number: the name goes over the text, in the middle.
+                name = self.s(label)
+                return f'{text}\nscreen.textAt({name}, screen.info(ScreenInfo.CenterX) - screen.textWidth({name}, 1) / 2, screen.toPixels(40), 1, 0xffffff, ScreenUnit.Pixels)', None
             u, l = self.e(unit) if unit else '""', self.s(label) if label else None
             if col: return f'screen.value({self.e(args[0])}, {u}, {l or chr(34) * 2}, ScreenPlace.Center, {col})', None
             return f'screen.value({self.e(args[0])}' + (f', {u}' if u != '""' or l else '') + (f', {l}' if l else '') + ')', None
@@ -510,8 +629,9 @@ class Translator:
         if m == 'menu': return f'screen.menu({a[0]}, {a[1] if len(a) > 1 else self.e(kw["selected"])}{c})', None
         if m == 'watch': return f'screen.watch({", ".join(a[:3])}{c})', None
         if m == 'face':
-            if not isinstance(args[0], ast.Constant): no('visage variable')
-            return f'screen.face(ScreenFace.{args[0].value.capitalize()}{", ScreenSize.Big" + c if c else ""})', None
+            size = ', ScreenSize.Small' if 'compact' in kw and self.e(kw['compact']) == 'true' else ', ScreenSize.Big' if c else ''
+            if not isinstance(args[0], ast.Constant): return f'screen.showFace({self.e(args[0])}{size}{c})', None
+            return f'screen.face(ScreenFace.{args[0].value.capitalize()}{size}{c})', None
         count = {'pixel': 2, 'line': 4, 'circle': 3, 'rect': 4, 'triangle': 6}.get(m) or no('écran ' + m)
         if len(args) > count and not col: white = self.color(args[count])
         if len(args) < count: no('écran ' + m)
@@ -522,7 +642,8 @@ class Translator:
         pin, freq = self.servos[o]
         if freq == 'analog': return f'edge.readAnalog(EdgeAnalogPin.{pin}) * 4', N, 12
         if freq == 'digital':
-            if m not in ('on', 'off', 'value') or m == 'value' and not args: no('broche ' + m)
+            if m not in ('on', 'off', 'value'): no('broche ' + m)
+            if m == 'value' and not args: return f'edge.read(EdgePin.{pin})', N
             return f'edge.write(EdgePin.{pin}, {self.e(args[0]) if m == "value" else int(m == "on")})', None
         u = ast.unparse(args[0]) if args else ''
         if m == 'duty_u16' and freq == 50 and u.startswith('int((1550 + min(max('):
@@ -543,9 +664,15 @@ class Translator:
         k, pad = type(s).__name__, '    ' * ind
         if k in ('Pass', 'Global'): return []
         if k == 'Expr' and isinstance(s.value, ast.Constant): return []
+        if k in ('Expr', 'Return', 'Assign', 'AugAssign') and not isinstance(s.value, ast.IfExp) or k == 'Return' and s.value is not None:
+            choice = next((x for x in ast.walk(s.value) if isinstance(x, ast.IfExp)), None) if s.value is not None else None
+            if choice:                                 # no block says a ? b : c
+                def with_(part):
+                    new = copy.copy(s); new.value = part if s.value is choice else replaced(s.value, choice, part); return new
+                return self.stmt(ast.If(choice.test, [with_(choice.body)], [with_(choice.orelse)]), ind)
         if k == 'Expr':
             x = self.expr(s.value)[0]
-            return [pad + x] if x else []
+            return [pad + line for line in x.split('\n')] if x else []
         if k == 'Return':
             if s.value is None: return [pad + 'return']
             x, t, _ = self.expr(s.value)
@@ -556,6 +683,11 @@ class Translator:
             v = s.value
             return self.stmt(ast.If(v.test, [ast.Assign(s.targets, v.body)], [ast.Assign(s.targets, v.orelse)]), ind)
         if k in ('Assign', 'AugAssign'): return self.assign(s, pad)
+        if k == 'If' and isinstance(s.test, ast.Call) and isinstance(s.test.func, ast.Attribute):
+            kind = self.objects.get(ast.unparse(s.test.func.value))
+            if s.test.func.attr == 'begin' and kind in ('Screen', 'Buttons', 'Led'): return self.block(s.body, ind)  # always there
+            if (kind, s.test.func.attr) == ('Compass', 'calibrate'):
+                return [pad + self.e(s.test), f'{pad}if (sensors.calibrationWorked()) {{', *self.block(s.body, ind + 1), *([pad + '} else {', *self.block(s.orelse, ind + 1)] if s.orelse else []), pad + '}']
         if k == 'If':
             out, head = [], 'if'
             while True:
@@ -577,6 +709,7 @@ class Translator:
         no({'Try': 'try'}.get(k, k))
     def radio_test(self, t): return None
     def condition(self, t):
+        if isinstance(t, ast.Call) and ast.unparse(t.func).endswith('.begin'): return self.ready(t)
         x, k, _ = self.expr(t)
         if k == N: return self.compare(t, ast.NotEq(), ast.Constant(0))[0]
         if k in (S,) or (k or '').endswith('[]'): return f'{self.p(t, 18)}.length > 0'
@@ -587,6 +720,17 @@ class Translator:
             if isinstance(s.op, (ast.Add, ast.Sub)) and isinstance(s.target, ast.Name):
                 return [f'{pad}{self.name(s.target.id)} {"+" if isinstance(s.op, ast.Add) else "-"}= {self.e(s.value)}']
             return [f'{pad}{self.e(s.target)} = {self.e(v)}']
+        v = s.value
+        # A list repeated many times: a loop fills it.
+        if isinstance(v, ast.BinOp) and isinstance(v.op, ast.Mult) and isinstance(v.left, ast.List) and len(v.left.elts) == 1 and not (isinstance(v.right, ast.Constant) and v.right.value <= 64):
+            g = s.targets[0]
+            if not isinstance(g, ast.Name): no('liste répétée')
+            self.learn(self.var(g.id), self.t(v.left.elts[0]) + '[]')
+            return [(pad, self.var(g.id), f'{self.name(g.id)} = []'), f'{pad}for (let index = 0; index < {self.p(v.right, 9)}; index++) {{', f'{pad}    {self.name(g.id)}.push({self.e(v.left.elts[0])})', pad + '}']
+        # The end of a text that is not in a variable: put the text there first.
+        if isinstance(v, ast.Subscript) and isinstance(v.slice, ast.Slice) and isinstance(v.slice.lower, ast.UnaryOp) and not isinstance(v.value, ast.Name) and isinstance(s.targets[0], ast.Name):
+            g = s.targets[0]
+            return self.assign(ast.Assign([g], v.value), pad) + self.assign(ast.Assign([g], ast.Subscript(ast.Name(g.id, ast.Load()), v.slice)), pad)
         out = []
         for g in s.targets:
             if isinstance(g, ast.Tuple) and isinstance(s.value, ast.Attribute) and s.value.attr == 'center':
@@ -605,8 +749,18 @@ class Translator:
                 out.append(pad + self.e(v)); x, t = 'usbFile.hasWorked()', B
             elif isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute) and v.func.attr == 'value' and self.objects.get(ast.unparse(v.func.value)) == 'Radio' and isinstance(g, ast.Name):
                 who = self.e(v.args[0]); self.heard[g.id] = f'radio.isHeard({who})'
-                x, t = f'radio.numberOf({who})', N
+                x, t, _ = self.expr(v)
+            elif isinstance(v, ast.Constant) and v.value is None and isinstance(g, ast.Name):
+                t = self.types.get(self.var(g.id))
+                others = [x for x in self.given(g.id) if not (isinstance(x, ast.Constant) and x.value is None)]
+                if t is None and not self.final: continue
+                if t != N or not others or not all(map(self.positive, others)): no('None')
+                x = '-1'                               # a number that the measurements never give
+            elif isinstance(v, ast.Constant) and v.value == '' and isinstance(g, ast.Name) and any('.wait_for_press(' in ast.unparse(x) for x in self.given(g.id)):
+                x, t = '0', 'button'
             else: x, t, _ = self.expr(v)
+            if isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute) and v.func.attr == 'rssi' and isinstance(g, ast.Name):
+                self.heard[g.id] = f'radio.isHeard({self.e(v.args[0])})'
             if isinstance(g, ast.Name):
                 self.learn(self.var(g.id), t)
                 out.append((pad, self.var(g.id), f'{self.name(g.id)} = {x}'))
@@ -651,9 +805,9 @@ class Translator:
             if key[0] == owner and key[1] not in done:
                 done.add(key[1]); t = self.types.get(key)
                 if t in (None, 'any', '[]'): no(f'type de {key[1]} inconnu')
-                ann = t.replace('button', N)
+                ann = number(t)
                 if pad == base and not self.seen(out, key[1]): out.append(f'{pad}let {text.replace(" = ", ": " + ann + " = ", 1) if text.endswith("= []") else text}'); continue
-                zero = {N: '0', S: '""', B: 'false', 'button': '0'}.get(t, '[]')
+                zero = {N: '0', S: '""', B: 'false', 'button': '0', 'position': '0'}.get(t, '[]')
                 top.append(f'{base}let {self.name(key[1])}' + (f': {ann}' if zero == '[]' else '') + f' = {zero}')
             out.append(pad + text)
         return top + out
@@ -681,7 +835,7 @@ class Translator:
             for a in f.args.args:
                 t = self.types.get((f.name, a.arg))
                 if t in (None, 'any', '[]'): no(f'type de {a.arg} inconnu')
-                ps.append(f'{self.name(a.arg)}: {t.replace("button", N)}')
+                ps.append(f'{self.name(a.arg)}: {number(t)}')
             body = self.declare(body, f.name, [a.arg for a in f.args.args])
             out += [f'function {self.name(f.name)}({", ".join(ps)}) {{', *body, '}']
         self.scope = None

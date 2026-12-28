@@ -36,6 +36,33 @@ class Translate(unittest.TestCase):
     def test_bits_become_divisions(self):
         self.assertIn('Math.idiv(a, 2 ** b) % 2', translate('a = 5\nb = 1\nprint((a >> b) & 1)\n'))
 
+    def test_a_condition_inside_a_text_becomes_if_else(self):
+        got = translate("a = 1\nprint('LED {}'.format('on' if a > 0 else 'off'))\n")
+        self.assertIn('if (a > 0) {\n    console.log("LED " + "on")\n} else {\n    console.log("LED " + "off")\n}', got)
+
+    def test_a_rounded_number_in_a_text(self):
+        got = translate("a = 1.25\nprint('{:.1f} V, {:.0f}'.format(a, a))\n")
+        self.assertIn('convertToText(Math.roundDecimals(a, 1)) + " V, " + convertToText(Math.round(a))', got)
+
+    def test_a_text_without_a_new_line(self):
+        self.assertIn('console.write(".")', translate("print('.', end='')\n"))
+
+    def test_a_light_in_a_variable(self):
+        got = translate(HEAD + "def blink(couleur):\n    steami_led.on(couleur)\nblink(Led.RED)\n")
+        self.assertIn('leds.setLight(couleur, true)', got)
+        self.assertIn('blink(leds.light(LedColor.Red))', got)
+
+    def test_a_button_given_to_a_function_makes_one_function_for_each(self):
+        got = translate(HEAD + "def seen(button):\n    return steami_buttons.is_pressed(button)\nif seen('A') or seen('B'):\n    print('yes')\n")
+        self.assertIn('function seen_a()', got)
+        self.assertIn('if (seen_a() || seen_b())', got)
+
+    def test_a_pin_with_a_pull(self):
+        got = translate("from machine import Pin\nfrom time import ticks_diff, ticks_ms\np = Pin('P1', Pin.IN, Pin.PULL_UP)\nt = ticks_ms()\nprint(p.value(), ticks_diff(ticks_ms(), t))\n")
+        self.assertIn('edge.setPull(EdgePin.P1, EdgePull.Up)', got)
+        self.assertIn('edge.read(EdgePin.P1)', got)
+        self.assertIn('control.millis() - t', got)
+
     def test_what_has_no_block_is_refused(self):
         with self.assertRaises(Unsupported):
             translate('import asyncio\n')

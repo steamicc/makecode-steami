@@ -42,6 +42,14 @@ A pause in the loop is needed: ten numbers per second make a smooth graph.
 console.log("start")
 ```
 
+``||console:send text without a new line||`` stays on the same line: the next text follows it.
+
+```blocks
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    console.write(".")
+})
+```
+
 ## See also
 
 To draw a graph on the screen of the board, without a computer: [the widgets](/reference/screen).

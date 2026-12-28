@@ -4,6 +4,44 @@
   "skip": {
     "activites/buzzer-self-test": "the microphone of the simulator does not hear the buzzer: it always says that it failed"
   },
+  "others": [
+    {
+      "id": "activites/led-basic-toggle",
+      "title": "Allumer les LED une fois",
+      "url": "https://wiki.steami.cc/docs/software/micropython/explorer/led-boutons/leds#led-basic-toggle",
+      "page": "Allumer les LED une fois"
+    },
+    {
+      "id": "activites/led-blink",
+      "title": "Faire clignoter les LED",
+      "url": "https://wiki.steami.cc/docs/software/micropython/explorer/led-boutons/leds#led-blink",
+      "page": "Faire clignoter les LED"
+    },
+    {
+      "id": "inovmicro/i08-theremine",
+      "title": "Fabriquer un thérémine",
+      "url": "https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i08-theremine",
+      "page": "Fabriquer un thérémine"
+    },
+    {
+      "id": "io/clignoter-led",
+      "title": "Clignoter la LED en trois couleurs",
+      "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/premiers-programmes/led",
+      "page": "Faire clignoter la LED"
+    },
+    {
+      "id": "io/led",
+      "title": "La LED bleue qui clignote",
+      "url": "https://wiki.steami.cc/docs/software/micropython/explorer/led-boutons/leds",
+      "page": "LEDs"
+    },
+    {
+      "id": "mcp23009e/morse-code",
+      "title": "Le code Morse",
+      "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/morse-code#le-programme",
+      "page": "Le décodeur Morse"
+    }
+  ],
   "rows": [
     {
       "key": "premiers",
@@ -132,6 +170,12 @@
           "page": "Écrire une valeur dans un texte"
         },
         {
+          "id": "bases/fonctions",
+          "title": "Les fonctions",
+          "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/bases/fonctions",
+          "page": "Les fonctions"
+        },
+        {
           "id": "bases/fonctions-resultat",
           "title": "Une fonction qui donne un résultat",
           "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/bases/fonctions-resultat",
@@ -148,6 +192,12 @@
           "title": "Les lettres sont des nombres",
           "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/bases/code-secret",
           "page": "Les lettres sont des nombres"
+        },
+        {
+          "id": "inovmicro/t06-bases-micropython",
+          "title": "Découvrir les bases de MicroPython, le jeu de pile ou face",
+          "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/bases/mini-projet#le-programme",
+          "page": "Mini-projet : rouge ou bleu ?"
         }
       ]
     },
@@ -161,6 +211,12 @@
           "title": "Afficher un thermomètre très lisible",
           "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/mesurer/thermometre#le-programme",
           "page": "Un thermomètre très lisible"
+        },
+        {
+          "id": "inovmicro/i09-inclinaison",
+          "title": "Mesurer l'inclinaison",
+          "url": "https://wiki.steami.cc/docs/software/micropython/apprendre/mesurer/inclinaison#le-programme",
+          "page": "Mesurer l'inclinaison"
         },
         {
           "id": "inovmicro/i15-collecte-donnees",
@@ -231,6 +287,20 @@
           "page": "Attendre un appui"
         },
         {
+          "id": "io/appuis-boucle-lente",
+          "title": "Les appuis entre deux appels",
+          "description": "Pendant 10 secondes, compte les appuis sur A et sur la flèche UP du D-PAD, et écrit chaque seconde le nombre d'appuis de la seconde écoulée sur la console série (mpremote) : A : 2 appui(s), UP : 0 appui(s) Puis le programme se termine.",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/led-boutons/boutons/appuis-brefs",
+          "page": "Ne perdre aucun appui"
+        },
+        {
+          "id": "io/pads",
+          "title": "Lire le pad P24",
+          "description": "Règle le pad P24 en entrée avec tirage vers le haut, puis écrit chaque seconde sa valeur sur la console série (mpremote) : 1 tant que le pad P24 est libre, 0 quand il est relié à la masse (GND). Boucle sans fin.",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/led-boutons/pads",
+          "page": "Pads"
+        },
+        {
           "id": "mcp23009e/menu-navigation",
           "title": "La navigation dans un menu",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/led-boutons/boutons/menu",
@@ -262,6 +332,12 @@
           "page": "Le niveau sonore"
         },
         {
+          "id": "microphone/claquements",
+          "title": "Compter les claquements",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/son/microphone/claquements",
+          "page": "Compter des claquements"
+        },
+        {
           "id": "microphone/frequence",
           "title": "La fréquence dominante d'un son",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/son/microphone/frequence",
@@ -286,6 +362,12 @@
       "name": "Écran",
       "level": "debutant",
       "examples": [
+        {
+          "id": "ecran/premier-programme",
+          "title": "Premier programme avec l'écran",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/ecran#premier-programme",
+          "page": "Premier programme"
+        },
         {
           "id": "ecran/texte",
           "title": "Le texte",
@@ -339,6 +421,12 @@
           "title": "Le menu",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/ecran/widgets/menu",
           "page": "Menu"
+        },
+        {
+          "id": "ecran/boussole",
+          "title": "La boussole",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/ecran/widgets/boussole",
+          "page": "Afficher une boussole"
         }
       ]
     },
@@ -347,6 +435,12 @@
       "name": "Mouvement et boussole",
       "level": "intermediaire",
       "examples": [
+        {
+          "id": "mouvement/imu",
+          "title": "Accéléromètre et gyroscope",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/mouvement/acceleration",
+          "page": "Accélération et vitesse de rotation"
+        },
         {
           "id": "mouvement/chute",
           "title": "Détecter une chute",
@@ -358,6 +452,12 @@
           "title": "Rose des vents",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/mouvement/boussole/a-plat",
           "page": "Le cap, carte à plat"
+        },
+        {
+          "id": "boussole/inclinee",
+          "title": "Boussole avec la carte inclinée",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/mouvement/boussole/inclinee",
+          "page": "Le cap, carte inclinée"
         },
         {
           "id": "lis2mdl/field-logger",
@@ -439,6 +539,12 @@
           "title": "Lumière et couleur",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/lumiere/mesurer",
           "page": "Mesurer la lumière et la couleur"
+        },
+        {
+          "id": "lumiere/gestes",
+          "title": "Reconnaître des gestes",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/lumiere/gestes",
+          "page": "Détecter les gestes"
         }
       ]
     },
@@ -472,6 +578,18 @@
       "name": "Broches et bus",
       "level": "intermediaire",
       "examples": [
+        {
+          "id": "io/sortie-numerique",
+          "title": "Sortie numérique",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/broches/connecteur/sortie-numerique",
+          "page": "Sortie numérique"
+        },
+        {
+          "id": "io/entree-numerique",
+          "title": "Entrée numérique",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/broches/connecteur/entree-numerique",
+          "page": "Entrée numérique"
+        },
         {
           "id": "io/entree-analogique",
           "title": "Entrée analogique",
@@ -539,6 +657,25 @@
           "title": "Température dans le fichier du disque USB",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/fichiers",
           "page": "Fichiers et réglages"
+        },
+        {
+          "id": "stockage/lire-configuration",
+          "title": "Lire la configuration",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/fichiers/configuration#lire-la-configuration",
+          "page": "Lire la configuration"
+        }
+      ]
+    },
+    {
+      "key": "avance",
+      "name": "Reconnaître la carte et aller plus loin",
+      "level": "avance",
+      "examples": [
+        {
+          "id": "carte/version",
+          "title": "Carte : la révision et la distance",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/avance/carte/toutes-les-cartes#savoir-sur-quelle-carte-on-est",
+          "page": "Savoir sur quelle carte on est"
         }
       ]
     },
@@ -558,6 +695,12 @@
           "title": "Pierre, feuille, ciseaux",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/pierre-feuille-ciseaux#le-programme",
           "page": "Pierre, feuille, ciseaux"
+        },
+        {
+          "id": "projets/boule-magique",
+          "title": "Une boule magique",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/boule-magique#le-programme",
+          "page": "Une boule magique"
         },
         {
           "id": "projets/quiz-tables",
@@ -584,6 +727,12 @@
           "page": "La course à l'œuf"
         },
         {
+          "id": "projets/mot-sur-le-front",
+          "title": "Deviner le mot sur son front",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/mot-sur-le-front#le-programme",
+          "page": "Deviner le mot sur son front"
+        },
+        {
           "id": "mcp23009e/reaction-timer",
           "title": "Le chronomètre de réaction",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/reaction-timer#le-programme",
@@ -602,10 +751,28 @@
           "page": "Snake"
         },
         {
+          "id": "activites/dino-steam",
+          "title": "Dino Steam",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/dino-steam#le-programme",
+          "page": "Dino Steam"
+        },
+        {
+          "id": "activites/tic-tac-toe",
+          "title": "Puissance 4 dans un cercle",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/tic-tac-toe#le-programme",
+          "page": "Puissance 4"
+        },
+        {
           "id": "ism330dl/falling-blocks",
           "title": "Les blocs qui tombent",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/falling-blocks#le-programme",
           "page": "Les blocs qui tombent"
+        },
+        {
+          "id": "ism330dl/maze-game",
+          "title": "Le labyrinthe à incliner",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/maze-game#le-programme",
+          "page": "Le labyrinthe à incliner"
         }
       ]
     },
@@ -655,6 +822,12 @@
           "title": "Une station climat avec un indice de confort",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/instruments/station-env#le-programme",
           "page": "Une station climat"
+        },
+        {
+          "id": "activites/sound-meter",
+          "title": "Sonomètre",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/instruments/sound-meter#le-programme",
+          "page": "Sonomètre"
         },
         {
           "id": "ism330dl/spirit-level",
@@ -728,6 +901,12 @@
           "title": "Un métronome",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/metronome#le-programme",
           "page": "Un métronome"
+        },
+        {
+          "id": "inovmicro/i06-code-morse",
+          "title": "Envoyer des messages en code Morse",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/envoyer-du-morse#le-programme",
+          "page": "Envoyer du Morse"
         }
       ]
     },
@@ -767,16 +946,34 @@
           "page": "Un tour de magie"
         },
         {
+          "id": "inovmicro/i14-minuteur",
+          "title": "Fabriquer un minuteur électronique",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/minuteur#le-programme",
+          "page": "Un minuteur"
+        },
+        {
           "id": "inovmicro/i12-alarme-mouvement",
           "title": "Fabriquer une alarme de mouvement",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/alarme-mouvement#le-programme",
           "page": "Une alarme de mouvement"
         },
         {
+          "id": "activites/clap-led",
+          "title": "Interrupteur à claquement",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/clap-led#le-programme",
+          "page": "Interrupteur à claquement"
+        },
+        {
           "id": "mcp23009e/combination-lock",
           "title": "La serrure à combinaison",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/combination-lock#le-programme",
           "page": "La serrure à combinaison"
+        },
+        {
+          "id": "bq27441/tamagotchi",
+          "title": "Le Tamagotchi de la batterie",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/tamagotchi#le-programme",
+          "page": "Le Tamagotchi de la batterie"
         }
       ]
     },
@@ -811,6 +1008,12 @@
       "level": "intermediaire",
       "examples": [
         {
+          "id": "projets/patate-chaude",
+          "title": "La patate chaude",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs/patate-chaude#le-programme",
+          "page": "La patate chaude"
+        },
+        {
           "id": "projets/lucioles",
           "title": "Des lucioles qui s'accordent",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs/lucioles#le-programme",
@@ -821,6 +1024,19 @@
           "title": "Une alarme de porte",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs/alarme-porte#le-programme",
           "page": "Une alarme de porte"
+        },
+        {
+          "id": "projets/epidemie",
+          "title": "Simuler une épidémie par radio",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs/epidemie#le-programme",
+          "page": "Simuler une épidémie par radio"
+        },
+        {
+          "id": "activites/ble-steami-adv",
+          "title": "Réseau de cartes qui partagent leur distance en BLE",
+          "description": "Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce en BLE sous le nom STeaMi- suivi des 2 derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des 4 cartes entendues le plus récemment.",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs/ble-steami-adv#le-programme",
+          "page": "Réseau de cartes qui partagent leur distance"
         }
       ]
     },
@@ -945,10 +1161,40 @@
           "page": "Scénario 1 : capteur"
         },
         {
+          "id": "activites/scenario-1-peripheral-2",
+          "title": "Scénario 1 : actionneur",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/scenarios/scenario-1/actionneur",
+          "page": "Scénario 1 : actionneur"
+        },
+        {
+          "id": "activites/scenario-1-relay",
+          "title": "Scénario 1 : relais",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/scenarios/scenario-1/relais",
+          "page": "Scénario 1 : relais"
+        },
+        {
           "id": "activites/scenario-2-peripheral-1",
           "title": "Scénario 2 : capteur",
           "url": "https://wiki.steami.cc/docs/software/micropython/parcours/scenarios/scenario-2/capteur",
           "page": "Scénario 2 : capteur"
+        },
+        {
+          "id": "activites/scenario-2-peripheral-2",
+          "title": "Scénario 2 : actionneur",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/scenarios/scenario-2/actionneur",
+          "page": "Scénario 2 : actionneur"
+        },
+        {
+          "id": "activites/scenario-2-relay-1",
+          "title": "Scénario 2 : premier relais",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/scenarios/scenario-2/relais-1",
+          "page": "Scénario 2 : premier relais"
+        },
+        {
+          "id": "activites/scenario-2-relay-2",
+          "title": "Scénario 2 : second relais",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/scenarios/scenario-2/relais-2",
+          "page": "Scénario 2 : second relais"
         }
       ]
     },
@@ -962,6 +1208,12 @@
           "title": "Consommation des annonces BLE",
           "url": "https://wiki.steami.cc/docs/software/micropython/parcours/consommation/annonces",
           "page": "La consommation des annonces Bluetooth"
+        },
+        {
+          "id": "activites/battery-ble-scan-adv",
+          "title": "Consommation du scan et des annonces BLE",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/consommation/ecoute",
+          "page": "La consommation de l'écoute et des annonces"
         },
         {
           "id": "activites/battery-buzzer",
@@ -1017,6 +1269,12 @@
           "title": "Calibrer le capteur de température",
           "url": "https://wiki.steami.cc/docs/software/micropython/parcours/calibrer/temperature#temperature-mesurer",
           "page": "Mesurer à côté d'un thermomètre"
+        },
+        {
+          "id": "activites/calibration-verifier-cap",
+          "title": "Vérifier le cap de la boussole",
+          "url": "https://wiki.steami.cc/docs/software/micropython/parcours/calibrer/boussole",
+          "page": "Calibrer la boussole"
         }
       ]
     }
