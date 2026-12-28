@@ -1,81 +1,52 @@
-# About
+# À propos
 
-## @description A Blocks / Javascript / Python code editor for the STeaMi, a pocket-size computer with OLED display, sensors and Bluetooth.
+### @description Programmer la carte STeaMi avec des blocs, en JavaScript ou en Python, dans le navigateur.
 
-The **STeaMi MakeCode editor** allows to program [STeaMi programming board](https://steami.cc). The STeaMi was made possible thaks to many [partners](https://steami.cc#partners) and fundings[fundings](https://steami.cc#fundings).
+**MakeCode pour la STeaMi** sert à programmer la [carte STeaMi](https://steami.cc/) dans le navigateur, sans rien installer. Un programme s'assemble avec des blocs, ou s'écrit en JavaScript ou en Python : l'éditeur passe de l'un à l'autre.
 
-The STeaMi provides an easy and fun introduction to programming and making – switch on, program it to do something fun – wear it, customize it.
-Just like micro:bit, the STeaMi can be connected to and interact with sensors, displays, and other devices.
-
--   [Read the docs](/docs)
-
-## [Hardware: The Device](/device)
-
-The STeaMi is packaged with sensors, radio, microphone, speaker and other goodies. Learn about the [hardware components](/device) of the STeaMi to make the most of it!
-
-## ~ hint
-
-**Looking to buy a micro:bit?** See the [list of resellers](https://steami.cc#resellers).
-
-## Programming: [Blocks](/blocks), [JavaScript](/javascript) or [Python](/python)
-
-You can program the @boardname@ using [Blocks](/blocks), [JavaScript](/javascript) or [Python](/python) in your web browser.
+Celui-ci fait clignoter la LED bleue :
 
 ```blocks
-forever(function() {
-    pause(500)
-})
-```
-
-```typescript
 forever(function () {
-    pause(500);
-});
-```
-
-The editor work in [most modern browsers](/browsers), work [offline](/offline) once loaded and do not require any installation.
-
-## Compile and Flash: Your Program!
-
-When you have your code ready, you connect your STeaMi to a computer via a USB cable, so it appears as a mounted drive (named STEAMI).
-
-Compilation to ARM thumb machine code from [Blocks](/blocks) or [JavaScript](/javascript) happens in the browser. You save the ARM binary
-program to a file, which you then copy to the STeaMi drive, which flashes the board with the new program.
-
-## Simulator: Test Your Code
-
-You can run your code using the STeaMi simulator, all within the confines of a web browser.
-
-```sim
-forever(function() {
+    leds.toggleLed(LedColor.Blue)
     pause(500)
 })
 ```
 
-## Learn!
+## Commencer
 
-We have tons of [projects](/projects), [examples](/examples) and [courses](/courses) to get your started!
+1. Ouvrir l'[éditeur](https://makecode.steami.cc/) et créer un projet, ou choisir un des [exemples](/projects).
+2. Essayer le programme sur la carte simulée, à gauche. Aucune carte n'est nécessaire pour cela.
+3. Brancher la carte avec un câble USB et cliquer sur **Télécharger**.
 
-## C++ Runtime
+Avec Chrome ou Edge, l'éditeur écrit le programme directement sur la carte. Avec un autre navigateur, il donne un fichier, à copier sur le lecteur **STeaMi**.
 
-The [C++ STeaMi runtime](https://github.com/letssteam/codal-stm32), created by [Laboratoire d'Aix-périmentation et de Bidouille](https://labaixbidouille.com/), provides access to the hardware functions of the microcontroller STM32WB55,
-as well as a set of helper functions (such as displaying a number/image/string on the OLED screen).
+Le programme remplace celui qui est sur la carte, et MicroPython s'il y est installé. Le wiki explique comment [y revenir](https://wiki.steami.cc/docs/software/blocs/demarrer/makecode/).
 
-The [STeaMi library](/reference) mirrors the functions of the C++ library. When code is compiled to ARM machine code, the calls to JavaScript functions are replaced with calls to the corresponding C++ functions.
+## La carte
 
-## [Command Line Tools](/cli)
+La carte STeaMi réunit sur un même support :
 
-Looking to use @homeurl@ in your favorite editor? Install the [command line tools](/cli) and get rolling!
+* un écran rond en couleur, de 240 × 240 points ;
+* des boutons, une LED de couleur, un buzzer et un microphone ;
+* des capteurs : température, humidité, pression, distance, mouvement et champ magnétique ;
+* une liaison radio, pour échanger des messages entre cartes ;
+* des connecteurs pour ajouter d'autres modules, dont les modules Jacdac.
 
-## [Extensions](/extensions)
+Cette description est celle de la version V1c. Le wiki décrit [le matériel](https://wiki.steami.cc/docs/hardware/) de toutes les versions.
 
-Create, edit and distribute your own blocks and JavaScript using [extensions](/extensions). Extensions are hosted on GitHub and may be written using C++, JavaScript and/or ARM thumb.
+## Aller plus loin
 
-## [Open Source](/open-source)
+* **Mesurer** : l'éditeur trace la [courbe](https://wiki.steami.cc/docs/software/blocs/outils/makecode/donnees/) des valeurs que le programme envoie.
+* **Brancher des modules Jacdac** : une [extension](https://wiki.steami.cc/docs/software/blocs/outils/makecode/extensions/) ajoute les blocs de chaque module. Les modules branchés sur la carte apparaissent dans l'éditeur.
+* **Partager** : le bouton **Partager** donne un lien court vers une copie chiffrée du projet. La page [Partage et données](https://makecode.steami.cc/partage-et-donnees.html) dit ce qui est envoyé et combien de temps la copie est gardée.
 
-The code for the STeaMi is [open source](/open-source) on GitHub. Contributors are welcome!
+## Trouver de l'aide
 
-## Forum and chat
+* Le [guide de MakeCode](https://wiki.steami.cc/docs/software/blocs/outils/makecode/) sur le wiki, et sa page de [dépannage](https://wiki.steami.cc/docs/software/blocs/outils/makecode/depannage/).
+* L'aide des blocs, en anglais : par exemple la [LED](/reference/leds), l'[écran](/reference/screen) ou les [capteurs](/reference/sensors).
+* Pour une question : [contact@steami.cc](mailto:contact@steami.cc).
 
--   Post a question on the [MakeCode Forum](https://forum.makecode.com)
--   Chat with other users on the [MakeCode Discord](https://aka.ms/makecodecommunity)
+## Un éditeur libre
+
+Le code de cet éditeur est [libre](https://github.com/steamicc/makecode-steami) : les erreurs s'y signalent et les contributions sont bienvenues. Il est construit avec [Microsoft MakeCode](https://makecode.com/), et ses programmes s'appuient sur [CODAL](https://github.com/letssteam/codal-stm32).
