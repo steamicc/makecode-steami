@@ -3,8 +3,12 @@ namespace jacdac.explorer {
     const NOTES = [262, 294, 330, 349, 392, 440, 494, 523];
     const COLORS = [0xff0000, 0x00ff00, 0x0000ff, 0xffbf00, 0xff00ff, 0x00ffff];
     const COLOR_NAMES = ['rouge', 'vert', 'bleu', 'jaune', 'magenta', 'cyan'];
-    const ANGLES = [-90, 0, 90, 0];
     const LED_BRIGHTNESS = 0.1;
+
+    // Registers that say what a module can do.
+    const NUM_PIXELS = 0x182;
+    const MIN_ANGLE = 0x110;
+    const MAX_ANGLE = 0x111;
 
     /** The announces of a module, two each second, between two requests for its readings. */
     const ANNOUNCES = 6;
@@ -28,6 +32,9 @@ namespace jacdac.explorer {
         state = '';
         /** Number of the LEDs of a LED module. */
         pixels = 8;
+        /** The angles that a servo accepts: 0 to 180 for some, -90 to 90 for others. */
+        minAngle = 0;
+        maxAngle = 180;
 
         constructor(
             public device: jacdac.Device,
@@ -107,7 +114,11 @@ namespace jacdac.explorer {
                 );
                 insert(shown);
                 if (kind.service === LED)
-                    shown.send(jacdac.CMD_GET_REG | 0x182);
+                    shown.send(jacdac.CMD_GET_REG | NUM_PIXELS);
+                if (kind.service === SERVO) {
+                    shown.send(jacdac.CMD_GET_REG | MIN_ANGLE);
+                    shown.send(jacdac.CMD_GET_REG | MAX_ANGLE);
+                }
             }
             // A module sends its readings only for a while: ask again before the end.
             if (kind.isSensor && shown.announces++ % ANNOUNCES === 0)
@@ -154,17 +165,29 @@ namespace jacdac.explorer {
 
     function received(pkt: jacdac.JDPacket) {
         if (!pkt.isReport || !pkt.isRegGet) return;
-        const reading = pkt.regCode === jacdac.SystemReg.Reading;
-        if (!reading && pkt.regCode !== 0x182) return;
+        const code = pkt.regCode;
+        const reading = code === jacdac.SystemReg.Reading;
+        if (
+            !reading &&
+            code !== NUM_PIXELS &&
+            code !== MIN_ANGLE &&
+            code !== MAX_ANGLE
+        )
+            return;
         const shown = list.find(s => s.is(pkt));
         if (!shown) return;
+        const service = shown.kind.service;
         if (reading && shown.kind.isSensor)
             measured(
                 shown,
                 jacdac.jdunpack<number[]>(pkt.data, shown.kind.format),
             );
-        else if (!reading && shown.kind.service === LED)
+        else if (service === LED && code === NUM_PIXELS)
             shown.pixels = Math.constrain(jacdac.uintOfBuffer(pkt.data), 1, 64);
+        else if (service === SERVO && code === MIN_ANGLE)
+            shown.minAngle = jacdac.jdunpack<number[]>(pkt.data, 'i16.16')[0];
+        else if (service === SERVO && code === MAX_ANGLE)
+            shown.maxAngle = jacdac.jdunpack<number[]>(pkt.data, 'i16.16')[0];
     }
 
     function measured(shown: Shown, numbers: number[]) {
@@ -227,7 +250,12 @@ namespace jacdac.explorer {
                 light(shown, on);
                 break;
             case SERVO: {
-                const angle = ANGLES[Math.max(0, shown.step) % ANGLES.length];
+                // One end, the middle, the other end, the middle.
+                const middle = Math.round(
+                    (shown.minAngle + shown.maxAngle) / 2,
+                );
+                const angles = [shown.minAngle, middle, shown.maxAngle, middle];
+                const angle = angles[Math.max(0, shown.step) % angles.length];
                 if (on) shown.set(0x2, 'i16.16', angle);
                 shown.set(jacdac.SystemReg.Intensity, 'u8', on ? 1 : 0);
                 shown.state = on ? `${angle}°` : 'relâché';
