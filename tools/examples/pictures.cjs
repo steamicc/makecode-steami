@@ -1,5 +1,5 @@
 // Runs every example in the simulator of the static site, and makes the pictures of the cards: the drawing of the wiki
-// that banners.json names, or else a picture of the simulator.
+// or of this folder that banners.json names, or else a picture of the simulator.
 // Usage: pictures.cjs <static folder> [name of an example...]. Fails when a program does not compile, does not become
 // blocks (or only partly) or stops.
 const fs = require('fs');
@@ -78,12 +78,18 @@ async function fit({ data, width, height, margin }) {
     return canvas.toDataURL('image/webp', 0.85).split(',')[1];
 }
 
+// drawings/x is in this folder; the others are in the wiki.
+async function drawing(name) {
+    if (name.startsWith('drawings/')) return fs.readFileSync(path.join(__dirname, `${name}.webp`));
+    const answer = await fetch(`${WIKI}/${name}-banniere.webp`);
+    if (!answer.ok) throw new Error(`${name}: no such drawing in the wiki (${answer.status})`);
+    return Buffer.from(await answer.arrayBuffer());
+}
+
 async function drawings(browser) {
     const page = await browser.newPage();
     const draw = async name => {
-        const answer = await fetch(`${WIKI}/${name}-banniere.webp`);
-        if (!answer.ok) throw new Error(`${name}: no such drawing in the wiki (${answer.status})`);
-        const data = Buffer.from(await answer.arrayBuffer()).toString('base64');
+        const data = (await drawing(name)).toString('base64');
         const card = await page.evaluate(fit, { data, ...CARD });
         fs.writeFileSync(path.join(pictures, `${name.replace('/', '-')}.webp`), Buffer.from(card, 'base64'));
     };
