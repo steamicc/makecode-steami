@@ -150,6 +150,11 @@ namespace screen {
         return color === undefined ? usual : color;
     }
 
+    // Without a place, the compiler gives NaN: it reads `place.defl`, a name, as a number.
+    function placeOr(place: ScreenPlace): ScreenPlace {
+        return place === undefined || isNaN(place) ? ScreenPlace.Center : place;
+    }
+
     /**
      * Erase the screen.
      */
@@ -215,7 +220,7 @@ namespace screen {
     //% expandableArgumentMode="toggle" inlineInputMode=inline
     //% help=screen group="Text" weight=90 blockGap=8
     export function text(text: string, place?: ScreenPlace, size?: number, color?: number): void {
-        run(Op.Text, [or(color, WHITE), place === undefined ? ScreenPlace.Center : place, size || 1], text);
+        run(Op.Text, [or(color, WHITE), placeOr(place), size || 1], text);
     }
 
     /**
@@ -261,7 +266,7 @@ namespace screen {
     //% expandableArgumentMode="toggle" inlineInputMode=inline
     //% help=screen group="Widgets" weight=100 blockGap=8
     export function value(value: number, unit?: string, name?: string, place?: ScreenPlace, color?: number): void {
-        run(Op.Value, [or(color, WHITE), value, place === undefined ? ScreenPlace.Center : place], unit, name);
+        run(Op.Value, [or(color, WHITE), value, placeOr(place)], unit, name);
     }
 
     /**
