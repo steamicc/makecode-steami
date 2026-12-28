@@ -26,6 +26,30 @@ pauseUntil(() => sensors.isNear(100))
 music.tone(1000, 100)
 ```
 
+### ~ hint
+
+#### A wait that never ends
+
+``||loops:every||`` and ``||loops:forever||`` begin when ``||loops:on start||`` is finished. So, in
+``||loops:on start||``, do not wait for something that one of them changes: the program would wait forever.
+
+### ~
+
+Put the wait in ``||loops:forever||`` instead. Here, the counter moves, and the board plays a note after five
+seconds:
+
+```blocks
+let seconds = 0
+loops.everyInterval(1000, function () {
+    seconds += 1
+})
+forever(function () {
+    pauseUntil(() => seconds >= 5)
+    music.tone(1000, 100)
+    seconds = 0
+})
+```
+
 ## Measure a time
 
 The stopwatch counts in seconds. Start it again as often as you want.
