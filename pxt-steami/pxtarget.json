@@ -381,7 +381,7 @@
         "simScreenshotMaxUriLength": 300000,
         "simGif": true,
         "simGifWidth": 240,
-        "qrCode": true,
+        "qrCode": false,
         "importExtensionFiles": true,
         "nameProjectFirst": true,
         "githubEditor": true,

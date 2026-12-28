@@ -3,6 +3,7 @@
 /// <reference path="../node_modules/pxt-core/built/pxtlib.d.ts" />
 /// <reference path="../node_modules/pxt-core/localtypings/pxteditor.d.ts" />
 
+import { shareWithoutServer } from './share';
 import * as usb from './usb';
 
 /**
@@ -91,6 +92,7 @@ pxt.editor.initExtensionsAsync = function (
 
     chooseTour();
     allowMessageSimulators();
+    shareWithoutServer();
     const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]);
 
     const res: pxt.editor.ExtensionResult = {
