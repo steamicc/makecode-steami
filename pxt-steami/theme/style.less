@@ -275,6 +275,29 @@ body.pxt-theme-root .ui.segment.getting-started-segment.hero {
   }
 }
 
+/* Projects, on the cards of the home page and in the list of all the projects: the filter of pxt would turn the icons
+   magenta. */
+.ui.card.file .fileimage,
+.ui.table .project-row .fileimage {
+  filter: none;
+}
+.project-icon(@name) {
+  &.ui.card.file .fileimage,
+  .ui.table &.project-row .fileimage {
+    background-image: data-uri("../docs/static/project-@{name}.svg");
+    background-size: contain;
+  }
+}
+.blocksprj {
+  .project-icon(blocks);
+}
+.tsprj {
+  .project-icon(js);
+}
+.pyprj {
+  .project-icon(py);
+}
+
 /* The link of a shared project holds the project: too long for these sites or for a QR code, and it has no code to embed.
    It does not hold the picture either. */
 .project-share-thumbnail,
