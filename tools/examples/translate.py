@@ -869,7 +869,7 @@ class Translator:
             body = self.declare(body, f.name, [a.arg for a in f.args.args])
             out += [f'function {self.name(f.name)}({", ".join(ps)}) {{', *body, '}']
         self.scope = None
-        return '\n'.join(out + self.declare(main, None)) + '\n'
+        return '\n'.join(kept_lists(out + self.declare(main, None))) + '\n'
     def main(self):
         body, kept = self.body, []
         for s in body:
@@ -918,6 +918,19 @@ class Translator:
             if isinstance(s, (ast.Break, ast.Continue)) and not inner: return True
             if isinstance(s, ast.If) and (self.leaves(s.body, inner) or self.leaves(s.orelse, inner)): return True
         return False
+
+
+def kept_lists(lines):
+    """An empty list that only a function or an event uses: the blocks forget its `let`, and then make a new list at each
+    call. A block that sets it keeps one list for the whole program."""
+    text, out, inside = '\n'.join(lines), [], []
+    for block in re.findall(r'^(?:function .*|.*\(function \(.*)\{\n(?:(?: .*)?\n)*', text, re.M): inside.append(block)
+    for l in text.split('\n'):
+        out.append(l)
+        found = re.fullmatch(r'let (\w+): .*\[\] = \[\]', l)
+        if found and not re.search(rf'^ *{found[1]} = ', text, re.M) and any(re.search(rf'\b{found[1]}\b', b) for b in inside):
+            out.append(f'{found[1]} = []')
+    return out
 
 
 def translate(source): return Translator(source).translate()

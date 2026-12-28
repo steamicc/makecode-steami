@@ -66,6 +66,12 @@ class Translate(unittest.TestCase):
         self.assertIn('edge.read(EdgePin.P1)', got)
         self.assertIn('control.millis() - t', got)
 
+    def test_a_list_that_only_a_function_uses_stays_global(self):
+        got = translate('from time import sleep\nvalues = []\ndef add(x):\n    values.append(x)\n    return len(values)\nadd(1)\nprint(add(2))\n')
+        self.assertIn('let values: number[] = []\nvalues = []\n', got)
+        got = translate('values = []\nvalues.append(1)\nprint(len(values))\n')
+        self.assertNotIn('\nvalues = []', got)
+
     def test_what_has_no_block_is_refused(self):
         with self.assertRaises(Unsupported):
             translate('import asyncio\n')

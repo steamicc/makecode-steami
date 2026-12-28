@@ -290,7 +290,7 @@
   "screen.showFace": "Montre un visage rangé dans une variable.",
   "screen.showFace|param|face": "le visage",
   "screen.showFace|param|size": "tout l'écran, ou une partie qui laisse de la place aux textes",
-  "screen.subtitle": "Écrit une à trois lignes en bas de l'écran. Un retour à la ligne commence la ligne suivante.",
+  "screen.subtitle": "Écrit une ou plusieurs lignes en bas de l'écran. Un retour à la ligne commence la ligne suivante.",
   "screen.subtitle|param|text": "les lignes",
   "screen.text": "Écrit un texte à un endroit de l'écran.",
   "screen.textAt": "Écrit un texte à partir d'un point de l'écran, son coin en haut à gauche.",
