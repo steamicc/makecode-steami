@@ -84,7 +84,8 @@ const FILES = {
     /** The projects of this browser, by name, as MakeCode keeps them. */
     const projects = page =>
         page.evaluate(async () => {
-            const names = (await indexedDB.databases()).map(b => b.name);
+            // Not the marks of the projects that MakeCode copied from the last major version.
+            const names = (await indexedDB.databases()).map(b => b.name).filter(name => !name.startsWith('__pxt_idb_migration'));
             const found = [];
             for (const name of names) {
                 const db = await new Promise((ok, no) => Object.assign(indexedDB.open(name), { onsuccess: e => ok(e.target.result), onerror: no }));
