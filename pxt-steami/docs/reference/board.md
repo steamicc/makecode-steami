@@ -1,11 +1,11 @@
-# Pads, USB file and board
+# Pastilles, fichier USB et carte
 
-## The pads
+## Les pastilles
 
-The board has four pads for crocodile clips: P24, P25, P28 and P29.
-In the simulator, a button under the board connects each pad to GND.
+La carte a quatre pastilles pour des pinces crocodile : P24, P25, P28 et P29.
+Dans le simulateur, un bouton sous la carte relie chaque pastille à GND.
 
-Hold a clip on GND in one hand, and touch the pad with another clip on it: the board counts the touches.
+Accrocher une pince d'un fil crocodile à GND, puis toucher la pastille avec l'autre pince : la carte compte les contacts.
 
 ```blocks
 let touches = 0
@@ -16,9 +16,9 @@ pads.onTouched(BoardPad.P24, function () {
 })
 ```
 
-A pad connects to GND when the program writes 0, and lets go when it writes 1.
-To light a LED, connect 3V3, a 330 Ω resistor, the LED and the pad, in this order.
-A pad takes 25 mA at most: never connect it straight to 3V3.
+Une pastille est reliée à GND quand le programme écrit 0, et relâchée quand il écrit 1.
+Pour allumer une LED, relier dans cet ordre 3V3, une résistance de 330 Ω, la LED et la pastille.
+Une pastille supporte 25 mA au plus : ne jamais la relier directement à 3V3.
 
 ```blocks
 forever(function () {
@@ -29,10 +29,10 @@ forever(function () {
 })
 ```
 
-## The file of the USB drive
+## Le fichier du lecteur USB
 
-The board keeps a file in its memory. A computer shows it in the STeaMi drive, and a spreadsheet opens it.
-This program measures the temperature every minute, even far from the computer.
+La carte garde un fichier dans sa mémoire. L'ordinateur le montre dans le lecteur STeaMi, et un tableur l'ouvre.
+Ce programme mesure la température toutes les minutes, même loin de l'ordinateur.
 
 ```blocks
 usbFile.setName("TEMP", "CSV")
@@ -45,12 +45,12 @@ forever(function () {
 })
 ```
 
-The computer reads the file when it finds the board: unplug the board, then plug it in again to see the new lines.
-The file stays after a new program. ``||usbFile:erase the USB file||`` empties it.
+L'ordinateur lit le fichier au moment où il trouve la carte : la débrancher, puis la rebrancher pour voir les nouvelles lignes.
+Le fichier reste après un nouveau programme. ``||usbFile:effacer le contenu du fichier USB||`` le vide.
 
-## The board
+## La carte
 
-``||steami:board has||`` helps a program that runs on every release: a V1c has no light sensor.
+``||steami:la carte a la fonction||`` aide à écrire un programme qui marche sur toutes les versions : une V1c n'a pas de capteur de lumière.
 
 ```blocks
 if (steami.has(BoardFunction.Light)) {
@@ -60,5 +60,5 @@ if (steami.has(BoardFunction.Light)) {
 }
 ```
 
-``||steami:set the board name||`` keeps a name in the board, to know the boards of a class one from another.
-It stays after a new program.
+``||steami:nommer la carte||`` enregistre un nom dans la carte, pour reconnaître les cartes d'une classe.
+Il reste après un nouveau programme.

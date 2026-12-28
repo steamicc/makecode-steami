@@ -1,11 +1,11 @@
-# Buttons
+# Boutons
 
-### @description Use the buttons A, B and MENU and the D-PAD.
+### @description Utiliser les boutons A, B et MENU, et le D-PAD.
 
-The board has seven buttons: **A**, **B**, **MENU** and the four directions of the D-PAD, **up**,
-**down**, **left** and **right**.
+La carte a sept boutons : **A**, **B**, **MENU** et les quatre directions du D-PAD, **haut**,
+**bas**, **gauche** et **droite**.
 
-## Run code when a button is pressed
+## Réagir à un appui
 
 ```blocks
 buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
@@ -16,10 +16,10 @@ buttons.onEvent(BoardButton.A, ButtonEvent.Released, function () {
 })
 ```
 
-## Look at a button
+## Regarder un bouton
 
-**is pressed** tells what the button does now. **was pressed** and **was released** tell what it did
-since the last time the block asked, even if the press was very short.
+**est appuyé** dit ce que fait le bouton maintenant. **a été appuyé** et **a été relâché** disent ce qu'il a fait
+depuis la dernière fois que le bloc l'a demandé, même si l'appui a été très court.
 
 ```blocks
 forever(function () {
@@ -30,13 +30,13 @@ forever(function () {
 })
 ```
 
-## Wait for a button
+## Attendre un bouton
 
-``||buttons:next button pressed||`` waits as long as needed, and gives the button.
+``||buttons:prochain bouton appuyé||`` attend aussi longtemps qu'il le faut, et donne le bouton.
 
-``||buttons:button pressed within||`` waits for the time you choose. It gives the button that was
-pressed, or 0 when nobody pressed. Only the presses made during the wait count: to miss none in a
-``||loops:forever||`` loop, use ``||buttons:on button||`` or ``was pressed``.
+``||buttons:bouton appuyé avant ... ms||`` attend pendant la durée choisie. Il donne le bouton appuyé, ou 0
+si personne n'a appuyé. Seuls les appuis faits pendant l'attente comptent : pour n'en manquer aucun dans une boucle
+``||loops:répéter indéfiniment||``, utiliser ``||buttons:quand le bouton||`` ou **a été appuyé**.
 
 ```blocks
 if (buttons.pressedWithin(5000) == buttons.button(BoardButton.B)) {
@@ -46,7 +46,7 @@ if (buttons.pressedWithin(5000) == buttons.button(BoardButton.B)) {
 }
 ```
 
-``||buttons:name of||`` gives the name of the button, to write it: "A", "MENU" or "UP", for example.
+``||buttons:nom de||`` donne le nom du bouton, pour l'écrire : « A », « MENU » ou « UP » (haut), par exemple.
 
 ```blocks
 forever(function () {

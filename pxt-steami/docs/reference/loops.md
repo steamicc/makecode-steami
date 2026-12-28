@@ -1,12 +1,12 @@
-# Loops and time
+# Boucles et temps
 
-### @description Repeat code at a regular pace, wait for a condition, measure a time.
+### @description Répéter à un rythme régulier, attendre une condition, mesurer une durée.
 
-## Repeat at a regular pace
+## Répéter à un rythme régulier
 
-``||loops:every||`` starts its code again at each interval, even when the code itself takes some time.
-The rest of the program goes on.
-Like ``||loops:forever||``, it begins when ``||loops:on start||`` is finished.
+``||loops:toutes les ... ms||`` relance ses blocs à chaque intervalle, même quand ils prennent eux-mêmes du temps.
+Le reste du programme continue.
+Comme ``||loops:répéter indéfiniment||``, il commence quand ``||loops:au démarrage||`` est terminé.
 
 ```blocks
 let seconds = 0
@@ -17,9 +17,9 @@ loops.everyInterval(1000, function () {
 })
 ```
 
-## Wait for a condition
+## Attendre une condition
 
-The program stops at ``||loops:pause until||`` as long as the condition is false.
+Le programme s'arrête sur ``||loops:pause jusqu'à||`` tant que la condition est fausse.
 
 ```blocks
 pauseUntil(() => sensors.isNear(100))
@@ -28,15 +28,15 @@ music.tone(1000, 100)
 
 ### ~ hint
 
-#### A wait that never ends
+#### Une attente sans fin
 
-``||loops:every||`` and ``||loops:forever||`` begin when ``||loops:on start||`` is finished. So, in
-``||loops:on start||``, do not wait for something that one of them changes: the program would wait forever.
+``||loops:toutes les ... ms||`` et ``||loops:répéter indéfiniment||`` commencent quand ``||loops:au démarrage||`` est terminé. Dans
+``||loops:au démarrage||``, ne pas attendre une valeur que l'un d'eux doit changer : le programme attendrait sans fin.
 
 ### ~
 
-Put the wait in ``||loops:forever||`` instead. Here, the counter moves, and the board plays a note each time
-it reaches 5:
+Placer plutôt l'attente dans ``||loops:répéter indéfiniment||``. Ici, le compteur avance, et la carte joue une note chaque fois
+qu'il arrive à 5 :
 
 ```blocks
 let seconds = 0
@@ -50,9 +50,9 @@ forever(function () {
 })
 ```
 
-## Measure a time
+## Mesurer une durée
 
-The stopwatch counts in seconds. Start it again as often as you want.
+Le chronomètre compte en secondes. Il se redémarre aussi souvent qu'il le faut.
 
 ```blocks
 loops.startStopwatch()
@@ -60,5 +60,5 @@ pauseUntil(() => sensors.isShaken())
 screen.value(loops.stopwatch(), "s")
 ```
 
-``||loops:time since the start||`` never goes back to 0: it is the time since the board started, in
-milliseconds.
+``||loops:temps depuis le démarrage||`` ne revient jamais à 0 : c'est le temps écoulé depuis le démarrage de la carte, en
+millisecondes.

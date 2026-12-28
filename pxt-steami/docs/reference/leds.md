@@ -1,10 +1,10 @@
 # LED
 
-### @description Turn on the LED of the board and choose its colour.
+### @description Allumer la LED de la carte et choisir sa couleur.
 
-The board has one LED with three lights inside: red, green and blue. Mix them to get other colours.
+La carte a une LED qui réunit trois lumières : rouge, verte et bleue. Les mélanger donne d'autres couleurs.
 
-## Choose a colour
+## Choisir une couleur
 
 ```blocks
 leds.setLedRGB(AllColors.Yellow)
@@ -12,10 +12,10 @@ pause(1000)
 leds.setLedRGBOff()
 ```
 
-## Use one light at a time
+## Utiliser une lumière à la fois
 
-``||leds:turn the LED||`` changes one light and leaves the two others as they are. Here, red then green
-make yellow.
+``||leds:mettre la LED||`` change une lumière et laisse les deux autres comme elles sont. Ici, le rouge puis le vert
+donnent du jaune.
 
 ```blocks
 leds.setLed(LedColor.Red, true)
@@ -23,9 +23,9 @@ pause(1000)
 leds.setLed(LedColor.Green, true)
 ```
 
-## Give a light to a function
+## Donner une lumière à une fonction
 
-``||leds:light||`` is a light to keep in a variable, or to give to a function:
+``||leds:lumière||`` désigne une lumière, à garder dans une variable ou à donner à une fonction :
 
 ```blocks
 function blink (light: number) {
@@ -38,9 +38,9 @@ blink(leds.light(LedColor.Red))
 blink(leds.light(LedColor.Green))
 ```
 
-## Blink
+## Clignoter
 
-``||leds:toggle the LED||`` turns the light on if it is off, and off if it is on.
+``||leds:inverser l'état de la LED||`` allume la lumière si elle est éteinte, et l'éteint si elle est allumée.
 
 ```blocks
 forever(function () {

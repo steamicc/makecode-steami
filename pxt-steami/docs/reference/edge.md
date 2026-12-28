@@ -1,17 +1,17 @@
-# Pins
+# Broches
 
-### @description Use the pins of the edge connector.
+### @description Utiliser les broches du connecteur de la carte.
 
-The edge connector of the board has pins for the sensors, LEDs, servos and buzzers that you connect.
-In the simulator, each pin of the program has a line under the board: move its slider to change what the pin reads.
+Le connecteur de la carte a des broches pour les capteurs, les LED, les servos et les buzzers à brancher.
+Dans le simulateur, chaque broche du programme a une ligne sous la carte : déplacer son curseur change ce que lit la broche.
 
-A pin gives and accepts 3.3 V at most: never connect it to 5 V.
-P5 and P11 are also the buttons A and B, and P19 and P20 the connector for I2C modules.
+Une broche donne et accepte 3,3 V au plus : ne jamais la relier à 5 V.
+P5 et P11 sont aussi les boutons A et B, et P19 et P20 le connecteur des modules I2C.
 
-## Read 0 or 1
+## Lire 0 ou 1
 
-A push button connects P0 to GND.
-The resistor inside the board keeps the pin at 1 while nobody presses.
+Un bouton-poussoir relie P0 à GND.
+La résistance de tirage, dans la carte, garde la broche à 1 tant que personne n'appuie.
 
 ```blocks
 edge.setPull(EdgePin.P0, EdgePull.Up)
@@ -23,9 +23,9 @@ edge.onLevel(EdgePin.P0, EdgeLevel.Low, function () {
 })
 ```
 
-## Write 0 or 1
+## Écrire 0 ou 1
 
-Connect P0, a 330 Ω resistor, a LED and GND, in this order: the LED blinks.
+Relier dans cet ordre P0, une résistance de 330 Ω, une LED et GND : la LED clignote.
 
 ```blocks
 forever(function () {
@@ -36,10 +36,10 @@ forever(function () {
 })
 ```
 
-## Measure a voltage
+## Mesurer une tension
 
-P0, P1, P2, P3, P4 and P10 measure a voltage, from 0 (0 V) to 1023 (3.3 V).
-Connect a potentiometer to 3V3, P0 and GND.
+P0, P1, P2, P3, P4 et P10 mesurent une tension, de 0 (0 V) à 1023 (3,3 V).
+Relier un potentiomètre à 3V3, P0 et GND.
 
 ```blocks
 forever(function () {
@@ -48,9 +48,9 @@ forever(function () {
 })
 ```
 
-## Dim a LED
+## Faire varier la lumière d'une LED
 
-P7, P10 and P11 give fast pulses: the longer they last, the brighter the LED.
+P7, P10 et P11 donnent des impulsions rapides : plus elles durent, plus la LED éclaire.
 
 ```blocks
 forever(function () {
@@ -61,10 +61,10 @@ forever(function () {
 })
 ```
 
-## Turn a servo
+## Tourner un servo
 
-Connect the orange or white wire to P10, the brown or black one to GND.
-A small servo works with 3V3 on its red wire. A bigger one needs its own battery, with its GND connected to the one of the board.
+Relier le fil orange ou blanc à P10, et le fil marron ou noir à GND.
+Un petit servo marche avec son fil rouge sur 3V3. Un plus gros a besoin de sa propre alimentation, dont le GND est relié à celui de la carte.
 
 ```blocks
 buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
@@ -75,9 +75,9 @@ buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
 })
 ```
 
-P7 and P11 share a clock with the buzzer of the board: a sound disturbs their servo. Choose P10 first.
+P7 et P11 partagent une horloge avec le buzzer de la carte : un son dérange leur servo. Choisir d'abord P10.
 
-## Play a note on a buzzer
+## Jouer une note sur un buzzer
 
 ```blocks
 edge.playTone(EdgePwmPin.P10, 440, 500)

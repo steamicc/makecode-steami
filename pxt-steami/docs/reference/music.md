@@ -1,11 +1,11 @@
-# Sound
+# Son
 
-The blocks of the buzzer of the board. It plays one sound at a time: a new one silences the last one.
+Les blocs du buzzer de la carte. Il joue un seul son à la fois : un nouveau son coupe le précédent.
 
-## Play a sound
+## Jouer un son
 
-``||music:play Hz for ms||`` starts a sound and the program goes on. With 0 ms, it plays until the next
-sound, or until ``||music:stop the sound||``.
+``||music:jouer ... Hz pendant ... ms||`` lance un son et le programme continue. Avec 0 ms, le son dure jusqu'au
+suivant, ou jusqu'à ``||music:arrêter le son||``.
 
 ```blocks
 buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
@@ -13,9 +13,9 @@ buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
 })
 ```
 
-## Play notes
+## Jouer des notes
 
-``||music:play note||`` waits for the end of the note. The tempo says how long a beat lasts.
+``||music:jouer la note||`` attend la fin de la note. Le tempo fixe la durée d'un temps.
 
 ```blocks
 music.setTempo(100)
@@ -25,10 +25,11 @@ music.rest(music.beat(BeatFraction.Half))
 music.playTone(392, music.beat(BeatFraction.Double))
 ```
 
-## Play a melody
+## Jouer une mélodie
 
-Draw eight notes, choose a tune, or write the notes. In a text, the number after the letter is the octave,
-the one after ``:`` is the length in quarters of a beat, and ``R`` is a silence.
+Dessiner huit notes, choisir un air, ou écrire les notes. Dans un texte, les lettres C, D, E, F, G, A et B
+sont les notes do, ré, mi, fa, sol, la et si. Le nombre après la lettre est l'octave, celui après ``:`` est la durée
+en quarts de temps, et ``R`` est un silence.
 
 ```blocks
 music.playMelody("C5 B A G F E D C ", 120)
@@ -36,7 +37,7 @@ music.playTune(Tune.OdeToJoy)
 music.playNotes("C4:4 E G R:2 C5:8")
 ```
 
-The three blocks can wait for the end, play in the background, or start again without end.
+Les trois blocs peuvent attendre la fin, jouer en arrière-plan, ou recommencer sans fin.
 
 ```blocks
 music.playTune(Tune.FrereJacques, PlayMode.Loop)
@@ -45,10 +46,10 @@ buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
 })
 ```
 
-## Choose the volume
+## Choisir le volume
 
-The buzzer has no real volume: ``||music:set volume||`` shortens its pulses. A low volume also changes
-the tone of the sound.
+Le buzzer n'a pas de vrai volume : ``||music:régler le volume||`` raccourcit ses impulsions. Un volume faible change aussi
+le timbre du son.
 
 ```blocks
 music.setVolume(20)

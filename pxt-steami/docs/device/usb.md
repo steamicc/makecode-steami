@@ -1,31 +1,31 @@
-# Transferring programs to your @boardname@
+# Envoyer un programme à la carte
 
-Try your program in the [simulator](/device/simulator) first. Then send it to the board: with a click from the editor, or as a file.
+Essayer d'abord le programme dans le [simulateur](/device/simulator). L'envoyer ensuite à la carte : d'un clic depuis l'éditeur, ou comme un fichier.
 
-## With a click #webusb
+## D'un clic #webusb
 
-Chrome and Edge, on a computer, can write the program on the board directly.
+Chrome et Edge, sur un ordinateur, écrivent le programme directement sur la carte.
 
-1. Connect the board to the computer with a USB cable.
-2. Click the **...** button next to **Download**, then **Connect Device**.
-3. In the window of the browser, choose **STeaMi CMSIS-DAP**, then **Connect**.
-4. Click **Download**. The program starts on the board at the end of the download.
+1. Brancher la carte à l'ordinateur avec un câble USB.
+2. Ouvrir le menu **…**, à droite de **Télécharger**, et choisir **Connecter l'appareil**.
+3. Suivre les étapes. Dans la fenêtre du navigateur, choisir **STeaMi CMSIS-DAP**, puis **Connexion**.
+4. Cliquer sur **Télécharger**. Le programme démarre sur la carte à la fin du téléchargement.
 
-The browser remembers the board: next time, **Download** is enough.
+Le navigateur se souvient de la carte : la fois suivante, **Télécharger** suffit.
 
-Once the board is connected, **Show data Device** gives the text and the graphs that the program sends with the ``||console:console||`` blocks.
+Une fois la carte connectée, un second bouton **Afficher données** montre les textes et les courbes que le programme envoie avec les blocs ``||console:Données||``.
 
-## As a file
+## Comme un fichier
 
-With another browser, or if the board cannot be connected:
+Avec un autre navigateur, ou si la carte ne se connecte pas :
 
-1. Click **Download** to save the program: its name ends with `.hex`.
-2. Copy this file to the **STeaMi** drive, which appears when the board is plugged in.
+1. Cliquer sur **Télécharger** pour enregistrer le programme : son nom se termine par `.hex`.
+2. Copier ce fichier sur le lecteur **STeaMi**, qui apparaît quand la carte est branchée.
 
-The drive goes away then comes back: this is normal, the program is starting.
+Le lecteur disparaît puis revient : c'est normal, le programme démarre.
 
-## Troubleshooting #troubleshoot
+## En cas de problème #troubleshoot
 
-* **The board is not in the window of the browser.** Try another USB cable: some of them only charge.
-* **The board may be in use by another application.** Close the other tabs and programs that use the board: the Python editor, the wiki, the Arduino IDE. Then try again.
-* **The download fails.** Unplug the board, plug it back, then try again. When the download fails, the editor saves the program: copy the file to the **STeaMi** drive.
+* **La carte n'est pas dans la fenêtre du navigateur.** Essayer un autre câble USB : certains servent seulement à charger.
+* **La carte est peut-être utilisée par une autre application.** Fermer les autres onglets et logiciels qui utilisent la carte : l'éditeur Python, le wiki, l'IDE Arduino. Recommencer ensuite.
+* **Le téléchargement échoue.** Débrancher la carte, la rebrancher, puis recommencer. Quand le téléchargement échoue, l'éditeur enregistre le programme : copier le fichier sur le lecteur **STeaMi**.
