@@ -197,7 +197,7 @@ namespace screen {
     }
 
     /**
-     * Write one to three lines at the bottom of the screen. A line feed starts the next line.
+     * Write one or more lines at the bottom of the screen. A line feed starts the next line.
      * @param text the lines
      */
     //% blockId=screen_subtitle block="show subtitle $text||color $color"
@@ -527,7 +527,7 @@ namespace screen {
      */
     //% blockId=screen_color block="$color" shim=TD_ID
     //% color.fieldEditor="colornumber" color.defl=0xffffff
-    //% color.fieldOptions.decompileLiterals=true
+    //% color.fieldOptions.decompileLiterals=true color.fieldOptions.onParentBlock=true
     //% color.fieldOptions.colours='["#ffffff","#bbbbbb","#666666","#000000","#ff0000","#ff8000","#ffff00","#00ff00","#00ffff","#007fff","#0000ff","#ff00ff"]'
     //% color.fieldOptions.columns=4 color.fieldOptions.className='rgbColorPicker'
     //% help=screen group="Colors and sizes" weight=100 blockGap=8

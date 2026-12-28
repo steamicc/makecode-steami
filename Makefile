@@ -64,6 +64,11 @@ examples :
 pictures : tools/examples/node_modules
 	node tools/examples/pictures.cjs static
 
+# Opens each example in the editor of static/. Fails when the blocks change the program.
+.PHONY : round-trip
+round-trip : tools/examples/node_modules
+	node tools/examples/round-trip.cjs static
+
 tools/examples/node_modules : tools/examples/package.json tools/examples/package-lock.json
 	cd tools/examples && npm ci && npx playwright install chromium
 

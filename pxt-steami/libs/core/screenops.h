@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include <SteamiScreen.h>
+#include <SteamiScreenConst.h>
 
 // The numbers used by screen.ts.
 enum class ScreenOp {
@@ -36,9 +37,54 @@ enum class ScreenOp {
     ToPixels = 25,
 };
 
+// The library writes three lines at most under the title; MicroPython writes as many as the program gives.
+class LinesScreen : public SteamiScreen {
+  public:
+    using SteamiScreen::SteamiScreen;
+
+    // The same place as in subtitle(): around the row S, then higher until every line fits the circle.
+    void lines(const char *const *l, int count, SteamiRgb c) {
+        subtitle(""); // draws nothing, but starts the screen
+        const int32_t pitch = u(STEAMI_SUBTITLE_PITCH);
+        int32_t widest = 0;
+        for (int i = 0; i < count; i++) {
+            const Run t = textRun(l[i], 0);
+            const int32_t w = cellWidth(t, t.glyphs);
+            if (w > widest)
+                widest = w;
+        }
+        const int32_t row = resolveY(SteamiAt::S, widest, k());
+        const int32_t highest = row - (count - 1) * pitch;
+        int32_t y = row - (count - 1) * pitch / 2;
+        while (y > highest && !fit(l, count, y, pitch))
+            y--;
+        for (int i = 0; i < count; i++) {
+            Run t = textRun(l[i], y + i * pitch);
+            t.glyphs = fitGlyphs(t);
+            drawGlyphs(t, resolveX(SteamiAt::S, cellWidth(t, t.glyphs), t.f), c);
+        }
+    }
+
+  private:
+    Run textRun(const char *s, int32_t y) {
+        Run t{s, glyphCount(s), y, Ink::TEXT, k()};
+        t.face = faceFor(s, Ink::TEXT, t.f);
+        return t;
+    }
+
+    bool fit(const char *const *l, int count, int32_t y, int32_t pitch) {
+        for (int i = 0; i < count; i++) {
+            const Run t = textRun(l[i], y + i * pitch);
+            if (inkRows(t.s, t.glyphs, Ink::TEXT, t.face) != 0 && fitGlyphs(t) != t.glyphs)
+                return false;
+        }
+        return true;
+    }
+};
+
 class ScreenOps {
   public:
-    SteamiScreen screen;
+    LinesScreen screen;
 
     explicit ScreenOps(SteamiBoard &board = Steami) : screen(board) {}
 
@@ -60,9 +106,12 @@ class ScreenOps {
             screen.title(s, c);
             break;
         case ScreenOp::Subtitle: {
-            const char *l[3];
-            const int count = split(s, l, 3);
-            screen.subtitle(l[0], count > 1 ? l[1] : nullptr, count > 2 ? l[2] : nullptr, c);
+            const char *l[10];
+            const int count = split(s, l, 10);
+            if (count > 3)
+                screen.lines(l, count, c);
+            else
+                screen.subtitle(l[0], count > 1 ? l[1] : nullptr, count > 2 ? l[2] : nullptr, c);
             break;
         }
         case ScreenOp::Text:
