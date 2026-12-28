@@ -47,12 +47,18 @@ $(PXT) : install-makecode-steami
 
 # The connection to the board, shared with the wiki and the Python editor, for the editor extension
 CONNECTION := pxt-steami/editor/prepend/board-connection.js
+# The short links to the projects, shared with the Python editor
+SHARING := pxt-steami/editor/prepend/sharing.js
 
 $(CONNECTION) : pxt-steami/editor/board-connection.mjs pxt-steami/package.json
 	cd pxt-steami || exit 1
 	node_modules/.bin/esbuild editor/board-connection.mjs --bundle --format=iife --global-name=SteamiBoard --target=es2020 --outfile=editor/prepend/board-connection.js
 
-buildtarget ci serve staticpkg : $(CONNECTION) examples
+$(SHARING) : pxt-steami/editor/sharing.mjs pxt-steami/editor/sharing.json pxt-steami/package.json
+	cd pxt-steami || exit 1
+	node_modules/.bin/esbuild editor/sharing.mjs --bundle --format=iife --global-name=SteamiSharing --target=es2020 --outfile=editor/prepend/sharing.js
+
+buildtarget ci serve staticpkg : $(CONNECTION) $(SHARING) examples
 
 # The pages and the galleries of the examples, from the release that tools/examples/examples.json names.
 .PHONY : examples
@@ -69,11 +75,16 @@ pictures : tools/examples/node_modules
 round-trip : tools/examples/node_modules
 	node tools/examples/round-trip.cjs static
 
+# Shares and opens projects in the editor of static/, with the real service, in Docker. Closed or not: see the script.
+.PHONY : sharing
+sharing : tools/examples/node_modules
+	node tools/sharing/try.cjs static
+
 tools/examples/node_modules : tools/examples/package.json tools/examples/package-lock.json
 	cd tools/examples && npm ci && npx playwright install chromium
 
 .PHONY : test-usb
-test-usb : $(CONNECTION)
+test-usb : $(CONNECTION) $(SHARING)
 	@cd pxt-steami/editor || exit 1
 	node ../node_modules/typescript/bin/tsc || true # the types of the core have known errors
 	cd ../.. && node --test pxt-steami/editor/test/*.test.cjs
@@ -89,6 +100,7 @@ package : staticpkg
 	mkdir -p static/locales && cp -r pxt-steami/_locales/. static/locales/
 	@# For the wiki: makes the .hex file of a program.
 	cp pxt-steami/compile.html static/compile.html
+	node tools/sharing/pages.mjs static
 
 static/target.json : staticpkg
 
