@@ -33,4 +33,8 @@ for page in partage-et-donnees.html sharing-and-data.html; do
     [ -s "$site/$page" ] || fail "$page is missing: the links on privacy lead to it."
 done
 
+# The documentation and the drawings of the wiki read the texts of the site there (pxt-steami/embed-texts.js).
+grep -q target-strings.json "$site/embed.js" || fail "embed.js does not load the texts of the site."
+[ -s "$site/locales/fr/target-strings.json" ] || fail "The French texts of the site are missing."
+
 echo "Site ready: $hex compiled firmware file(s), no telemetry, $(du -sh "$site" | cut -f1)."
