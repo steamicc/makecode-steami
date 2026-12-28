@@ -24,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PXT = HERE.parent.parent / 'pxt-steami'
 PIN = HERE / 'examples.json'
 TEXTS = HERE / 'texts.json'  # written by hand, where the first lines of the program say it badly
+BANNERS = HERE / 'banners.json'  # the drawing of the wiki for each card, else a picture of the simulator
 SAMPLE = 'https://github.com/steamicc/micropython-steami-sample/releases'
 CATALOGUE = 'https://python.steami.cc/exemples/index.json'
 LEVELS = {'debutant': 1, 'intermediaire': 2, 'avance': 3}
@@ -135,9 +136,13 @@ def slug(example):
     return example.replace('/', '-')
 
 
-def card(row, example, description):
+def picture(example, banners):
+    return banners[example].replace('/', '-') + '.webp' if example in banners else slug(example) + '.png'
+
+
+def card(row, example, description, image):
     return {'name': example['title'], 'description': description, 'url': f'/examples/{slug(example["id"])}',
-            'cardType': 'example', 'imageUrl': f'/static/examples/{slug(example["id"])}.png',
+            'cardType': 'example', 'imageUrl': f'/static/examples/{image}',
             'difficulty': LEVELS[row['level']]}
 
 
@@ -169,6 +174,9 @@ def build():
     texts = json.loads(TEXTS.read_text())
     if stray := set(texts) - {e['id'] for r in rows for e in r['examples']}:
         sys.exit(f'texts.json speaks of examples that are not here: {", ".join(sorted(stray))}')
+    banners = json.loads(BANNERS.read_text())['examples']
+    if stray := set(banners) - {e['id'] for r in rows for e in r['examples']}:
+        sys.exit(f'banners.json speaks of examples that are not here: {", ".join(sorted(stray))}')
     count, whole = 0, ''
     for row in rows:
         cards = []
@@ -179,12 +187,14 @@ def build():
             about, hardware, credits = described(source)
             about = [texts[example['id']]] if example['id'] in texts else about or [example['description']]
             (pages / f'{slug(example["id"])}.md').write_text(page(pin['version'], example, program, about, hardware, credits))
-            cards.append(card(row, example, shortened(about)))
+            cards.append(card(row, example, shortened(about), picture(example['id'], banners)))
             count += 1
         cards = f'## {row["name"]}\n\n```codecard\n{json.dumps(cards, ensure_ascii=False, indent=2)}\n```\n'
         (gallery / f'{row["key"]}.md').write_text(f'{GENERATED}# {row["name"]}\n\n{cards}')
         whole += '\n' + cards
     (PXT / 'docs' / 'examples.md').write_text(f'{GENERATED}# Exemples\n{whole}')
+    if plain := [e['id'] for r in rows for e in r['examples'] if e['id'] not in banners]:
+        print(f'No drawing in banners.json, their cards show the simulator: {", ".join(plain)}')
     print(f'{count} examples in {len(rows)} rows, {len(galleries(rows))} of them on the home page.')
 
 
