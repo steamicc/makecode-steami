@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.26.1](https://github.com/steamicc/makecode-steami/compare/v1.26.0...v1.26.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: examples keep their colours, lists and long subtitles through the blocks ([#103](https://github.com/steamicc/makecode-steami/issues/103)) ([bbae24d](https://github.com/steamicc/makecode-steami/commit/bbae24d19aed96b939153f3efe646bf335371a6d))
+
 # [1.26.0](https://github.com/steamicc/makecode-steami/compare/v1.25.1...v1.26.0) (2026-12-28)
 
 
