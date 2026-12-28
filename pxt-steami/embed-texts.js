@@ -11,7 +11,8 @@
         var load = pxt.Util.updateLocalizationAsync;
         pxt.Util.updateLocalizationAsync = function (options) {
             return load(options).then(function () {
-                var code = pxt.Util.userLanguage();
+                // « fr-FR » in most browsers: the folder is locales/fr, as for siteLanguage() of the editor.
+                var code = pxt.Util.userLanguage().split('-')[0].toLowerCase();
                 if (/^en/.test(code)) return undefined;
                 return pxt.Util.httpGetJsonAsync(
                     pxt.webConfig.commitCdnUrl +
