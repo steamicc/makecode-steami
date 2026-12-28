@@ -1,4 +1,5 @@
-// Runs every example in the simulator of the static site and takes its picture for the cards.
+// Runs every example in the simulator of the static site, and makes the pictures of the cards: the drawing of the wiki
+// that banners.json names, or else a picture of the simulator.
 // Usage: pictures.cjs <static folder> [name of an example...]. Fails when a program does not compile, does not become
 // blocks (or only partly) or stops.
 const fs = require('fs');
@@ -10,6 +11,10 @@ const { chromium } = require('playwright');
 const site = path.resolve(process.argv[2]);
 const pages = path.join(__dirname, '../../pxt-steami/docs/examples');
 const pictures = path.join(site, 'docs/static/examples');
+const banners = JSON.parse(fs.readFileSync(path.join(__dirname, 'banners.json')));
+const WIKI = `https://raw.githubusercontent.com/steamicc/wiki_steami/${banners.wiki}/static/img/software`;
+const drawn = new Set(Object.keys(banners.examples).map(id => id.replace(/\//g, '-')));
+const CARD = { width: 600, height: 300, margin: 14 };
 const RUN_MS = 4000;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
@@ -45,6 +50,48 @@ async function start(code) {
     return [];
 }
 
+// In the page: the drawing without its white edges, whole, on a card, whose shape is not the same.
+async function fit({ data, width, height, margin }) {
+    const image = new Image();
+    image.src = `data:image/webp;base64,${data}`;
+    await image.decode();
+    const whole = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d');
+    whole.fillStyle = '#fff';
+    whole.fillRect(0, 0, image.width, image.height);
+    whole.drawImage(image, 0, 0);
+    const dots = whole.getImageData(0, 0, image.width, image.height).data;
+    let [left, right, top, bottom] = [image.width, 0, image.height, 0];
+    for (let y = 0; y < image.height; y++)
+        for (let x = 0; x < image.width; x++) {
+            const i = 4 * (y * image.width + x);
+            if (Math.min(dots[i], dots[i + 1], dots[i + 2]) > 245) continue;
+            [left, right, top, bottom] = [Math.min(left, x), Math.max(right, x + 1), Math.min(top, y), Math.max(bottom, y + 1)];
+        }
+    const canvas = Object.assign(document.createElement('canvas'), { width, height });
+    const pen = canvas.getContext('2d');
+    pen.fillStyle = '#fff';
+    pen.fillRect(0, 0, width, height);
+    const scale = Math.min((width - 2 * margin) / (right - left), (height - 2 * margin) / (bottom - top));
+    const [w, h] = [(right - left) * scale, (bottom - top) * scale];
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(image, left, top, right - left, bottom - top, (width - w) / 2, (height - h) / 2, w, h);
+    return canvas.toDataURL('image/webp', 0.85).split(',')[1];
+}
+
+async function drawings(browser) {
+    const page = await browser.newPage();
+    const draw = async name => {
+        const answer = await fetch(`${WIKI}/${name}-banniere.webp`);
+        if (!answer.ok) throw new Error(`${name}: no such drawing in the wiki (${answer.status})`);
+        const data = Buffer.from(await answer.arrayBuffer()).toString('base64');
+        const card = await page.evaluate(fit, { data, ...CARD });
+        fs.writeFileSync(path.join(pictures, `${name.replace('/', '-')}.webp`), Buffer.from(card, 'base64'));
+    };
+    const names = [...new Set(Object.values(banners.examples))];
+    while (names.length) await Promise.all(names.splice(0, 12).map(draw));
+    await page.close();
+}
+
 (async () => {
     await new Promise(ready => server.listen(0, '127.0.0.1', ready));
     const base = `http://127.0.0.1:${server.address().port}`;
@@ -54,6 +101,7 @@ async function start(code) {
     const total = todo.length;
     const failed = [];
     const browser = await chromium.launch({ args: ['--mute-audio'] });
+    await drawings(browser);
     const work = async () => {
         for (let file; (file = todo.shift()); ) {
             const name = file.slice(0, -3);
@@ -70,6 +118,8 @@ async function start(code) {
                     await page.waitForFunction(() => window.running, null, { timeout: 20000 });
                     await page.waitForTimeout(RUN_MS);
                     problems = await page.evaluate(() => window.problems);
+                }
+                if (!problems.length && !drawn.has(name)) {
                     const board = page.frames().find(frame => /simulator\.html/.test(frame.url()));
                     const box = await board.locator('svg').first().boundingBox();
                     // The screen and the LED, in the shape of a card.
