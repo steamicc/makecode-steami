@@ -243,7 +243,7 @@
         "embedUrl": "https://makecode.steami.cc/",
         "shareUrl": "https://makecode.steami.cc/",
         "privacyUrl": "https://makecode.steami.cc/sharing-and-data.html",
-        "githubUrl": "https://github.com/Microsoft/pxt-microbit",
+        "githubUrl": "https://github.com/steamicc/makecode-steami",
         "boardName": "STeaMi",
         "boardNickname": "STeaMi",
         "driveDisplayName": "STeaMi",
