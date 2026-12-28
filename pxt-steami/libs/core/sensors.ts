@@ -220,7 +220,11 @@ namespace sensors {
     //% help=sensors group="React to a limit" weight=100
     export function onCrossing(what: Measure, side: Crossing, limit: number, handler: () => void): void {
         // How far the measurement must come back: more than the small changes of a sensor at rest.
-        const margin = what === Measure.Temperature ? 0.2 : what === Measure.Humidity ? 1 : what === Measure.Distance ? 10 : 2;
+        // The temperature of a V1b board moves by 0.28 °C, the distance by 6 mm.
+        let margin = 0.5;
+        if (what === Measure.Humidity) margin = 2;
+        else if (what === Measure.Distance) margin = 10;
+        else if (what === Measure.Light) margin = Math.max(5, limit * 0.05);
         let over = false;
         control.runInParallel(() => {
             while (true) {
