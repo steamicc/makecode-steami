@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.29.2](https://github.com/steamicc/makecode-steami/compare/v1.29.1...v1.29.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: say « Appliquer » on the button of the theme picker in French ([#120](https://github.com/steamicc/makecode-steami/issues/120)) ([6a693d5](https://github.com/steamicc/makecode-steami/commit/6a693d55c1719b4ac7b3f8655c0fe0dbb0aaa5b9))
+
 ## [1.29.1](https://github.com/steamicc/makecode-steami/compare/v1.29.0...v1.29.1) (2026-12-28)
 
 
