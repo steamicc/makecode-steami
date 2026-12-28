@@ -37,4 +37,11 @@ done
 grep -q target-strings.json "$site/embed.js" || fail "embed.js does not load the texts of the site."
 [ -s "$site/locales/fr/target-strings.json" ] || fail "The French texts of the site are missing."
 
+# Without these files, the address of a page with a slash at the end gives a 404 (tools/site/trailing-slash.mjs).
+for page in docs reference reference/leds device/usb; do
+    folder=$([ "$page" = docs ] && echo docs || echo "docs/$page")
+    grep -q "'/docs/$page.html'" "$site/$folder/index.html" 2>/dev/null || fail "/$folder/ does not lead to /docs/$page.html."
+    [ -s "$site/docs/$page.html" ] || fail "docs/$page.html is missing."
+done
+
 echo "Site ready: $hex compiled firmware file(s), no telemetry, $(du -sh "$site" | cut -f1)."
