@@ -275,6 +275,12 @@ body.pxt-theme-root .ui.segment.getting-started-segment.hero {
   }
 }
 
+/* The link of a shared project holds the project: too long for these sites or for a QR code, and it has no code to embed. */
+.project-share-social > :not(.device-share),
+.common-button.project-qrcode {
+  display: none !important;
+}
+
 /* Scrollbars */
 ::-webkit-scrollbar-thumb {
   border-radius: 5px;

@@ -216,6 +216,14 @@ static float read(Op op, float value) {
 }
 
 /**
+ * The programs count with doubles: 22.88 as a float would show as 22.8799991607666. No sensor gives more
+ * than four decimals.
+ */
+static TNumber measured(float value) {
+    return fromDouble(round(static_cast<double>(value) * 10000) / 10000);
+}
+
+/**
  * Read a sensor. Other fibers may run meanwhile.
  */
 //% async
@@ -225,7 +233,7 @@ TNumber _read(int op, TNumber value) {
     lock.wait();
     const float result = read(static_cast<Op>(op), number);
     lock.notify();
-    return fromFloat(result);
+    return measured(result);
 }
 
 /**
@@ -251,7 +259,7 @@ Buffer _record(int count) {
  */
 //%
 TNumber _axis(int i) {
-    return fromFloat(axis(i));
+    return measured(axis(i));
 }
 
 /**
