@@ -13,6 +13,7 @@ const pages = path.join(__dirname, '../../pxt-steami/docs/examples');
 const pictures = path.join(site, 'docs/static/examples');
 const banners = JSON.parse(fs.readFileSync(path.join(__dirname, 'banners.json')));
 const WIKI = `https://raw.githubusercontent.com/steamicc/wiki_steami/${banners.wiki}/static/img/software`;
+for (const { id, banner } of JSON.parse(fs.readFileSync(path.join(__dirname, 'own.json')))) banners.examples[id] = banner;
 const drawn = new Set(Object.keys(banners.examples).map(id => id.replace(/\//g, '-')));
 const CARD = { width: 600, height: 300, margin: 14 };
 const RUN_MS = 4000;
@@ -26,7 +27,7 @@ const server = http.createServer((request, answer) => {
 });
 
 // In the page: compile, convert to blocks, then run. Gives the problems.
-async function start(code) {
+async function start({ code, packages }) {
     window.problems = [];
     window.running = false;
     addEventListener('message', event => {
@@ -34,7 +35,7 @@ async function start(code) {
         if (message.type === 'debugger' && message.exceptionMessage) window.problems.push(message.exceptionMessage);
         if (message.type === 'status' && message.state === 'running') window.running = true;
     });
-    const { compileProgram, compileBlocks } = await pxt.runner.decompileSnippetAsync(code, {});
+    const { compileProgram, compileBlocks } = await pxt.runner.decompileSnippetAsync(code, { package: packages.join() });
     const errors = ts.pxtc
         .getProgramDiagnostics(compileProgram)
         .filter(d => d.category === 1 && d.file && /main\.ts/.test(d.file.fileName))
@@ -46,7 +47,7 @@ async function start(code) {
     const grey = [...doc.querySelectorAll('block[type^="typescript_"], shadow[type^="typescript_"]')];
     if (grey.length) return grey.map(b => `no block for ${[...b.children].filter(c => c.tagName === 'field').map(c => c.textContent).join(' ')} ${b.querySelector('mutation')?.outerHTML || ''}`);
     document.body.innerHTML = '<div id="board" style="width:400px"></div>';
-    await pxt.runner.simulateAsync(document.getElementById('board'), { code });
+    await pxt.runner.simulateAsync(document.getElementById('board'), { code, dependencies: packages });
     return [];
 }
 
@@ -121,15 +122,19 @@ async function drawings(browser) {
     const work = async () => {
         for (let file; (file = todo.shift()); ) {
             const name = file.slice(0, -3);
-            const code = fs.readFileSync(path.join(pages, file), 'utf8').match(/```blocks\n([\s\S]*?)```/)[1];
+            const text = fs.readFileSync(path.join(pages, file), 'utf8');
+            const code = text.match(/```blocks\n([\s\S]*?)```/)[1];
+            const packages = (text.match(/```package\n([\s\S]*?)```/)?.[1] || '').split('\n').filter(Boolean);
             const page = await browser.newPage({ viewport: { width: 420, height: 560 }, locale: 'fr-FR' });
+            // The panel of the Jacdac modules is another site, with its own errors.
+            await page.route(url => url.host === 'jacdac.github.io', route => route.abort());
             const thrown = [];
             page.on('pageerror', error => thrown.push(error.message));
             try {
                 await page.goto(`${base}/docs.html`);
                 await page.waitForFunction(() => window.ksRunnerReady);
                 await page.evaluate(() => new Promise(ready => ksRunnerReady(ready)));
-                let problems = await page.evaluate(start, code);
+                let problems = await page.evaluate(start, { code, packages });
                 if (!problems.length) {
                     await page.waitForFunction(() => window.running, null, { timeout: 20000 });
                     await page.waitForTimeout(RUN_MS);

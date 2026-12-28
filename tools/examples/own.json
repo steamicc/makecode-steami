@@ -1,0 +1,19 @@
+[
+  {
+    "row": "montages",
+    "id": "jacdac/explorer",
+    "title": "Explorer les modules Jacdac",
+    "level": "debutant",
+    "packages": ["jacdac-explorer"],
+    "banner": "jacdac/demo-plug-and-play",
+    "about": "Brancher des modules Jacdac : la carte les reconnaît et montre leurs mesures sur l'écran, sans rien programmer. A et B commandent les LED, les moteurs et le buzzer.",
+    "details": [
+      "Chaque module a sa page. Les flèches changent de page et MENU montre la liste. Le module que l'on touche passe devant tout seul, et chaque bouton Jacdac joue sa note.",
+      "Avec un câble USB, les modules branchés apparaissent aussi dans l'éditeur, sous la carte du simulateur."
+    ],
+    "hardware": "la carte STeaMi, un câble Jacdac et un ou plusieurs modules Jacdac.",
+    "program": "modules.showOnScreen()\n",
+    "url": "https://wiki.steami.cc/docs/software/micropython/parcours/jacdac/",
+    "page": "Les modules Jacdac"
+  }
+]

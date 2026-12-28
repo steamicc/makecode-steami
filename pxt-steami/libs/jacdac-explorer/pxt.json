@@ -1,0 +1,16 @@
+{
+    "name": "jacdac-explorer",
+    "description": "Shows the Jacdac modules that are plugged in on the screen, and drives them with the buttons",
+    "files": [
+        "README.md",
+        "kinds.ts",
+        "explorer.ts",
+        "_locales/fr/jacdac-explorer-strings.json",
+        "_locales/fr/jacdac-explorer-jsdoc-strings.json"
+    ],
+    "public": true,
+    "dependencies": {
+        "core": "file:../core",
+        "jacdac": "file:../jacdac"
+    }
+}
