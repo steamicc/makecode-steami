@@ -1,4 +1,6 @@
 {
+  "Math.naturalLog": "Donne le logarithme népérien d'un nombre.",
+  "Math.naturalLog|param|value": "le nombre, plus grand que 0",
   "Math.randomDecimal": "Tire un nombre décimal entre 0 et 1.",
   "Math.roundDecimals": "Arrondit un nombre en gardant quelques décimales : 21,4567 donne 21,5 avec 1 décimale.",
   "Math.roundDecimals|param|decimals": "combien de décimales garder",

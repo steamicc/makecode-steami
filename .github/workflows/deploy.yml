@@ -6,8 +6,11 @@ name: Deploy
 # (input ref: a branch, a tag or a commit; main by default), always on the
 # branch main, the only one that the github-pages environment accepts.
 #
-# On a pull request that touches the deployment, the site is built and checked,
-# not published.
+# The examples of the home page are then run in the simulator of this site, which
+# gives the pictures of their cards: one that fails stops the deployment.
+#
+# On a pull request that touches the deployment, the examples or the blocks, all
+# this is done, and nothing is published.
 
 on:
     workflow_dispatch:
@@ -22,6 +25,9 @@ on:
             - .github/workflows/deploy.yml
             - .github/scripts/check-static-site.sh
             - pxt-steami/docfiles/**
+            - pxt-steami/libs/**
+            - pxt-steami/targetconfig.json
+            - tools/examples/**
 
 permissions:
     contents: read
@@ -52,13 +58,41 @@ jobs:
             - run: npm run package
             - name: Check the site
               run: .github/scripts/check-static-site.sh static
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: static
+                  path: static
+                  retention-days: 1
+
+    # Not in the container above, which lacks the libraries of a browser.
+    examples:
+        name: Run the examples and take their pictures
+        needs: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ inputs.ref }}
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24.x
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: static
+                  path: static
+            - run: python3 tools/examples/build.py
+            - run: npm ci && npx playwright install --only-shell chromium
+              working-directory: tools/examples
+            - run: node tools/examples/pictures.cjs static
             - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
               with:
                   path: static
 
     deploy:
         name: Deploy to GitHub Pages
-        needs: build
+        needs: examples
         if: github.event_name == 'workflow_dispatch'
         runs-on: ubuntu-latest
         permissions:

@@ -1,0 +1,23 @@
+{
+  "activites/battery-ble-mode": "Mesure le courant que demandent les annonces Bluetooth.",
+  "activites/battery-buzzer": "Mesure le courant que demande le buzzer.",
+  "activites/battery-led": "Mesure le courant que demande chaque couleur de la LED.",
+  "activites/battery-screen": "Mesure le courant que demande l'écran.",
+  "activites/battery-temp-humidity": "Mesure le courant que demandent les capteurs de température et d'humidité.",
+  "activites/ble-beacon": "La carte annonce la température en Bluetooth, et l'écran montre le nom et la valeur annoncés.",
+  "activites/pwm-servo-sweep": "Fait aller et venir un servomoteur branché sur P10. Le moteur s'alimente en 5 V à part, avec les masses reliées : la carte ne fournit que 3,3 V.",
+  "activites/snake": "Un serpent mange les pommes rouges et grandit ; il perd s'il touche son corps ou le bord du cercle.",
+  "activites/tuner": "Écoute une note et affiche son nom et son écart avec la note juste.",
+  "bases/texte-formate": "Place des mesures dans une phrase, avec le nombre de décimales voulu.",
+  "batterie/niveau": "Montre la charge de la batterie sur une jauge, et écrit sa tension dans la console.",
+  "communication/console": "Écrit « Bonjour ! » dans la console, puis envoie la température chaque seconde.",
+  "inovmicro/i05-potentiometre": "Un potentiomètre branché sur la carte change une valeur lue par le programme.",
+  "inovmicro/i10-texte-ecran": "Écrit un titre et des textes sur l'écran rond.",
+  "inovmicro/i11-thermometre": "Montre la température sur une jauge, en grand, avec un message de confort.",
+  "io/au-clair-de-la-lune": "Joue les onze premières notes de « Au clair de la lune » sur le buzzer de la carte.",
+  "io/compteur-de-tapes": "Après un compte à rebours, 20 secondes pour taper le plus possible : l'écran compte les appuis de chaque bouton.",
+  "io/entree-analogique": "Lit 20 fois la tension de la broche P2, toutes les 500 ms, et l'écrit dans la console.",
+  "io/roi-de-la-montagne": "Joue le thème de Grieg de plus en plus vite, pendant une quarantaine de secondes.",
+  "microphone/frequence": "Écrit cinq fois par seconde, dans la console, la fréquence du son le plus fort entendu, en hertz.",
+  "projets/etats-matiere": "Des particules bougent de plus en plus avec la température : solide, liquide, puis gaz."
+}

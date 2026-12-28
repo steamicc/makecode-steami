@@ -52,7 +52,20 @@ $(CONNECTION) : pxt-steami/editor/board-connection.mjs pxt-steami/package.json
 	cd pxt-steami || exit 1
 	node_modules/.bin/esbuild editor/board-connection.mjs --bundle --format=iife --global-name=SteamiBoard --target=es2020 --outfile=editor/prepend/board-connection.js
 
-buildtarget ci serve staticpkg : $(CONNECTION)
+buildtarget ci serve staticpkg : $(CONNECTION) examples
+
+# The pages and the galleries of the examples, from the release that tools/examples/examples.json names.
+.PHONY : examples
+examples :
+	python3 tools/examples/build.py
+
+# A picture of each example for its card, taken in the simulator of static/. Fails when a program does.
+.PHONY : pictures
+pictures : tools/examples/node_modules
+	node tools/examples/pictures.cjs static
+
+tools/examples/node_modules : tools/examples/package.json tools/examples/package-lock.json
+	cd tools/examples && npm ci && npx playwright install chromium
 
 .PHONY : test-usb
 test-usb : $(CONNECTION)

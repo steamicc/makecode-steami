@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Write the pages and the galleries of the examples, from the examples of micropython-steami-sample.
+
+Nothing of them is kept in this repository but examples.json: the release to take, its sha256, and for each
+example its title and its page of the wiki, from the catalogue of the MicroPython editor. Usage:
+
+    build.py                       write pxt-steami/docs/examples/ and pxt-steami/docs/gallery/
+    build.py --follow [vX.Y.Z]     first take this release, or the latest one, and the titles of today
+"""
+import ast
+import hashlib
+import io
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from translate import Unsupported, translate  # noqa: E402
+
+HERE = pathlib.Path(__file__).resolve().parent
+PXT = HERE.parent.parent / 'pxt-steami'
+PIN = HERE / 'examples.json'
+TEXTS = HERE / 'texts.json'  # written by hand, where the first lines of the program say it badly
+SAMPLE = 'https://github.com/steamicc/micropython-steami-sample/releases'
+CATALOGUE = 'https://python.steami.cc/exemples/index.json'
+LEVELS = {'debutant': 1, 'intermediaire': 2, 'avance': 3}
+ROW_MIN = 3  # a shorter row has no place on the home page: its examples stay in the list and the search
+GENERATED = '<!-- Written by tools/examples/build.py: do not edit. -->\n\n'
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={'User-Agent': 'makecode-steami'})
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        return answer.read(), answer.geturl()
+
+
+def archive_url(version):
+    return f'{SAMPLE}/download/{version}/steami-micropython-exemples-{version}.zip'
+
+
+def archive(version, sha256=None):
+    """The examples of a release, checked against the pinned sum. Kept in a cache."""
+    cache = HERE / '.cache' / f'{version}.zip'
+    data = cache.read_bytes() if cache.exists() else fetch(archive_url(version))[0]
+    found = hashlib.sha256(data).hexdigest()
+    if sha256 and found != sha256:
+        cache.unlink(missing_ok=True)
+        sys.exit(f'The archive of {version} is not the pinned one (sha256 {found}).')
+    cache.parent.mkdir(exist_ok=True)
+    cache.write_bytes(data)
+    return zipfile.ZipFile(io.BytesIO(data)), found
+
+
+def translated(files, example):
+    """The program in TypeScript, or None, with its Python source, or why it has none."""
+    names = files.namelist()
+    # The version written with the functional blocks is the closest to these ones.
+    name = next(n for n in (f'examples/{example}/main-vittascience.py', f'examples/{example}/main.py') if n in names)
+    source = files.read(name).decode()
+    try:
+        return translate(source), source
+    except Unsupported as why:
+        return None, str(why)
+
+
+def described(source):
+    """What the program does and what it needs, from its first lines, without what is about Python files."""
+    parts = [' '.join(p.split()) for p in ast.get_docstring(ast.parse(source)).split('\n\n')]
+    hardware = next((p.split(':', 1)[1].strip() for p in parts if p.startswith('Matériel')), '')
+    kept, credits = [], []
+    for part in parts[1:]:
+        if re.match(r'Matériel|Firmware|Lancer|Licence|Source|Attention à mpremote', part):
+            break
+        part = re.sub(r'^(Même programme que `main\.py`|Écrit comme les blocs le régénèrent).*?[.:](?=\s|$)\s*', '', part)
+        part = re.sub(r'^Le programme de la page Blocs du wiki\s*[.:]\s*', '', part)
+        for sentence in re.split(r'(?<=[.!?])\s+(?=[^a-z»])(?![^«]*»)', part):
+            if re.search(r"D'après|CC BY", sentence):
+                credits.append(sentence)
+            elif sentence and not re.search(r'\.py\b|régénèr|mpremote|Vittascience|MicroPython|Ctrl-', sentence):
+                kept.append(sentence[0].upper() + sentence[1:])
+    return kept, hardware, ' '.join(credits)
+
+
+def shortened(about, most=230):
+    """The first sentences, for a card."""
+    text = about[0]
+    for sentence in about[1:]:
+        if len(text) + len(sentence) >= most:
+            break
+        text += ' ' + sentence
+    return text
+
+
+def follow(version):
+    if not version:
+        version = fetch(f'{SAMPLE}/latest')[1].rsplit('/', 1)[1]
+    if not re.fullmatch(r'v\d+\.\d+\.\d+', version):
+        sys.exit(f'Not a release: {version}')
+    files, sha256 = archive(version)
+    catalogue = json.loads(fetch(CATALOGUE)[0])
+    texts = json.loads(TEXTS.read_text())
+    skip = json.loads(PIN.read_text()).get('skip', {}) if PIN.exists() else {}
+    known = {e['id']: e for e in catalogue['exemples']}
+    rows = []
+    for entry in json.loads(files.read('classement.json'))['entrees']:
+        for row in entry['rubriques']:
+            examples = []
+            for i in row['programmes']:
+                if i in skip or i not in known or not translated(files, i)[0]:
+                    continue
+                link = known[i].get('lien') or {}
+                said = i in texts or described(translated(files, i)[1])[0]
+                examples.append({'id': i, 'title': known[i]['titre'],
+                                 **({} if said else {'description': known[i]['description']}),
+                                 **({'url': link['url'], 'page': link['page']} if link else {})})
+            if examples:
+                rows.append({'key': row['cle'], 'name': row['nom'], 'level': row['niveau'], 'examples': examples})
+    PIN.write_text(json.dumps({'version': version, 'sha256': sha256, 'skip': skip, 'rows': rows},
+                              ensure_ascii=False, indent=2) + '\n')
+    # The home page reads its rows here: this file is not generated, only its galleries are.
+    path = PXT / 'targetconfig.json'
+    text = re.sub(r',\n    "galleries": \{.*?\n    \}', '', path.read_text(), flags=re.S).rstrip()
+    block = json.dumps({'galleries': galleries(rows)}, ensure_ascii=False, indent=4)[2:-2]
+    path.write_text(text[:-1].rstrip() + ',\n' + block + '\n}\n')
+
+
+def galleries(rows):
+    return {r['name']: f'gallery/{r["key"]}' for r in rows if len(r['examples']) >= ROW_MIN}
+
+
+def slug(example):
+    return example.replace('/', '-')
+
+
+def card(row, example, description):
+    return {'name': example['title'], 'description': description, 'url': f'/examples/{slug(example["id"])}',
+            'cardType': 'example', 'imageUrl': f'/static/examples/{slug(example["id"])}.png',
+            'difficulty': LEVELS[row['level']]}
+
+
+def page(version, example, program, about, hardware, credits):
+    out = [GENERATED + f'# {example["title"]}\n', ' '.join(about) + '\n']
+    if hardware:
+        out.append(f'**Matériel :** {hardware}\n')
+    out.append('```blocks\n' + program + '```\n')
+    if 'url' in example:
+        out.append(f'En savoir plus : [{example["page"]}]({example["url"]}).\n')
+    source = f'https://github.com/steamicc/micropython-steami-sample/tree/{version}/examples/{example["id"]}'
+    out.append(f'Programme traduit automatiquement de sa version en MicroPython, [{example["id"]}]({source}).\n')
+    if credits:
+        out.append(credits + '\n')
+    return '\n'.join(out)
+
+
+def build():
+    pin = json.loads(PIN.read_text())
+    rows = pin['rows']
+    if json.loads((PXT / 'targetconfig.json').read_text()).get('galleries') != galleries(rows):
+        sys.exit('The rows of targetconfig.json are not those of examples.json: run build.py --follow.')
+    files, _ = archive(pin['version'], pin['sha256'])
+    pages, gallery = PXT / 'docs' / 'examples', PXT / 'docs' / 'gallery'
+    for folder in (pages, gallery):
+        folder.mkdir(exist_ok=True)
+        for old in folder.glob('*.md'):
+            old.unlink()
+    texts = json.loads(TEXTS.read_text())
+    if stray := set(texts) - {e['id'] for r in rows for e in r['examples']}:
+        sys.exit(f'texts.json speaks of examples that are not here: {", ".join(sorted(stray))}')
+    count, whole = 0, ''
+    for row in rows:
+        cards = []
+        for example in row['examples']:
+            program, source = translated(files, example['id'])
+            if not program:
+                sys.exit(f'{example["id"]}: no translation any more ({source}). Run build.py --follow.')
+            about, hardware, credits = described(source)
+            about = [texts[example['id']]] if example['id'] in texts else about or [example['description']]
+            (pages / f'{slug(example["id"])}.md').write_text(page(pin['version'], example, program, about, hardware, credits))
+            cards.append(card(row, example, shortened(about)))
+            count += 1
+        cards = f'## {row["name"]}\n\n```codecard\n{json.dumps(cards, ensure_ascii=False, indent=2)}\n```\n'
+        (gallery / f'{row["key"]}.md').write_text(f'{GENERATED}# {row["name"]}\n\n{cards}')
+        whole += '\n' + cards
+    (PXT / 'docs' / 'examples.md').write_text(f'{GENERATED}# Exemples\n{whole}')
+    print(f'{count} examples in {len(rows)} rows, {len(galleries(rows))} of them on the home page.')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--follow']:
+        follow(sys.argv[2] if len(sys.argv) > 2 else None)
+    build()

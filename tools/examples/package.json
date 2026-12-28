@@ -1,0 +1,9 @@
+{
+    "name": "steami-examples",
+    "private": true,
+    "description": "Takes the pictures of the examples",
+    "license": "GPL-3.0-or-later",
+    "dependencies": {
+        "playwright": "1.66.1"
+    }
+}

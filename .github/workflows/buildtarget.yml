@@ -45,6 +45,8 @@ jobs:
                   CHROME_BIN: chromium-browser
                   DISPLAY: :99.0
                   CI: true
+            - name: Test the translation of the examples
+              run: python3 -m unittest discover -s tools/examples
             - name: Test the download over USB
               run: make test-usb
             - name: Check the French texts
