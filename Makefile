@@ -105,6 +105,8 @@ package : staticpkg
 	echo ';' >> static/embed.js
 	cat pxt-steami/embed-texts.js >> static/embed.js
 	node tools/sharing/pages.mjs static
+	@# /docs/reference/ leads to /docs/reference.html.
+	node tools/site/trailing-slash.mjs static
 	@# This page only works with the cloud of MakeCode, and gives the terms of Microsoft.
 	rm -f static/codeembed.html
 

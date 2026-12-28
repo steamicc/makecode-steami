@@ -32,6 +32,7 @@ on:
             - pxt-steami/targetconfig.json
             - tools/examples/**
             - tools/sharing/**
+            - tools/site/**
 
 permissions:
     contents: read
