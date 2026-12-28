@@ -99,7 +99,6 @@
         ],
         "includeDirs": [
             "libraries/codal-core/inc",
-            "libraries/codal-stm32-STEAM32_WB55RG/inc",
             "libraries/codal-stm32-STEAM32_WB55RG/model",
             "pxtapp"
         ]
