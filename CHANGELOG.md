@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.29.1](https://github.com/steamicc/makecode-steami/compare/v1.29.0...v1.29.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: open a shared project once, even while MakeCode loads another one ([#111](https://github.com/steamicc/makecode-steami/issues/111)) ([fa9bc43](https://github.com/steamicc/makecode-steami/commit/fa9bc43e172a336e1038abdd2ca85ca5a8c17e26))
+
 # [1.29.0](https://github.com/steamicc/makecode-steami/compare/v1.28.0...v1.29.0) (2026-12-28)
 
 
