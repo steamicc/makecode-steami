@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.30.1](https://github.com/steamicc/makecode-steami/compare/v1.30.0...v1.30.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: keep asking the Jacdac modules for their readings ([#136](https://github.com/steamicc/makecode-steami/issues/136)) ([1a40f33](https://github.com/steamicc/makecode-steami/commit/1a40f337688463dbe10463f7cae2a8740b0eb8f3))
+* :bug: lead the privacy links to the pages of the site, not to Microsoft ([#118](https://github.com/steamicc/makecode-steami/issues/118)) ([5455b53](https://github.com/steamicc/makecode-steami/commit/5455b53b6b718c05706af7cdbcea47b219667787))
+* :bug: say the operators, the notes and the titles of logic in french ([#133](https://github.com/steamicc/makecode-steami/issues/133)) ([6935846](https://github.com/steamicc/makecode-steami/commit/693584694eb9dbd8f3f6f98d32c11cc8213e7ee5))
+
 # [1.30.0](https://github.com/steamicc/makecode-steami/compare/v1.29.4...v1.30.0) (2026-12-28)
 
 
