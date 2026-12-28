@@ -4,7 +4,7 @@ set -eu
 site=$1
 fail() { echo "::error::$1"; exit 1; }
 
-for file in index.html main.js target.js simulator.html docs.html; do
+for file in index.html main.js target.js simulator.html docs.html run.html compile.html; do
     [ -s "$site/$file" ] || fail "$file is missing or empty."
 done
 

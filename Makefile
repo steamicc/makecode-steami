@@ -82,6 +82,8 @@ build : buildtarget
 package : staticpkg
 	@# The static site has no translation service: it reads these files.
 	mkdir -p static/locales && cp -r pxt-steami/_locales/. static/locales/
+	@# For the wiki: makes the .hex file of a program.
+	cp pxt-steami/compile.html static/compile.html
 
 static/target.json : staticpkg
 
