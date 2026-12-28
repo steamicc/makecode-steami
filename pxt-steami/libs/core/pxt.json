@@ -55,6 +55,7 @@
         "leds.cpp",
         "leds.ts",
         "buttons.cpp",
+        "buttons.ts",
         "music.cpp",
         "music.ts",
         "sensors.cpp",

@@ -46,6 +46,9 @@ class Translate(unittest.TestCase):
 
     def test_a_text_without_a_new_line(self):
         self.assertIn('console.write(".")', translate("print('.', end='')\n"))
+        self.assertIn('console.logValue("Malades", malades)', translate("malades = 3\nprint('@Graph:Malades:' + str(malades) + '|')\n"))
+        self.assertEqual('music.playTone(440, 100)', translate('from steami import tone\nfrom time import sleep_ms\ntone(440, 100)\nsleep_ms(100)\n').strip())
+        self.assertIn('music.tone(440, 100)\npause(130)', translate('from steami import tone\nfrom time import sleep_ms\ntone(440, 100)\nsleep_ms(130)\n'))
 
     def test_a_light_in_a_variable(self):
         got = translate(HEAD + "def blink(couleur):\n    steami_led.on(couleur)\nblink(Led.RED)\n")

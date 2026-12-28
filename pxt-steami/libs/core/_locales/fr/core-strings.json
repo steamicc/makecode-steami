@@ -210,6 +210,7 @@
   "buttons.nextPress|block": "prochain bouton appuyé",
   "buttons.onEvent|block": "quand le bouton %button %event",
   "buttons.pressedWithin|block": "bouton appuyé avant %ms ms",
+  "buttons.buttonName|block": "nom de $button",
   "buttons.presses|block": "nombre d'appuis sur le bouton %button",
   "buttons.waitForPress|block": "attendre l'appui sur un bouton",
   "buttons|block": "Boutons",

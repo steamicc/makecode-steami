@@ -204,7 +204,7 @@ namespace radio {
     //% name.shadow=text name.defl="STeaMi-51A0"
     //% help=radio group="Boards nearby" weight=100 blockGap=8
     export function signal(name: string): number {
-        listen(true);
+        hear();
         return _about(1, name);
     }
 
@@ -216,7 +216,7 @@ namespace radio {
     //% name.shadow=text name.defl="STeaMi-51A0"
     //% help=radio group="Boards nearby" weight=95 blockGap=8
     export function numberOf(name: string): number {
-        listen(true);
+        hear();
         return _about(2, name);
     }
 
@@ -228,7 +228,7 @@ namespace radio {
     //% name.shadow=text name.defl="STeaMi-51A0"
     //% help=radio group="Boards nearby" weight=90 blockGap=8
     export function textOf(name: string): string {
-        listen(true);
+        hear();
         return _text(1, name);
     }
 
@@ -240,7 +240,7 @@ namespace radio {
     //% name.shadow=text name.defl="STeaMi-51A0"
     //% help=radio group="Boards nearby" weight=85 blockGap=8
     export function isHeard(name: string): boolean {
-        listen(true);
+        hear();
         return _about(0, name) !== 0;
     }
 
@@ -252,7 +252,7 @@ namespace radio {
     //% name.shadow=text name.defl="STeaMi-51A0"
     //% help=radio group="Boards nearby" weight=82 blockGap=8
     export function hasNews(name: string): boolean {
-        listen(true);
+        hear();
         return _about(3, name) !== 0;
     }
 
@@ -262,7 +262,7 @@ namespace radio {
     //% blockId=radio_boards block="boards nearby"
     //% help=radio group="Boards nearby" weight=80
     export function boardsNearby(): string[] {
-        listen(true);
+        hear();
         const names = _devices("STeaMi-");
         return names ? names.split("\n") : [];
     }
@@ -308,15 +308,22 @@ namespace radio {
     }
 
     let listening = false;
+    // After `listen(false)`, the blocks that receive do not start again by themselves, as in MicroPython.
+    let refused = false;
+
+    function hear(): void {
+        if (!refused) listen(true);
+    }
 
     /**
-     * Listen to the other boards, or stop to save the battery. The blocks that receive listen by themselves.
+     * Listen to the other boards, or stop to save the battery. The blocks that receive listen by themselves, until you stop it here.
      * @param on true to listen
      */
     //% blockId=radio_listen block="listen to the radio $on"
     //% on.shadow=toggleOnOff on.defl=true
     //% help=radio group="Settings" weight=80
     export function listen(on: boolean): void {
+        refused = !on;
         if (listening === on && on) return;
         listening = on;
         _set(3, on ? 1 : 0);

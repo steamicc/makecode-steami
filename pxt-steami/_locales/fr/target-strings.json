@@ -2,7 +2,10 @@
   "Click \"{0}\" for more info, \"{1}\" to retry pairing, or \"{2}\" for drag-and-drop flashing.": "Cliquez sur « {0} » pour en savoir plus, sur « {1} » pour recommencer l’association, ou sur « {2} » pour copier vous-même le fichier sur la carte.",
   "Download completed!": "Téléchargement terminé !",
   "Press the Pair button below.": "Appuyez sur le bouton « Associer » ci-dessous.",
+  "Project Name": "Nom du projet",
   "Select the {0} device and click Connect.": "Sélectionnez l’appareil {0}, puis cliquez sur « Connexion ».",
   "Your code is being downloaded as a {1} file. You can drag this file to your {0} using your computer's file explorer.": "Votre programme est enregistré dans un fichier {1}. Faites glisser ce fichier sur le lecteur {0} dans l’explorateur de fichiers de l’ordinateur.",
+  "break": "quitter la boucle",
+  "continue": "passer au tour suivant",
   "{0} of {1}": "{0} sur {1}"
 }

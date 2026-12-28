@@ -45,3 +45,11 @@ if (buttons.pressedWithin(5000) == buttons.button(BoardButton.B)) {
     leds.setLedRGB(AllColors.Red)
 }
 ```
+
+``||buttons:name of||`` gives the name of the button, to write it: "A", "MENU" or "UP", for example.
+
+```blocks
+forever(function () {
+    console.log(buttons.buttonName(buttons.nextPress()))
+})
+```

@@ -8,6 +8,19 @@ import copy
 import json
 import re
 
+def tidy(lines):
+    """A sound and the pause as long as it: one block that waits. A graph needs no pause after it."""
+    out = []
+    for line in lines:
+        before = out[-1] if out else ''
+        if not isinstance(line, str) or not isinstance(before, str):   # a mark of the translator
+            out.append(line)
+            continue
+        if (m := re.fullmatch(r'( *)music\.tone\((.+), ([^,]+)\)', before)) and line == f'{m[1]}pause({m[3]})':
+            out[-1] = f'{m[1]}music.playTone({m[2]}, {m[3]})'
+        elif not (line.strip() == 'pause(50)' and 'console.logValue(' in before): out.append(line)
+    return out
+
 class Unsupported(Exception): pass
 def no(why, node=None): raise Unsupported(why)
 
@@ -184,6 +197,7 @@ class Translator:
         text, t, own = self.expr(n)
         if t == S: return text
         if t == 'position': return f'sensors.positionName({text})'
+        if t == 'button': return f'buttons.buttonName({text})'
         return f'convertToText({text})'
     def formatted(self, n, spec):                      # {:.1f}
         if not spec: return self.s(n)
@@ -211,6 +225,7 @@ class Translator:
         if v is None: no('None')
         if isinstance(v, bool): return str(v).lower(), B
         if isinstance(v, str):
+            v = re.sub(r'\s*Ctrl[+-]C pour arrêter\.?', '', v)   # there is no Ctrl-C here
             return 'extras.newLine()' if v == '\n' else json.dumps(v, ensure_ascii=False), S
         return (repr(v), N) if v >= 0 else (repr(v), N, 15)
     def x_Name(self, n):
@@ -470,8 +485,13 @@ class Translator:
             if kw: return f'console.write({self.s(args[0])})', None
             if len(args) == 1:
                 x = args[0]
+                # The graph of Vittascience, '@Graph:Name:' + str(x) + '|', is a block here.
+                g = x.left if isinstance(x, ast.BinOp) and ast.unparse(x.right) == "'|'" else None
+                if isinstance(g, ast.BinOp) and isinstance(g.left, ast.Constant) and str(g.left.value).startswith('@Graph:'):
+                    v = g.right.args[0] if isinstance(g.right, ast.Call) and ast.unparse(g.right.func) == 'str' else g.right
+                    return f'console.logValue({json.dumps(g.left.value[7:].rstrip(":"), ensure_ascii=False)}, {self.e(v)})', None
                 x = x.args[0] if isinstance(x, ast.Call) and ast.unparse(x.func) == 'str' else x
-                return f'console.log({self.s(x) if self.t(x) == "position" else self.e(x)})', None
+                return f'console.log({self.s(x) if self.t(x) in ("position", "button") else self.e(x)})', None
             return 'console.log(' + (' + " " + '.join(self.s(x) if i else self.s(x) for i, x in enumerate(args)) or '""') + ')', None
         if f == 'int': return (a[0] if isinstance(args[0], ast.Constant) else f'parseInt({a[0]})' if t0 == S else f'Math.trunc({a[0]})'), N
         if f == 'float': return (f'parseFloat({a[0]})' if t0 == S else a[0]), N
@@ -490,7 +510,7 @@ class Translator:
         if f == 'no_tone': return 'music.stopAllSounds()', None
         if f == 'tone':
             x = [self.e(y.args[0]) if isinstance(y, ast.Call) and ast.unparse(y.func) == 'int' else self.e(y) for y in args]
-            return (f'music.ringTone({x[0]})' if len(x) == 1 or x[1] == '0' else f'music.playTone({x[0]}, {x[1]})'), None
+            return (f'music.ringTone({x[0]})' if len(x) == 1 or x[1] == '0' else f'music.tone({x[0]}, {x[1]})'), None
         if f in ('sleep', 'sleep_ms', 'ticks_ms', 'ticks_diff'): return self.call_time(f, args)
         no('fonction ' + f)
     def call_time(self, m, args):
@@ -564,12 +584,13 @@ class Translator:
             if m == 'send_value':
                 t = self.t(args[1])
                 if t not in (N, S): self.unknown('type envoyé par radio inconnu')
+                if t == N and ast.unparse(args[0]) == "''": return f'radio.sendNumber({self.e(args[1])})', None
                 return ('radio.sendValue' if t == N else 'radio.sendNamedText') + f'({self.s(args[0])}, {self.e(args[1])})', None
             if m == 'advertise':
                 v = args[1] if len(args) > 1 else kw.get('value')
-                if v is None: return 'radio.announceName()', None
+                if v is None: return ('radio.announceName()' if self.own_name(args) else f'radio.announceNamed({self.s(args[0])}, 0)'), None
                 if self.t(v) == S and not self.text_radio: self.text_radio = self.changed = True
-                own = not args or ast.unparse(args[0]).endswith('.name()') or isinstance(args[0], ast.Name) and bool(self.given(args[0].id)) and all(ast.unparse(g).endswith('.name()') for g in self.given(args[0].id))
+                own = self.own_name(args)
                 if self.t(v) == S: return (f'radio.announceText({self.e(v)})' if own else no('texte annoncé sous un nom')), None
                 return (f'radio.announceNumber({self.e(v)})' if own else f'radio.announceNamed({self.s(args[0])}, {self.e(v)})'), None
             if m == 'value': return (f'radio.textOf({a[0]})', S) if self.text_radio else (f'radio.numberOf({a[0]})', N)
@@ -579,6 +600,8 @@ class Translator:
             return f'sensors.about(SensorDetail.State, BoardSensor.{w})', S
         r = SENSOR.get((k, m)) or no(f'{k}.{m}')
         return r[0].format(*a, *[''] * 3).replace(', )', ')'), r[1]
+    def own_name(self, args):                          # the board announces the name it has
+        return not args or ast.unparse(args[0]).endswith('.name()') or isinstance(args[0], ast.Name) and bool(self.given(args[0].id)) and all(ast.unparse(g).endswith('.name()') for g in self.given(args[0].id))
     def call_screen(self, m, args, kw):
         col = self.color(kw.pop('color')) if 'color' in kw else None
         fill = 'fill' in kw and self.e(kw.pop('fill')) == 'true'
@@ -586,7 +609,7 @@ class Translator:
         c, white = (', ' + col if col else ''), col or '0xffffff'
         if m == 'show': return '', None
         if m == 'u': return f'screen.toPixels({self.e(args[0])})', N
-        if m == 'clear': return 'screen.clear()', None
+        if m == 'clear': return (f'screen.fill({col or self.color(args[0])})' if col or args else 'screen.clear()'), None
         if m == 'title': return f'screen.title({self.s(args[0])}{c})', None
         if m == 'subtitle': return f'screen.subtitle({self.lines(args)}{c})', None
         if m == 'scroll': return f'screen.scroll({self.s(args[0])}' + (f', {self.e(args[1])}' if len(args) > 1 else '') + ')', None
@@ -638,6 +661,10 @@ class Translator:
         p, unit = self.lengths(args[:count])
         head = '' if m in ('pixel', 'line') else shape + ', '
         return f'screen.{ {"rect": "rectangle"}.get(m, m) }({head}{", ".join(p)}, {white}{unit})', None
+    def share(self, x):                                # a percentage -> 0 to 1023: the block keeps to these limits
+        if isinstance(x, ast.Call) and ast.unparse(x.func) == 'min' and isinstance(x.args[0], ast.Call) and ast.unparse(x.args[0].func) == 'max' and ast.unparse(x.args[1]) == '100': x = x.args[0].args[0]
+        if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Mult) and ast.unparse(x.right) == '100': return f'{self.p(x.left, 12)} * 1023'
+        return f'{self.p(x, 12)} * 1023 / 100'
     def call_pin(self, o, m, args):
         pin, freq = self.servos[o]
         if freq == 'analog': return f'edge.readAnalog(EdgeAnalogPin.{pin}) * 4', N, 12
@@ -651,7 +678,7 @@ class Translator:
             x = next(y for y in ast.walk(x) if isinstance(y, ast.Call) and ast.unparse(y.func) == 'max').args[0]
             return f'edge.servo(EdgePwmPin.{pin}, {self.p(x, 11)} + 90)' if not isinstance(x, (ast.Constant, ast.UnaryOp)) else f'edge.servo(EdgePwmPin.{pin}, {ast.literal_eval(x) + 90})', None
         if m == 'duty_u16' and u.isdigit(): return f'edge.writeAnalog(EdgePwmPin.{pin}, {round(int(u) / 64.06)})', None
-        if m == 'duty_u16' and u.endswith('* 65535 / 100)'): return f'edge.writeAnalog(EdgePwmPin.{pin}, {self.p(args[0].args[0].left.left, 12)} * 1023 / 100)', None
+        if m == 'duty_u16' and u.endswith('* 65535 / 100)'): return f'edge.writeAnalog(EdgePwmPin.{pin}, {self.share(args[0].args[0].left.left)})', None
         if m == 'freq': return f'edge.setFrequency(EdgePwmPin.{pin}, {self.e(args[0].args[0] if u.startswith("int(") else args[0])})', None
         no('impulsions : ' + u)
 
@@ -659,7 +686,7 @@ class Translator:
     def block(self, body, ind):
         out = []
         for s in body: out += self.stmt(s, ind)
-        return out
+        return tidy(out)
     def stmt(self, s, ind):
         k, pad = type(s).__name__, '    ' * ind
         if k in ('Pass', 'Global'): return []
@@ -698,7 +725,10 @@ class Translator:
                 return out + [pad + '}']
         if k == 'While':
             if s.orelse: no('while else')
-            return [f'{pad}while ({self.condition(s.test)}) {{', *self.block(s.body, ind + 1), pad + '}']
+            inside = self.block(s.body, ind + 1)
+            text = ''.join(map(str, inside))
+            if 'screen.' in text and not re.search(r'pause|wait|pressedWithin|nextPress|playTone', text): inside.append(pad + '    pause(20)')   # the screen shows when the program pauses
+            return [f'{pad}while ({self.condition(s.test)}) {{', *inside, pad + '}']
         if k == 'Break' or k == 'Continue': return [pad + k.lower()]
         if k == 'For': return self.loop(s, ind, pad)
         if k == 'Try' and all(ast.unparse(h.type or ast.Name('x')) == 'KeyboardInterrupt' for h in s.handlers): return self.block(s.body, ind)
