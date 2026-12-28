@@ -16,6 +16,8 @@ namespace jacdac.explorer {
     const BIG_CHANGE = 0.15;
     /** No module comes to the front by itself for this time after a button or another change. */
     const QUIET_MS = 3000;
+    /** Letters in the narrowest row that is selected in the list, on the small screen. */
+    const SMALL_ROW = 11;
     const REFRESH_MS = 100;
     /** A module that restarts keeps its page for this time. */
     const GONE_MS = 3000;
@@ -142,8 +144,34 @@ namespace jacdac.explorer {
     }
 
     function nameOf(shown: Shown): string {
-        const small = screen.info(ScreenInfo.Width) < 240;
-        return (small && shown.kind.shortName) || shown.kind.name;
+        return (isSmall() && shown.kind.shortName) || shown.kind.name;
+    }
+
+    function isSmall(): boolean {
+        return screen.info(ScreenInfo.Width) < 240;
+    }
+
+    /** A row of the list. On the small screen, the name is cut rather than the measure or its unit. */
+    function rowOf(shown: Shown): string {
+        const kind = shown.kind;
+        const name = nameOf(shown);
+        const text = shown.text();
+        const row = `${name} ${text}`;
+        if (
+            !isSmall() ||
+            row.length <= SMALL_ROW ||
+            !kind.isSensor ||
+            kind.yes ||
+            shown.value === undefined
+        )
+            return row;
+        const value = `${rounded(shown.value, kind.decimals)}`;
+        // A unit that is a word is left out.
+        const measure = kind.unit.length > 3 ? value : value + kind.unit;
+        let start = name.substr(0, Math.max(1, SMALL_ROW - 1 - measure.length));
+        if (start.charAt(start.length - 1) === '.')
+            start = start.substr(0, start.length - 1);
+        return `${start} ${measure}`;
     }
 
     function gone(device: jacdac.Device) {
@@ -321,11 +349,7 @@ namespace jacdac.explorer {
             screen.text('Brancher', ScreenPlace.Center, 2);
             screen.subtitle('un module');
         } else if (inMenu) {
-            screen.menu(
-                list.map(s => `${nameOf(s)} ${s.text()}`),
-                current,
-                YELLOW,
-            );
+            screen.menu(list.map(rowOf), current, YELLOW);
         } else {
             page(shown);
         }

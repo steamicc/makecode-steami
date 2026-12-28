@@ -5,7 +5,7 @@ namespace jacdac.explorer {
         no: string;
         yes: string;
         decimals = 0;
-        /** For the small screen of the first boards, where the dial covers a long title. */
+        /** For the small screen of the first boards, where the dial covers a title of 8 letters. */
         shortName: string;
         /** What the buttons A and B do. */
         actionA: string;
@@ -120,9 +120,24 @@ namespace jacdac.explorer {
         actuator(BUZZER, 'Buzzer', 'note', ''),
     ];
 
-    kindOf(0x1421bac7).shortName = 'Temp.';
-    kindOf(ACCELEROMETER).shortName = 'Accél.';
-    kindOf(0x1f274746).shortName = 'Potent.';
+    /** Seven letters at most. */
+    function short(service: number, name: string) {
+        kindOf(service).shortName = name;
+    }
+
+    short(0x1421bac7, 'Temp.');
+    short(ACCELEROMETER, 'Accél.');
+    short(0x1f274746, 'Potent.');
+    short(0x16c810b8, 'Humid.');
+    short(0x1e117cea, 'Press.');
+    short(0x169c9dc6, 'CO2');
+    short(0x12a5b597, 'Pollu.');
+    short(0x141a6b8a, 'Dist.');
+    short(0x126c4cb2, 'Réflex.');
+    short(0x1d4aa3b3, 'Sol');
+    short(0x147b62ed, 'Niveau');
+    short(0x1e6ecaf2, 'Éclair.');
+    short(0x1f6e0d90, 'UV');
 
     /** The place of the pages of this kind: the same at each start. */
     export function orderOf(kind: Kind): number {
