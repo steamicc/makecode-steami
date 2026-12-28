@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.26.2](https://github.com/steamicc/makecode-steami/compare/v1.26.1...v1.26.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: keep the unit in the list of the Jacdac explorer, and titles off the dial, on the small screen ([#106](https://github.com/steamicc/makecode-steami/issues/106)) ([88fc6ab](https://github.com/steamicc/makecode-steami/commit/88fc6ab4a62e62eb881d87d48380b5771c736357))
+
 ## [1.26.1](https://github.com/steamicc/makecode-steami/compare/v1.26.0...v1.26.1) (2026-12-28)
 
 
