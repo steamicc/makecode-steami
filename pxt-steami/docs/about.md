@@ -44,7 +44,7 @@ Cette description est celle de la version V1c. Le wiki décrit [le matériel](ht
 ## Trouver de l'aide
 
 * Le [guide de MakeCode](https://wiki.steami.cc/docs/software/blocs/outils/makecode/) sur le wiki, et sa page de [dépannage](https://wiki.steami.cc/docs/software/blocs/outils/makecode/depannage/).
-* L'aide des blocs, en anglais : par exemple la [LED](/reference/leds), l'[écran](/reference/screen) ou les [capteurs](/reference/sensors).
+* L'[aide des blocs](/reference) : par exemple la [LED](/reference/leds), l'[écran](/reference/screen) ou les [capteurs](/reference/sensors).
 * Pour une question : [contact@steami.cc](mailto:contact@steami.cc).
 
 ## Un éditeur libre

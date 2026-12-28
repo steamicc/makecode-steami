@@ -1,12 +1,12 @@
-# Data
+# Données
 
-### @description Send texts and numbers to the computer, and see the numbers as graphs.
+### @description Envoyer des textes et des nombres à l'ordinateur, et voir les nombres sous forme de courbes.
 
-The blocks of **Data** send what the program measures to the computer. The simulator shows it too: try it without a board first.
+Les blocs de **Données** envoient à l'ordinateur ce que le programme mesure. Le simulateur le montre aussi : commencer par un essai sans carte.
 
-## Draw a graph
+## Tracer une courbe
 
-Give a name to the number: each name has its own graph.
+Donner un nom au nombre : chaque nom a sa courbe.
 
 ```blocks
 forever(function () {
@@ -15,9 +15,9 @@ forever(function () {
 })
 ```
 
-Start the program, then click **Show data** under the simulator. The graph goes on while the program runs. The button at the top right saves the numbers in a file, to open it with a spreadsheet.
+Lancer le programme, puis cliquer sur **Afficher données**, sous le simulateur. La courbe avance tant que le programme tourne. En haut à droite, un bouton enregistre les nombres dans un fichier, à ouvrir avec un tableur.
 
-To compare two numbers, give them two names:
+Pour comparer deux nombres, leur donner deux noms :
 
 ```blocks
 forever(function () {
@@ -27,22 +27,22 @@ forever(function () {
 })
 ```
 
-## See the numbers of the board
+## Voir les nombres de la carte
 
-1. [Connect the board](/device/usb#webusb), then click **Download**.
-2. Click **Show data Device**.
+1. [Connecter la carte](/device/usb), puis cliquer sur **Télécharger**.
+2. Cliquer sur le second bouton **Afficher données**, celui de la carte.
 
-A pause in the loop is needed: ten numbers per second make a smooth graph.
+La boucle a besoin d'une pause : dix nombres par seconde donnent une courbe régulière.
 
-## Send a text
+## Envoyer un texte
 
-``||console:send text||`` writes a line, to follow what the program does.
+``||console:envoyer le texte||`` écrit une ligne, pour suivre ce que fait le programme.
 
 ```blocks
 console.log("start")
 ```
 
-``||console:send text without a new line||`` stays on the same line: the next text follows it.
+``||console:envoyer le texte ... sans aller à la ligne||`` reste sur la même ligne : le texte suivant s'écrit à la suite.
 
 ```blocks
 buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
@@ -50,6 +50,6 @@ buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
 })
 ```
 
-## See also
+## Voir aussi
 
-To draw a graph on the screen of the board, without a computer: [the widgets](/reference/screen).
+Pour tracer une courbe sur l'écran de la carte, sans ordinateur : [les widgets](/reference/screen).

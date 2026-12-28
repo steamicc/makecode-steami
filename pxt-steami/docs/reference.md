@@ -1,18 +1,18 @@
-# Reference
+# Aide des blocs
 
-### @description The help of the blocks of the STeaMi board, by category.
+### @description L'aide des blocs de la carte STeaMi, par catégorie.
 
-What the blocks of the STeaMi board do, with an example for each.
+Ce que font les blocs de la carte STeaMi, avec un exemple pour chacun.
 
-* [Buttons](/reference/buttons): the buttons A, B and MENU, and the D-PAD
-* [LED](/reference/leds): turn on the LED and choose its colour
-* [Screen](/reference/screen): write, show values and draw
-* [Sound](/reference/music): play notes on the buzzer
-* [Sensors](/reference/sensors): temperature, distance, movement and more
-* [Loops and time](/reference/loops): repeat, wait and measure a time
-* [Data](/reference/console): send texts and numbers to the computer, and see graphs
-* [Radio](/reference/radio): send messages between boards
-* [Pins](/reference/edge): use the edge connector
-* [Pads, USB file and board](/reference/board): the pads to touch, a file on the USB drive, the board itself
+* [Boutons](/reference/buttons) : les boutons A, B et MENU, et le D-PAD
+* [LED](/reference/leds) : allumer la LED et choisir sa couleur
+* [Écran](/reference/screen) : écrire, afficher des valeurs et dessiner
+* [Son](/reference/music) : jouer des notes sur le buzzer
+* [Capteurs](/reference/sensors) : la température, la distance, le mouvement et d'autres mesures
+* [Boucles et temps](/reference/loops) : répéter, attendre et mesurer une durée
+* [Données](/reference/console) : envoyer des textes et des nombres à l'ordinateur, et tracer des courbes
+* [Radio](/reference/radio) : échanger des messages entre cartes
+* [Broches](/reference/edge) : utiliser le connecteur de la carte
+* [Pastilles, fichier USB et carte](/reference/board) : les pastilles à toucher, un fichier sur le lecteur USB, la carte elle-même
 
-See also [sending a program to the board](/device/usb) and [the simulator](/device/simulator).
+Voir aussi [envoyer un programme à la carte](/device/usb) et [le simulateur](/device/simulator).

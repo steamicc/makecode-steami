@@ -1,9 +1,9 @@
-# Sensors
+# Capteurs
 
-The sensors of the board. A block starts its sensor by itself, the first time that the program uses it.
-In the simulator, a slider appears under the board for each sensor of the program.
+Les capteurs de la carte. Un bloc démarre lui-même son capteur, la première fois que le programme l'utilise.
+Dans le simulateur, un curseur apparaît sous la carte pour chaque capteur du programme.
 
-## Measure the air
+## Mesurer l'air
 
 ```blocks
 forever(function () {
@@ -14,11 +14,11 @@ forever(function () {
 })
 ```
 
-The board warms its own sensor: it shows a few degrees more than the air of the room.
+La carte chauffe son propre capteur : il indique quelques degrés de plus que l'air de la pièce.
 
-## Measure a distance
+## Mesurer une distance
 
-``||sensors:distance||`` gives -1 when the sensor sees nothing.
+``||sensors:distance||`` donne -1 quand le capteur ne voit rien.
 
 ```blocks
 forever(function () {
@@ -29,10 +29,10 @@ forever(function () {
 })
 ```
 
-## React to a limit
+## Réagir à un seuil
 
-The code runs when the measurement goes over the limit, and also at the start when it is already over it.
-It runs once: the measurement must come back a little behind the limit before it runs again.
+Les blocs s'exécutent quand la mesure dépasse le seuil, et aussi au démarrage si elle le dépasse déjà.
+Ils s'exécutent une seule fois : la mesure doit revenir un peu en deçà du seuil avant qu'ils recommencent.
 
 ```blocks
 sensors.onCrossing(Measure.Temperature, Crossing.Above, 30, function () {
@@ -43,9 +43,9 @@ sensors.onCrossing(Measure.Temperature, Crossing.Below, 28, function () {
 })
 ```
 
-When the distance sensor sees nothing, the distance is above every limit.
+Quand le capteur de distance ne voit rien, la distance dépasse tous les seuils.
 
-## React to a movement
+## Réagir à un mouvement
 
 ```blocks
 sensors.onMove(BoardMove.Shaken, function () {
@@ -56,9 +56,9 @@ sensors.onMove(BoardMove.ScreenDown, function () {
 })
 ```
 
-## Know the position
+## Connaître la position
 
-``||sensors:position||`` tells how the board lies. Compare it with one position, or show its name:
+``||sensors:position de la carte||`` dit comment la carte est posée. La comparer à une position, ou afficher son nom :
 
 ```blocks
 forever(function () {
@@ -70,10 +70,10 @@ forever(function () {
 })
 ```
 
-## Find the north
+## Trouver le nord
 
-Calibrate the compass first: turn the board in every direction until the end. Then hold it flat, far from
-magnets and iron.
+Étalonner d'abord la boussole : tourner la carte dans tous les sens jusqu'à la fin. La tenir ensuite à plat, loin des
+aimants et du fer.
 
 ```blocks
 sensors.calibrateCompass(12)
@@ -84,10 +84,10 @@ forever(function () {
 })
 ```
 
-## Listen to the sound
+## Écouter le son
 
-The level is an estimate in decibels: the microphone is not calibrated. About 40 dB is a quiet room, and
-60 dB someone who speaks.
+Le niveau est une estimation en décibels : le microphone n'est pas étalonné. Une pièce calme fait environ 40 dB, et
+une personne qui parle 60 dB.
 
 ```blocks
 sensors.onLoudSound(70, function () {
@@ -97,7 +97,7 @@ sensors.onLoudSound(70, function () {
 })
 ```
 
-``||sensors:sound frequency||`` finds the strongest note, of a flute or of a whistle for example.
+``||sensors:fréquence du son||`` trouve la note la plus forte, celle d'une flûte ou d'un sifflet par exemple.
 
 ```blocks
 forever(function () {
@@ -107,16 +107,16 @@ forever(function () {
 })
 ```
 
-## Read the battery
+## Lire la batterie
 
 ```blocks
 screen.gauge(sensors.battery(BatteryValue.Charge), 0, 100)
 ```
 
-## Light, color and gesture
+## Lumière, couleur et geste
 
-These sensors are on the V1a and V1b boards. A V1c board does not have them: their blocks give 0, and
-``||sensors:ready||`` is false.
+Ces capteurs sont sur les cartes V1a et V1b. Une carte V1c ne les a pas : leurs blocs donnent 0, et
+``||sensors:prêt||`` est faux.
 
 ```blocks
 if (sensors.isReady(BoardSensor.Light)) {

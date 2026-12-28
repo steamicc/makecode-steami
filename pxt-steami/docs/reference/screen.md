@@ -1,11 +1,11 @@
-# Screen
+# Écran
 
-### @description Write, show values and draw on the screen of the board.
+### @description Écrire, afficher des valeurs et dessiner sur l'écran de la carte.
 
-The drawings show by themselves when the program pauses: draw everything, and the screen changes once.
-The same blocks work on the round color screen and on the older gray one.
+Les dessins apparaissent d'eux-mêmes quand le programme fait une pause : tout dessiner, et l'écran change en une seule fois.
+Les mêmes blocs marchent sur l'écran rond en couleur et sur l'ancien écran gris.
 
-## Show a measurement
+## Afficher une mesure
 
 ```blocks
 screen.clear()
@@ -14,7 +14,7 @@ screen.value(180, "°C")
 screen.gauge(180, 0, 250)
 ```
 
-## Show a face
+## Afficher un visage
 
 ```blocks
 screen.face(ScreenFace.Happy)
@@ -24,9 +24,9 @@ screen.face(ScreenFace.Heart, ScreenSize.Small, 0xff0000)
 screen.title("STeaMi")
 ```
 
-A small face leaves room for texts. Clear the screen between two faces: the new one is drawn over the old one.
+Un petit visage laisse de la place pour des textes. Effacer l'écran entre deux visages : le nouveau se dessine par-dessus l'ancien.
 
-To keep a face in a variable, or to give it to a function:
+Pour garder un visage dans une variable, ou le donner à une fonction :
 
 ```blocks
 let mood = screen.faceValue(ScreenFace.Sad)
@@ -36,18 +36,18 @@ if (sensors.temperature() > 20) {
 screen.showFace(mood)
 ```
 
-## Use the widgets
+## Utiliser les widgets
 
-A widget is a ready-made drawing for the round screen. Several widgets fit together: a value goes well inside a gauge.
+Un widget est un dessin tout prêt pour l'écran rond. Plusieurs widgets vont ensemble : une valeur se place bien dans une jauge.
 
-* **value**: a number, with its unit and its name
-* **gauge**: a dial around the screen
-* **bar**: a level under the center
-* **graph**: a curve
-* **menu**: a list with one selected line
-* **compass** and **watch**: a dial with its hands
+* **valeur** : un nombre, avec son unité et son nom
+* **jauge** : un cadran autour de l'écran
+* **barre** : un niveau sous le centre
+* **graphique** : une courbe
+* **menu** : une liste avec une ligne sélectionnée
+* **boussole** et **horloge** : un cadran avec ses aiguilles
 
-This program draws the curve of the last measurements:
+Ce programme trace la courbe des dernières mesures :
 
 ```blocks
 forever(function () {
@@ -57,7 +57,7 @@ forever(function () {
 })
 ```
 
-## Choose in a menu
+## Choisir dans un menu
 
 ```blocks
 let choice = 0
@@ -68,10 +68,10 @@ buttons.onEvent(BoardButton.Down, ButtonEvent.Pressed, function () {
 })
 ```
 
-## Draw shapes
+## Dessiner des formes
 
-Points are placed on a grid of 128 by 128, the same on every board: 0, 0 is the top left corner and
-64, 64 the center. The corners are outside of a round screen. Press **+** on a block to count in pixels.
+Les points se placent sur une grille de 128 sur 128, la même sur toutes les cartes : 0, 0 est le coin en haut à gauche et
+64, 64 le centre. Les coins sont en dehors d'un écran rond. Appuyer sur **+** au bout d'un bloc pour compter en pixels.
 
 ```blocks
 screen.circle(ScreenShape.Outline, 64, 64, 50, 0x00ffff)
