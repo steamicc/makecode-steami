@@ -56,14 +56,11 @@ function errorText(code: string) {
     }
 }
 
-/**
- * MakeCode mixes two projects that it loads at the same time: waits for the page, then for the loading shown. Then for
- * the link, when MakeCode has just replaced it: it comes back in the address, and is read again.
- */
+/** MakeCode mixes two projects that it loads at the same time: waits for the page, then for the loading shown. */
 async function editorReady(signal: AbortSignal) {
     const busy = () => document.getElementById('loading') || document.querySelector('.ui.loader.main.msg');
     const limit = Date.now() + 30000;
-    while ((busy() || !isLink(location.hash)) && !signal.aborted && Date.now() < limit) await pxt.U.delay(100);
+    while (busy() && !signal.aborted && Date.now() < limit) await pxt.U.delay(100);
 }
 
 /** Shows what happens to the link. Nothing else is possible meanwhile. */
@@ -112,38 +109,52 @@ class OpeningDialog {
     }
 }
 
-/** Opens the short link of the address (#p=...), now and each time that it changes. */
+/**
+ * Opens the short link of the address (#p=...), now and each time that it changes.
+ *
+ * MakeCode writes #editor in the address at the end of the loading of a project, at any moment for this code. So a link
+ * is taken once: it leaves the address at once, and is kept here. The Back button does not find it either, unless
+ * MakeCode wrote in the address before this code saw the link.
+ */
 export function openShortLinks(view: any, client: Client) {
-    const opening = sharing().followLinks({ client, lire: async bytes => ({ projet: await format.lire(bytes) }) });
+    const kept = { hash: '', pathname: '', search: '' };
+    const opening = sharing().followLinks({
+        client,
+        lire: async bytes => ({ projet: await format.lire(bytes) }),
+        location: kept,
+        // The package only takes the link out of the address.
+        history: { state: null, replaceState: () => (kept.hash = '') },
+    });
     const dialog = new OpeningDialog(opening);
+    const take = (hash: string) => {
+        if (isLink(location.hash)) pxt.BrowserUtils.changeHash(view.state.home ? '#' : '#editor');
+        kept.hash = hash;
+        opening.suivre();
+    };
     opening.abonner(() => {
         dialog.draw();
         const state = opening.getEtat();
-        if (!state || state.phase !== 'lue') return;
+        if (!state) return;
+        // Another try may open it: the link is given back, to try after a reload.
+        if (state.phase === 'erreur' && !state.definitive && state.erreur !== 'annule')
+            pxt.BrowserUtils.changeHash(kept.hash);
+        if (state.phase !== 'lue') return;
         opening.ouvrir(async (project, { signal, reussi, echoue }) => {
             await editorReady(signal);
             if (signal.aborted) return;
-            // The address of an open project, as MakeCode writes it. Now: written by MakeCode, it would leave the
-            // link in the history of the browser, and the Back button would open the project again.
-            const link = location.hash;
-            pxt.BrowserUtils.changeHash('#editor');
-            const failed = () => {
-                if (!signal.aborted) pxt.BrowserUtils.changeHash(link);
-                echoue();
+            const done = (): void => {
+                if (reussi()) pxt.BrowserUtils.changeHash('#editor');
             };
-            current = { project, done: reussi, failed };
+            current = { project, done, failed: echoue };
             view.importHex({ meta: { ...project.meta, cloudId: IMPORT_ID }, source: project.source });
         });
     });
     window.addEventListener('hashchange', event => {
-        const before = hashOf(event.oldURL);
-        const after = hashOf(event.newURL);
-        // MakeCode writes #editor at the end of the loading of a project. The person did not leave the link: it is
-        // put back, when it came just before, or while it opens.
-        if (isLink(after) && !isLink(location.hash)) location.hash = after;
-        else if (after === '#editor' && location.hash === after && isLink(before) && opening.getEtat())
-            history.back(); // not a second entry with the link: the Back button would open the project again
-        else opening.suivre();
+        // Not location.hash: MakeCode may have written it since.
+        const hash = hashOf(event.newURL);
+        if (isLink(hash)) take(hash);
+        // Another project is asked for: the link is given up.
+        else if (hash && hash !== '#editor') take('');
     });
-    opening.suivre();
+    if (isLink(location.hash)) take(location.hash);
 }

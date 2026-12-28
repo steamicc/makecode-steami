@@ -79,6 +79,9 @@ declare const SteamiSharing: {
     followLinks(options: {
         client: Client;
         lire(bytes: Uint8Array): Promise<{ projet: SharedProject }>;
+        /** Where the link is: the address of the page by default. */
+        location?: { hash: string; pathname: string; search: string };
+        history?: { state: unknown; replaceState(): void };
     }): Opening;
 };
 
