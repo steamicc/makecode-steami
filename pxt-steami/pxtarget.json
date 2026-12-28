@@ -272,7 +272,7 @@
         "docMenu": [
             {
                 "name": "Support",
-                "path": "https://support.steami.cc/"
+                "path": "https://wiki.steami.cc/docs/software/blocs/outils/makecode/depannage/"
             },
             {
                 "name": "Reference",
@@ -280,11 +280,7 @@
             },
             {
                 "name": "Hardware",
-                "path": "/device"
-            },
-            {
-                "name": "Buy",
-                "path": "https://steami.cc/resellers"
+                "path": "https://wiki.steami.cc/docs/hardware/"
             }
         ],
         "hasReferenceDocs": true,

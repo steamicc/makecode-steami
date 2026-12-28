@@ -4,9 +4,7 @@
 
 -   [About](/about)
 -   [FAQ](/faq)
--   [Boards](/boards)
 -   [Projects](/projects)
--   [Activities](/activities)
 -   [Blocks](/blocks)
 -   [JavaScript](/javascript)
 -   [Reference](/reference)
