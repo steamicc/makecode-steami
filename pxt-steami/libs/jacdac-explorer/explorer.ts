@@ -10,7 +10,7 @@ namespace jacdac.explorer {
     const MIN_ANGLE = 0x110;
     const MAX_ANGLE = 0x111;
 
-    /** The announces of a module, two each second, between two requests for its readings. */
+    /** The announces of the board, two each second, between two requests for the readings of a module. */
     const ANNOUNCES = 6;
     /** A change of this part of the dial brings a module to the front. */
     const BIG_CHANGE = 0.15;
@@ -27,6 +27,7 @@ namespace jacdac.explorer {
         value: number;
         /** The value at the last time the module came to the front, or was not moving. */
         calm: number;
+        /** The announces of the board since the last request for the readings. */
         announces = 0;
         /** Time when the module left, 0 while it is there. */
         goneAt = 0;
@@ -67,6 +68,12 @@ namespace jacdac.explorer {
             );
         }
 
+        askReadings() {
+            this.announces = 0;
+            if (this.kind.isSensor)
+                this.set(jacdac.SystemReg.StreamingSamples, 'u8', 255);
+        }
+
         text(): string {
             if (!this.kind.isSensor) return this.state;
             if (this.value === undefined) return '...';
@@ -103,7 +110,6 @@ namespace jacdac.explorer {
             if (shown && shown.device !== device) {
                 // It has restarted: it sends nothing until it is asked again.
                 shown.device = device;
-                shown.announces = 0;
                 shown.goneAt = 0;
             }
             if (!shown) {
@@ -122,10 +128,15 @@ namespace jacdac.explorer {
                     shown.send(jacdac.CMD_GET_REG | MAX_ANGLE);
                 }
             }
-            // A module sends its readings only for a while: ask again before the end.
-            if (kind.isSensor && shown.announces++ % ANNOUNCES === 0)
-                shown.set(jacdac.SystemReg.StreamingSamples, 'u8', 255);
+            shown.askReadings();
         }
+    }
+
+    /** A module sends its readings only for a while: ask again before the end. */
+    function askAgain() {
+        for (const shown of list)
+            if (!shown.goneAt && ++shown.announces >= ANNOUNCES)
+                shown.askReadings();
     }
 
     /** In the order of the kinds, whatever the order in which the modules arrive. */
@@ -396,6 +407,8 @@ namespace jacdac.explorer {
         if (running) return;
         running = true;
         jacdac.bus.subscribe(jacdac.DEVICE_ANNOUNCE, announced);
+        // Not DEVICE_ANNOUNCE, which comes only when a module arrives or restarts.
+        jacdac.bus.subscribe(jacdac.SELF_ANNOUNCE, askAgain);
         jacdac.bus.subscribe(jacdac.DEVICE_DISCONNECT, gone);
         jacdac.bus.subscribe(jacdac.PACKET_PROCESS, received);
         jacdac.bus.subscribe(jacdac.EVENT, happened);
