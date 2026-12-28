@@ -51,10 +51,10 @@
         "typescript": "4.8.3"
     },
     "dependencies": {
-        "@steamicc/board-connection": "0.17.0",
+        "@steamicc/board-connection": "0.18.0",
         "dapjs": "2.3.0",
         "pxt-common-packages": "14.2.1",
         "pxt-core": "13.3.3",
-        "pxt-jacdac": "github:steamicc/pxt-jacdac#4f3a829ee653520248409f9d51de266a2836e37d"
+        "pxt-jacdac": "github:steamicc/pxt-jacdac#2b6f0b0907f2354691c0531ca6949a3f88f7f1a0"
     }
 }
