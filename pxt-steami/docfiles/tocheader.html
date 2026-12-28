@@ -1,4 +1,4 @@
-<!-- Replaces the file of pxt-core, which shows the logo of Microsoft and names the button of the menu in English. -->
+<!-- Replaces the file of pxt-core, which shows the logo of Microsoft and names the menu and the search in English. -->
 <div class="docs-top-bar @tocclass@" role="banner">
     <div id="top-bar" class="menu-bar" role="menubar">
         <a id="togglesidebar" class="launch icon item" tabindex="0" title="Menu latéral" aria-label="Menu latéral" role="menuitem" aria-expanded="false">
@@ -12,7 +12,8 @@
     <form id="tocsearch1" class="search" method="get" action="https://www.bing.com/search" role="search">
         <div class="ui fluid icon input">
             <input type="hidden" name="q1" value="site:@homeurl@" />
-            @searchBar1@
+            <input type="search" name="q" placeholder="Rechercher..." aria-label="Rechercher dans la documentation">
+            <i onclick="document.getElementById('tocsearch1').submit();" tabindex="0" class="search link icon" aria-label="Rechercher" role="button"></i>
         </div>
     </form>
 </div>
