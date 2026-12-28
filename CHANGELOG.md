@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.24.2](https://github.com/steamicc/makecode-steami/compare/v1.24.1...v1.24.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: examples do what their page says, and a block names a button ([#93](https://github.com/steamicc/makecode-steami/issues/93)) ([c5ab796](https://github.com/steamicc/makecode-steami/commit/c5ab7964cf0b89c789966057030c4a417e5e3281))
+
 ## [1.24.1](https://github.com/steamicc/makecode-steami/compare/v1.24.0...v1.24.1) (2026-12-28)
 
 
