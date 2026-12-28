@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.31.0](https://github.com/steamicc/makecode-steami/compare/v1.30.5...v1.31.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: leave the address of the Jacdac exchange buffer at the common place ([#144](https://github.com/steamicc/makecode-steami/issues/144)) ([4523f4a](https://github.com/steamicc/makecode-steami/commit/4523f4a8e6bdd03185df64a5c11b3babf322c921))
+
 ## [1.30.5](https://github.com/steamicc/makecode-steami/compare/v1.30.4...v1.30.5) (2026-12-28)
 
 
