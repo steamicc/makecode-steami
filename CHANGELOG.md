@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.25.1](https://github.com/steamicc/makecode-steami/compare/v1.25.0...v1.25.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: Write at the center of the screen when no place is given ([#98](https://github.com/steamicc/makecode-steami/issues/98)) ([bc0c95f](https://github.com/steamicc/makecode-steami/commit/bc0c95f6e762c52eb40809937b946dec6a01c6bb))
+
 # [1.25.0](https://github.com/steamicc/makecode-steami/compare/v1.24.2...v1.25.0) (2026-12-28)
 
 
