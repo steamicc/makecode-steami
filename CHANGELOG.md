@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.22.0](https://github.com/steamicc/makecode-steami/compare/v1.21.0...v1.22.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: draw a round light for the LED of the simulator ([#81](https://github.com/steamicc/makecode-steami/issues/81)) ([beeef48](https://github.com/steamicc/makecode-steami/commit/beeef48025c1b935f56a6418a50161981c312457))
+* :sparkles: make the .hex file of a program for another page ([#84](https://github.com/steamicc/makecode-steami/issues/84)) ([7274ccc](https://github.com/steamicc/makecode-steami/commit/7274ccc16d4e85001687b54c8a04bcf73147ee9c))
+
 # [1.21.0](https://github.com/steamicc/makecode-steami/compare/v1.20.0...v1.21.0) (2026-12-28)
 
 
