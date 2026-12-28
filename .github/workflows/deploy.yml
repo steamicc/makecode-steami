@@ -8,10 +8,11 @@ name: Deploy
 #
 # The examples of the home page are then run in the simulator of this site, which
 # gives the pictures of their cards: one that fails stops the deployment. So
-# does the sharing of a project by a short link, tried in three browsers.
+# does the sharing of a project by a short link.
 #
 # On a pull request that touches the deployment, the examples, the editor or
-# the blocks, all this is done, and nothing is published.
+# the blocks, all this is done, the sharing in three browsers, and nothing is
+# published.
 
 on:
     workflow_dispatch:
@@ -125,7 +126,9 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                browser: [chromium, firefox, webkit]
+                # A pull request tries the three. Before a deployment, only the one that needs no package of Ubuntu:
+                # their download, too slow one day, stopped a deployment.
+                browser: ${{ fromJSON(github.event_name == 'pull_request' && '["chromium", "firefox", "webkit"]' || '["chromium"]') }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -140,7 +143,7 @@ jobs:
                   path: static
             # An older version, deployed again by hand, does not have it.
             - if: hashFiles('tools/sharing/try.cjs') != ''
-              run: npm ci && npx playwright install --with-deps --only-shell ${{ matrix.browser }}
+              run: npm ci && npx playwright install ${{ matrix.browser != 'chromium' && '--with-deps' || '' }} --only-shell ${{ matrix.browser }}
               working-directory: tools/examples
             - if: hashFiles('tools/sharing/try.cjs') != ''
               run: node tools/sharing/try.cjs static ${{ matrix.browser }}
