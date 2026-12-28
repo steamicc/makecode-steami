@@ -5,6 +5,8 @@ namespace jacdac.explorer {
         no: string;
         yes: string;
         decimals = 0;
+        /** For the small screen of the first boards, where the dial covers a long title. */
+        shortName: string;
         /** What the buttons A and B do. */
         actionA: string;
         actionB: string;
@@ -117,6 +119,15 @@ namespace jacdac.explorer {
         actuator(VIBRATION_MOTOR, 'Vibreur', 'vibrer', ''),
         actuator(BUZZER, 'Buzzer', 'note', ''),
     ];
+
+    kindOf(0x1421bac7).shortName = 'Temp.';
+    kindOf(ACCELEROMETER).shortName = 'Accél.';
+    kindOf(0x1f274746).shortName = 'Potent.';
+
+    /** The place of the pages of this kind: the same at each start. */
+    export function orderOf(kind: Kind): number {
+        return kinds.indexOf(kind);
+    }
 
     export function kindOf(service: number): Kind {
         return kinds.find(kind => kind.service === service);

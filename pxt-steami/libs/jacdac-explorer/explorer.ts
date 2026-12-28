@@ -72,6 +72,8 @@ namespace jacdac.explorer {
     let current = 0;
     let inMenu = false;
     let quietUntil = 0;
+    /** A page was chosen, by a button or by a change: it stays when another module arrives. */
+    let touched = false;
     let notes = 0;
     let drawn = '';
     let noteToPlay = 0;
@@ -103,7 +105,7 @@ namespace jacdac.explorer {
                     kind,
                     isButton ? NOTES[notes++ % NOTES.length] : 0,
                 );
-                list.push(shown);
+                insert(shown);
                 if (kind.service === LED)
                     shown.send(jacdac.CMD_GET_REG | 0x182);
             }
@@ -111,6 +113,26 @@ namespace jacdac.explorer {
             if (kind.isSensor && shown.announces++ % ANNOUNCES === 0)
                 shown.set(jacdac.SystemReg.StreamingSamples, 'u8', 255);
         }
+    }
+
+    /** In the order of the kinds, whatever the order in which the modules arrive. */
+    function insert(shown: Shown) {
+        const front = list[current];
+        let place = 0;
+        while (place < list.length && !isBefore(shown, list[place])) place++;
+        list.insertAt(place, shown);
+        if (front && touched) current = list.indexOf(front);
+    }
+
+    function isBefore(a: Shown, b: Shown): boolean {
+        if (a.kind !== b.kind) return orderOf(a.kind) < orderOf(b.kind);
+        if (a.device !== b.device) return a.device.deviceId < b.device.deviceId;
+        return a.index < b.index;
+    }
+
+    function nameOf(shown: Shown): string {
+        const small = screen.info(ScreenInfo.Width) < 240;
+        return (small && shown.kind.shortName) || shown.kind.name;
     }
 
     function gone(device: jacdac.Device) {
@@ -169,6 +191,7 @@ namespace jacdac.explorer {
         const now = control.millis();
         if (inMenu || (now < quietUntil && list[current] !== shown)) return;
         current = Math.max(0, list.indexOf(shown));
+        touched = true;
         quietUntil = now + QUIET_MS;
     }
 
@@ -182,6 +205,7 @@ namespace jacdac.explorer {
     function move(by: number) {
         if (!list.length) return;
         current = (current + by + list.length) % list.length;
+        touched = true;
         quietUntil = control.millis() + QUIET_MS;
     }
 
@@ -194,6 +218,7 @@ namespace jacdac.explorer {
         const shown = list[current];
         if (!shown || shown.kind.isSensor) return;
         // The page stays while the pupil drives the module.
+        touched = true;
         quietUntil = control.millis() + QUIET_MS;
         if (on) shown.step++;
         switch (shown.kind.service) {
@@ -269,7 +294,7 @@ namespace jacdac.explorer {
             screen.subtitle('un module');
         } else if (inMenu) {
             screen.menu(
-                list.map(s => `${s.kind.name} ${s.text()}`),
+                list.map(s => `${nameOf(s)} ${s.text()}`),
                 current,
                 YELLOW,
             );
@@ -281,7 +306,7 @@ namespace jacdac.explorer {
     function page(shown: Shown) {
         const kind = shown.kind;
         const place = `${current + 1}/${list.length}`;
-        screen.title(kind.name, YELLOW);
+        screen.title(nameOf(shown), YELLOW);
         if (kind.isSensor && !kind.yes && shown.value !== undefined) {
             let onDial = Math.constrain(shown.value, kind.min, kind.max);
             // A knob turns without end.
