@@ -7,6 +7,24 @@ enum DistanceUnit {
     Meters
 }
 
+enum Measure {
+    //% block="temperature (°C)"
+    Temperature,
+    //% block="humidity (\\%)"
+    Humidity,
+    //% block="distance (mm)"
+    Distance,
+    //% block="light (V1a and V1b)"
+    Light
+}
+
+enum Crossing {
+    //% block="goes above"
+    Above,
+    //% block="goes below"
+    Below
+}
+
 enum BoardAxis {
     //% block="x"
     X,
@@ -150,7 +168,7 @@ enum SensorDetail {
  * Measure with the sensors of the board. A block starts its sensor by itself the first time.
  */
 //% weight=96 color=#2f7d32 icon="\uf2c9" block="Sensors"
-//% groups='["Climate", "Distance", "Movement", "Compass", "Sound", "Battery", "Light, color and gesture (V1a and V1b)", "Microphone in detail", "Check the sensors"]'
+//% groups='["React to a limit", "Climate", "Distance", "Movement", "Compass", "Sound", "Battery", "Light, color and gesture (V1a and V1b)", "Microphone in detail", "Check the sensors"]'
 namespace sensors {
     // The numbers of Op in sensors.cpp.
     const enum Op {
@@ -176,6 +194,47 @@ namespace sensors {
         SoundFrequency = 19,
         SoundReady = 20,
         SoundWindow = 21
+    }
+
+    // One measurement for the event below, or NaN when there is none.
+    function measure(what: Measure): number {
+        if (what === Measure.Temperature) return temperature();
+        if (what === Measure.Humidity) return humidity();
+        // A V1c board has no light sensor: its light, always 0, is not a measurement.
+        if (what === Measure.Light) return isReady(BoardSensor.Light) ? light() : NaN;
+        const mm = distance(DistanceUnit.Millimeters);
+        if (mm >= 0) return mm;
+        // Nothing in front of the sensor is further than any limit.
+        return isReady(BoardSensor.Distance) ? 100000 : NaN;
+    }
+
+    /**
+     * Run code when a measurement goes over a limit, or at the start when it is already over it.
+     * The code runs once, and again only after the measurement came back a little behind the limit.
+     * @param what what to measure
+     * @param side above or below the limit
+     * @param limit the limit, in the unit of the measurement, eg: 25
+     */
+    //% blockId=sensors_on_crossing block="when $what $side $limit"
+    //% limit.defl=25
+    //% help=sensors group="React to a limit" weight=100
+    export function onCrossing(what: Measure, side: Crossing, limit: number, handler: () => void): void {
+        // How far the measurement must come back: more than the small changes of a sensor at rest.
+        const margin = what === Measure.Temperature ? 0.2 : what === Measure.Humidity ? 1 : what === Measure.Distance ? 10 : 2;
+        let over = false;
+        control.runInParallel(() => {
+            while (true) {
+                const value = measure(what);
+                const beyond = side === Crossing.Above ? value - limit : limit - value;
+                if (!over && beyond > 0) {
+                    over = true;
+                    handler();
+                } else if (over && beyond < -margin) {
+                    over = false;
+                }
+                pause(100);
+            }
+        });
     }
 
     /**

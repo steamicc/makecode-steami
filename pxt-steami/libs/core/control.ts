@@ -15,7 +15,7 @@ namespace control {
      * Deprecated, use ``control.runInParallel`` instead.
      */
     //% deprecated=1 hidden=1 help=control/run-in-background blockAllowMultiple=1 afterOnStart=true
-    //% blockId="control_run_in_background" block="run in background" blockGap=8 weight=0
+    //% blockId="control_run_in_background" block="run in background" blockGap=8 blockHidden=1 weight=0
     export function runInBackground(a: () => void) {
         control.inBackground(a);
     }
@@ -68,7 +68,7 @@ namespace control {
      * @param code an error number to display. eg: 5
      */
     //% help=control/panic weight=29
-    //% blockId="control_panic" block="panic %code"
+    //% blockId="control_panic" block="panic %code" blockHidden=1
     //% code.label="code"
     //% shim=pxtrt::panic
     export function panic(code: number) {}
@@ -77,7 +77,7 @@ namespace control {
      * Display an error code and stop the program when the assertion is `false`.
      */
     //% help=control/assert weight=30
-    //% blockId="control_assert" block="assert %cond|with value %code"
+    //% blockId="control_assert" block="assert %cond|with value %code" blockHidden=1
     //% cond.label="condition" code.label="code"
     export function assert(cond: boolean, code: number) {
         if (!cond) {
