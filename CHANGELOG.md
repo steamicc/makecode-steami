@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.30.2](https://github.com/steamicc/makecode-steami/compare/v1.30.1...v1.30.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: read the French texts of the site in the documentation pages too ([#138](https://github.com/steamicc/makecode-steami/issues/138)) ([bdb53b7](https://github.com/steamicc/makecode-steami/commit/bdb53b7603017d431948c9e8edaac8d117565ace)), closes [#139](https://github.com/steamicc/makecode-steami/issues/139) [#137](https://github.com/steamicc/makecode-steami/issues/137)
+
 ## [1.30.1](https://github.com/steamicc/makecode-steami/compare/v1.30.0...v1.30.1) (2026-12-28)
 
 
