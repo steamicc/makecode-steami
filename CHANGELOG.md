@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.29.4](https://github.com/steamicc/makecode-steami/compare/v1.29.3...v1.29.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: correct the wrong french texts of the editor and add missing ones ([#124](https://github.com/steamicc/makecode-steami/issues/124)) ([9b034ab](https://github.com/steamicc/makecode-steami/commit/9b034ab6d5cf56caa8feeba40cdd9bd69bb7a56e))
+
 ## [1.29.3](https://github.com/steamicc/makecode-steami/compare/v1.29.2...v1.29.3) (2026-12-28)
 
 
