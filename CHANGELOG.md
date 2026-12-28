@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.30.3](https://github.com/steamicc/makecode-steami/compare/v1.30.2...v1.30.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* :globe_with_meridians: translate the documentation into French ([#142](https://github.com/steamicc/makecode-steami/issues/142)) ([88437a1](https://github.com/steamicc/makecode-steami/commit/88437a15cfaf3915f8ff0e50258ecd53c8d5e595)), closes [#141](https://github.com/steamicc/makecode-steami/issues/141)
+
 ## [1.30.2](https://github.com/steamicc/makecode-steami/compare/v1.30.1...v1.30.2) (2026-12-28)
 
 

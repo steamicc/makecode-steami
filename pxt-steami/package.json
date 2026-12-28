@@ -1,6 +1,6 @@
 {
     "name": "pxt-steami",
-    "version": "1.30.2",
+    "version": "1.30.3",
     "description": "MakeCode editor for STeaMi programming board",
     "public": true,
     "keywords": [
