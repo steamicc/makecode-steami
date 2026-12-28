@@ -1,27 +1,32 @@
-<!-- Replaces the file of pxt-core, whose contacts and links on privacy and terms of use are those of Microsoft. -->
-<footer class="ui vertical footer segment hideprint docs @tocclass@" aria-hidden="false">
-    <div class="ui center aligned container">
-        <div class="ui horizontal link list">
-            <a class="item" href="mailto:contact@steami.cc" title="Write to STeaMi" aria-label="Write to STeaMi" rel="noopener">
-                <i class="huge icon mail" aria-hidden="true" role="presentation"></i>
-            </a>
-        </div>
-        <div class="ui section divider"></div>
-        <div class="ui container horizontal small divided link list">
-            <a id="langpicker" tabindex="0" class="ui item" rel="noopener">
-                <i class="icon xicon globe" aria-hidden="true" role="presentation"></i>Language
-            </a>
-            <a class="item" href="https://makecode.steami.cc/sharing-and-data.html" hreflang="en" target="_blank" rel="noopener">Privacy</a>
-            <a class="item" href="https://makecode.steami.cc/partage-et-donnees.html" hreflang="fr" lang="fr" target="_blank" rel="noopener">Confidentialité</a>
-            <a class="item" href="https://makecode.com/trademarks" target="_blank" rel="noopener">Trademarks</a>
-            <span class="item">© 2022 Microsoft</span>
-        </div>
-        <div class="ui container horizontal small link list poweredBy">
-            <span class="item">Powered by</span>
-            <a class="middle aligned" href="https://makecode.com/" title="Microsoft MakeCode"
-                target="_blank" rel="noopener">
-                <img width="100" src="/static/logo/Microsoft-logo_rgb_c-gray.png" alt="Microsoft">
-            </a>
-        </div>
+<!-- Replaces the file of pxt-core, whose contacts and links are those of Microsoft. As the footer of https://wiki.steami.cc. -->
+<footer id="steami-footer" class="ui vertical footer segment hideprint docs" lang="fr">
+  <style>
+    #steami-footer.ui.footer { background: #303846 !important; color: #ebedf0; margin: 0; padding: 0.75rem 1rem; width: 100%; min-height: 0; font-size: 0.8rem; line-height: 1.5; text-align: center; }
+    #steami-footer a, #steami-footer a:hover { color: #fff; text-decoration: underline; cursor: pointer; }
+    #steami-footer .contenu { max-width: 56rem; margin: 0 auto; }
+    #steami-footer p { margin: 0.4rem 0; }
+    #steami-footer .financeurs { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 0.5rem 1.25rem; margin: 0.5rem 0; padding: 0.4rem 1rem; background: #fff; border-radius: 6px; }
+    #steami-footer .financeurs img { height: 32px; width: auto; display: block; }
+    #steami-footer .liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin: 0.6rem 0; padding: 0; list-style: none; font-size: 0.9rem; }
+    #steami-footer .liens li { margin: 0; padding: 0; }
+    #steami-footer .liens li::before { content: none; }
+    #steami-footer p { color: inherit; font-size: inherit; line-height: inherit; }
+  </style>
+  <div class="contenu">
+    <p>Le développement de ce projet a été financé dans le cadre du projet I-NOVMICRO #2. Opération soutenue par l'État dans le cadre de l'AMI Compétences et Métiers d'Avenir du Programme France 2030, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud.</p>
+    <div class="financeurs">
+      <a href="https://www.gouvernement.fr/france-2030" target="_blank" rel="noopener"><img src="/docs/static/financeurs/france-2030.png" alt="France 2030"></a>
+      <a href="https://www.banquedesterritoires.fr" target="_blank" rel="noopener"><img src="/docs/static/financeurs/banque-des-territoires.png" alt="Banque des Territoires – Caisse des Dépôts"></a>
+      <a href="https://www.maregionsud.fr" target="_blank" rel="noopener"><img src="/docs/static/financeurs/region-sud.png" alt="Région Sud"></a>
+      <a href="https://campus-industriefutur-sud.com" target="_blank" rel="noopener"><img src="/docs/static/financeurs/campus-excellence-industrie-du-futur.png" alt="Campus d'excellence Industrie du Futur Sud"></a>
     </div>
+    <ul class="liens">
+      <li><a href="https://wiki.steami.cc/" target="_blank" rel="noopener">Wiki STeaMi</a></li>
+      <li><a href="mailto:contact@steami.cc">Contact</a></li>
+      <li><a href="https://makecode.steami.cc/partage-et-donnees.html" target="_blank" rel="noopener">Partage et données</a></li>
+      <li lang="en"><a href="https://makecode.steami.cc/sharing-and-data.html" hreflang="en" target="_blank" rel="noopener">Sharing and data</a></li>
+      <li lang="en"><a id="langpicker" tabindex="0" role="button">Language</a></li>
+    </ul>
+    <p>MakeCode pour la STeaMi – Construit avec <a href="https://makecode.com/" target="_blank" rel="noopener">Microsoft MakeCode</a> © Microsoft (<a href="https://makecode.com/trademarks" target="_blank" rel="noopener">marques</a>)</p>
+  </div>
 </footer>
