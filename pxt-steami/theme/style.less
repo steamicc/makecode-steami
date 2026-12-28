@@ -59,6 +59,23 @@
   &:extend(.ui.blue.button all);
 }
 
+/* The line of links of the home page, under the footer that editor/home-footer.ts adds */
+#root .projectsdialog #steami-footer {
+  flex-shrink: 0;
+  border: none;
+  margin-top: auto;
+}
+
+#root .projectsdialog #steami-footer + .homefooter {
+  margin-top: 0 !important;
+  background: #303846;
+
+  .item,
+  .item .icon {
+    color: #fff !important;
+  }
+}
+
 /* The colours come from theme/color-themes: only its variables are used below,
    so that the light, dark and high contrast themes all stay readable. */
 

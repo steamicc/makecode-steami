@@ -3,6 +3,7 @@
 /// <reference path="../node_modules/pxt-core/built/pxtlib.d.ts" />
 /// <reference path="../node_modules/pxt-core/localtypings/pxteditor.d.ts" />
 
+import { completeHomeFooter } from './home-footer';
 import { openShortLinks, sharedProjectImporter } from './open-link';
 import { alwaysAsk, shareProjects } from './share';
 import { completeShareDialog, informationPage } from './share-dialog';
@@ -122,6 +123,7 @@ pxt.editor.initExtensionsAsync = function (
 
     chooseTour();
     choosePrivacyPage();
+    void completeHomeFooter();
     allowMessageSimulators();
     const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]).then(() => initSharing(opts.projectView));
 
