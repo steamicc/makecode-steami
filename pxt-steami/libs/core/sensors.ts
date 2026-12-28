@@ -10,7 +10,7 @@ enum DistanceUnit {
 enum Measure {
     //% block="temperature (°C)"
     Temperature,
-    //% block="humidity (\\%)"
+    //% block="humidity (%)"
     Humidity,
     //% block="distance (mm)"
     Distance,
@@ -83,7 +83,7 @@ enum BoardMove {
 }
 
 enum BatteryValue {
-    //% block="charge (\\%)"
+    //% block="charge (%)"
     Charge,
     //% block="voltage (V)"
     Voltage,
@@ -95,7 +95,7 @@ enum BatteryValue {
     FullCapacity,
     //% block="time left (min)"
     MinutesLeft,
-    //% block="health (\\%)"
+    //% block="health (%)"
     Health,
     //% block="temperature (°C)"
     Temperature

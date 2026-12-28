@@ -6,6 +6,7 @@
 
 ``||loops:every||`` starts its code again at each interval, even when the code itself takes some time.
 The rest of the program goes on.
+Like ``||loops:forever||``, it begins when ``||loops:on start||`` is finished.
 
 ```blocks
 let seconds = 0

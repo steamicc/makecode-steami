@@ -84,7 +84,7 @@ Buffer createBuffer(int size) {
  * ``onPulsed`` handler.
  */
 //% help=pins/pulse-duration blockGap=8
-//% blockId=pins_pulse_duration block="pulse duration (µs)"
+//% blockId=pins_pulse_duration block="pulse duration (µs)" blockHidden=1
 //% weight=19
 int pulseDuration() {
     return pxt::lastEvent.timestamp;
