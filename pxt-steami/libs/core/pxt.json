@@ -75,7 +75,7 @@
 
     "dependencies": {},
     "codal": {
-        "libraries": ["steamicc/arduino-steami-lib#v0.105.2"]
+        "libraries": ["steamicc/arduino-steami-lib#v0.105.4"]
     },
     "testFiles": [],
 
