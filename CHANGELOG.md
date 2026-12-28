@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.27.0](https://github.com/steamicc/makecode-steami/compare/v1.26.2...v1.27.0) (2026-12-28)
+
+
+### Features
+
+* :lipstick: give the projects icons in the style of STeaMi ([#108](https://github.com/steamicc/makecode-steami/issues/108)) ([4bb9adf](https://github.com/steamicc/makecode-steami/commit/4bb9adf8a183902ab35096af9dea066600b3f555))
+
 ## [1.26.2](https://github.com/steamicc/makecode-steami/compare/v1.26.1...v1.26.2) (2026-12-28)
 
 
