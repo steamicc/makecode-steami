@@ -3,7 +3,11 @@
 /// <reference path="../node_modules/pxt-core/built/pxtlib.d.ts" />
 /// <reference path="../node_modules/pxt-core/localtypings/pxteditor.d.ts" />
 
-import { shareWithoutServer } from './share';
+import { openShortLinks, sharedProjectImporter } from './open-link';
+import { alwaysAsk, shareProjects } from './share';
+import { completeShareDialog } from './share-dialog';
+import { format } from './share-format';
+import { sharing } from './share-package';
 import * as usb from './usb';
 
 /**
@@ -73,6 +77,21 @@ async function loadEditorTexts() {
     }
 }
 
+/**
+ * Projects are shared by a short link when the setting (sharing.json) opens it, else by a link that holds them.
+ */
+function initSharing(view: any) {
+    const { setting, createClient, createSharing } = sharing();
+    // Not in the pages that show a project alone.
+    if (!setting || pxt.shell.isSandboxMode() || pxt.shell.isReadOnly()) return shareProjects(null);
+    const client = createClient(setting.adresse);
+    const projects = createSharing(client, format);
+    shareProjects(projects);
+    alwaysAsk(view);
+    completeShareDialog(view, projects);
+    return openShortLinks(view, client);
+}
+
 pxt.editor.initExtensionsAsync = function (
     opts: pxt.editor.ExtensionOptions,
 ): Promise<pxt.editor.ExtensionResult> {
@@ -92,11 +111,10 @@ pxt.editor.initExtensionsAsync = function (
 
     chooseTour();
     allowMessageSimulators();
-    shareWithoutServer();
-    const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]);
+    const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]).then(() => initSharing(opts.projectView));
 
     const res: pxt.editor.ExtensionResult = {
-        hexFileImporters: [],
+        hexFileImporters: [sharedProjectImporter],
     };
 
     pxt.usb.setFilters([

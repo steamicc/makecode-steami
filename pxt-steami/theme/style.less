@@ -298,12 +298,72 @@ body.pxt-theme-root .ui.segment.getting-started-segment.hero {
   .project-icon(py);
 }
 
-/* The link of a shared project holds the project: too long for these sites or for a QR code, and it has no code to embed.
-   It does not hold the picture either. */
+/* The link of a shared project is not for these sites, has no code to embed, and does not hold the picture. The long link,
+   which holds the project, does not fit in a QR code. */
 .project-share-thumbnail,
 .project-share-social > :not(.device-share),
-.common-button.project-qrcode {
+.project-share-info:not(.steami-short-link) .project-qrcode,
+.steami-deleted-link .project-share-title,
+.steami-deleted-link .project-share-data {
   display: none !important;
+}
+
+/* What editor/share-dialog.ts adds to the dialog, and the dialog of editor/open-link.ts */
+.steami-sharing {
+  margin-top: 1rem;
+
+  h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  ul {
+    max-height: 12rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  li span {
+    flex: 1 1 12rem;
+  }
+
+  .steami-sharing-message {
+    overflow-wrap: anywhere;
+    font-weight: bold;
+  }
+
+  /* Not hidden: a screen reader would not say what comes in it. */
+  .steami-sharing-message:empty {
+    margin: 0;
+  }
+}
+
+.steami-opening {
+  max-width: 30rem;
+  padding: 1.5rem;
+  border: 1px solid var(--pxt-neutral-stencil1);
+  border-radius: 0.5rem;
+  color: var(--pxt-neutral-foreground1);
+  background: var(--pxt-neutral-background1);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
 }
 
 /* Scrollbars */
