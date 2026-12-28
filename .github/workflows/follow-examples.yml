@@ -1,0 +1,124 @@
+name: Follow the examples
+
+# The examples of the home page come from the release of
+# steamicc/micropython-steami-sample that tools/examples/examples.json pins. Once
+# a day and on demand, this workflow takes the latest release, never an older one,
+# and the titles and wiki links of today. When something changes, it opens a pull
+# request on a branch named after the content, unless that branch already had one,
+# open or closed. Its older pull requests still open are closed as superseded.
+#
+# The job "Run the examples" of deploy.yml then tries every example in the
+# simulator: a red one is to be corrected in translate.py, or named in "skip".
+#
+# The release and the catalogue are data only: the version is checked against a
+# strict format, and the token that can write is created after they are read.
+#
+# Requires the secrets RELEASE_APP_ID and RELEASE_APP_SECRET: with this token, the
+# checks run on the pull request without a manual approval. It is merged by hand.
+
+on:
+    schedule:
+        # After the MicroPython editor, which publishes the catalogue
+        - cron: '41 8 * * *'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# Two runs at once would push the same branch.
+concurrency:
+    group: follow-examples
+    cancel-in-progress: false
+
+jobs:
+    follow:
+        name: Examples changed?
+        if: github.repository == 'steamicc/makecode-steami'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            # The pull request is made against main, whatever branch a manual run is on.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: main
+                  persist-credentials: false
+
+            - name: Take the latest release and the titles of today
+              id: follow
+              run: |
+                  set -euo pipefail
+                  pinned=$(jq -r .version tools/examples/examples.json)
+                  python3 tools/examples/build.py --follow
+                  version=$(jq -r .version tools/examples/examples.json)
+                  if [ "$(printf '%s\n' "$pinned" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+                      echo "::error::The latest release, $version, is older than the pinned one, $pinned."
+                      exit 1
+                  fi
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+                  if git diff --quiet; then
+                      echo "The examples are up to date ($version)."
+                      echo "changed=false" >> "$GITHUB_OUTPUT"
+                  else
+                      git diff --stat
+                      echo "changed=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Generate token
+              id: app
+              if: steps.follow.outputs.changed == 'true'
+              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              with:
+                  client-id: ${{ secrets.RELEASE_APP_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_SECRET }}
+                  owner: steamicc
+                  repositories: makecode-steami
+                  permission-contents: write
+                  permission-pull-requests: write
+
+            - name: Open a pull request
+              if: steps.follow.outputs.changed == 'true'
+              env:
+                  GH_TOKEN: ${{ steps.app.outputs.token }}
+                  APP_SLUG: ${{ steps.app.outputs.app-slug }}
+                  VERSION: ${{ steps.follow.outputs.version }}
+              run: |
+                  set -euo pipefail
+                  files=(tools/examples/examples.json pxt-steami/targetconfig.json)
+                  prefix=chores/0-follow-examples-
+                  branch=$prefix$(cat "${files[@]}" | sha256sum | cut -c1-12)
+                  title="fix: :bug: follow the examples of micropython-steami-sample $VERSION"
+                  gh auth setup-git
+                  # A fork may have a branch of the same name: its pull requests do not count.
+                  known=$(gh pr list --state all --limit 200 --head "$branch" --json isCrossRepository \
+                      --jq 'map(select(.isCrossRepository | not)) | length')
+                  if [ "$known" -gt 0 ]; then
+                      echo "Branch $branch already had a pull request: nothing to open."
+                      exit 0
+                  fi
+                  # The branch may have been pushed by a run that then failed.
+                  if ! git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+                      id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
+                      git config user.name "${APP_SLUG}[bot]"
+                      git config user.email "${id}+${APP_SLUG}[bot]@users.noreply.github.com"
+                      git switch -c "$branch"
+                      git add "${files[@]}"
+                      git commit -m "$title"
+                      git push origin "$branch"
+                  fi
+                  cat > "$RUNNER_TEMP/body.md" <<MD
+                  Pins the examples of [micropython-steami-sample ${VERSION}](https://github.com/steamicc/micropython-steami-sample/releases/tag/${VERSION}), with the titles and wiki links of today.
+
+                  To look at before merging: the job "Run the examples and take their pictures", and the descriptions of the new examples.
+                  MD
+                  url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md")
+                  echo "Opened $url"
+                  # The older pull requests of this workflow, opened by the App from this repository.
+                  gh pr list --state open --limit 200 --json number,headRefName,isCrossRepository,author |
+                      jq -r --arg author "app/$APP_SLUG" --arg prefix "$prefix" --argjson new "${url##*/}" '.[]
+                          | select(.headRefName | startswith($prefix))
+                          | select((.isCrossRepository | not) and .author.login == $author and .number != $new)
+                          | .number' |
+                      while read -r old; do
+                          gh pr close "$old" --delete-branch --comment "Superseded by #${url##*/}." ||
+                              echo "::warning::Pull request #$old could not be closed: close it by hand."
+                      done
