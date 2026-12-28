@@ -5,7 +5,7 @@
 
 import { openShortLinks, sharedProjectImporter } from './open-link';
 import { alwaysAsk, shareProjects } from './share';
-import { completeShareDialog } from './share-dialog';
+import { completeShareDialog, informationPage } from './share-dialog';
 import { format } from './share-format';
 import { sharing } from './share-package';
 import * as usb from './usb';
@@ -110,6 +110,8 @@ pxt.editor.initExtensionsAsync = function (
         };
 
     chooseTour();
+    // The link « Privacy »: pxtarget.json has one address for all the languages.
+    pxt.appTarget.appTheme.privacyUrl = new URL(informationPage(), pxt.appTarget.appTheme.homeUrl).href;
     allowMessageSimulators();
     const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]).then(() => initSharing(opts.projectView));
 

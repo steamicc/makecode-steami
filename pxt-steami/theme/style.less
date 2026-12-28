@@ -37,6 +37,12 @@
     Add your custom CSS here
 *******************************/
 
+/* The site has no terms of use (pxtarget.json): under an embedded project, pxt still writes the
+   link, without an address. */
+.sandboxfooter a.item:not([href]) {
+  display: none;
+}
+
 .ui.button.download-button {
   &:extend(.ui.secondary.button all);
 }
