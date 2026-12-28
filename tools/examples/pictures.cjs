@@ -81,9 +81,19 @@ async function fit({ data, width, height, margin }) {
 // drawings/x is in this folder; the others are in the wiki.
 async function drawing(name) {
     if (name.startsWith('drawings/')) return fs.readFileSync(path.join(__dirname, `${name}.webp`));
-    const answer = await fetch(`${WIKI}/${name}-banniere.webp`);
-    if (!answer.ok) throw new Error(`${name}: no such drawing in the wiki (${answer.status})`);
-    return Buffer.from(await answer.arrayBuffer());
+    // The server fails now and then: try again, unless it says that the drawing does not exist.
+    for (let attempt = 1; ; attempt++) {
+        let problem;
+        try {
+            const answer = await fetch(`${WIKI}/${name}-banniere.webp`);
+            if (answer.ok) return Buffer.from(await answer.arrayBuffer());
+            problem = answer.status;
+        } catch (error) {
+            problem = error.message;
+        }
+        if (problem === 404 || attempt === 5) throw new Error(`${name}: cannot get this drawing of the wiki (${problem})`);
+        await new Promise(done => setTimeout(done, 1000 * 2 ** attempt));
+    }
 }
 
 async function drawings(browser) {

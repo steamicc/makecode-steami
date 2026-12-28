@@ -18,10 +18,10 @@ enum EventFlags {
 namespace control {
 
 /**
- * Gets the number of milliseconds elapsed since power on.
+ * The time since the start of the board, in milliseconds.
  */
-//% help=control/millis weight=50
-//% blockId=control_running_time block="millis (ms)"
+//% help=loops weight=18
+//% blockId=control_running_time block="time since the start (ms)" blockNamespace="loops"
 int millis() {
     return system_timer_current_time();
 }
@@ -38,7 +38,7 @@ int micros() {
  * Schedules code that run in the background.
  */
 //% help=control/in-background blockAllowMultiple=1 afterOnStart=true
-//% blockId="control_in_background" block="run in background" blockGap=8
+//% blockId="control_in_background" block="run in background" blockGap=8 blockHidden=1
 void inBackground(Action a) {
     runInParallel(a);
 }
@@ -46,9 +46,8 @@ void inBackground(Action a) {
 /**
  * Registers an event handler.
  */
-//% weight=20 blockGap=8 blockId="control_on_event" block="on event|from
-//% src=control_event_source_id|with value %value=control_event_value_id" % help=control/on-event %
-//% blockExternalInputs=1
+//% weight=20 blockGap=8 blockId="control_on_event" block="on event|from %src|with value %value"
+//% help=control/on-event blockExternalInputs=1 blockHidden=1
 void onEvent(int src, int value, Action handler, int flags = 0) {
     if (!flags)
         flags = ::EventFlags::QueueIfBusy;
@@ -67,7 +66,7 @@ void internalOnEvent(int src, int value, Action handler, int flags = 16) {
  * Reset the device.
  */
 //% weight=30 async help=control/reset blockGap=8
-//% blockId="control_reset" block="reset"
+//% blockId="control_reset" block="reset" blockHidden=1
 void reset() {
     target_reset();
 }
@@ -77,7 +76,7 @@ void reset() {
  * @param micros number of micro-seconds to wait. eg: 4
  */
 //% help=control/wait-micros weight=29 async
-//% blockId="control_wait_us" block="wait (µs)%micros"
+//% blockId="control_wait_us" block="wait (µs)%micros" blockHidden=1
 //% micros.label="microseconds"
 void waitMicros(int micros) {
     sleep_us(micros);
@@ -87,7 +86,7 @@ void waitMicros(int micros) {
  * Blocks the calling thread until the specified event is raised.
  */
 //% help=control/wait-for-event async
-//% blockId=control_wait_for_event block="wait for event|from %src|with value %value"
+//% blockId=control_wait_for_event block="wait for event|from %src|with value %value" blockHidden=1
 //% src.label="source" value.label="value"
 void waitForEvent(int src, int value) {
     pxt::waitForEvent(src, value);
@@ -100,7 +99,7 @@ void waitForEvent(int src, int value) {
  */
 //% weight=21 blockGap=12 blockId="control_raise_event"
 //% help=control/raise-event
-//% block="raise event|from %src|with value %value" blockExternalInputs=1
+//% block="raise event|from %src|with value %value" blockExternalInputs=1 blockHidden=1
 void raiseEvent(int src, int value) {
     Event evt(src, value);
 }
@@ -108,7 +107,7 @@ void raiseEvent(int src, int value) {
 /**
  * Gets the value of the last event executed on the bus
  */
-//% blockId=control_event_value" block="event value"
+//% blockId=control_event_value block="event value" blockHidden=1
 //% help=control/event-value
 //% weight=18
 int eventValue() {
@@ -118,7 +117,7 @@ int eventValue() {
 /**
  * Gets the timestamp of the last event executed on the bus
  */
-//% blockId=control_event_timestamp" block="event timestamp"
+//% blockId=control_event_timestamp block="event timestamp" blockHidden=1
 //% help=control/event-timestamp
 //% weight=19 blockGap=8
 int eventTimestamp() {
@@ -128,7 +127,7 @@ int eventTimestamp() {
 /**
  * Determine the version of system software currently running.
  */
-//% blockId="control_device_dal_version" block="device dal version"
+//% blockId="control_device_dal_version" block="device dal version" blockHidden=1
 //% help=control/device-dal-version
 String deviceDalVersion() {
     return mkString(device.getVersion());
@@ -145,7 +144,7 @@ int allocateNotifyEvent() {
 /**
  * Derive a unique, consistent serial number of this device from internal data.
  */
-//% blockId="control_device_serial_number" block="device serial number" weight=9
+//% blockId="control_device_serial_number" block="device serial number" blockHidden=1 weight=9
 //% help=control/device-serial-number
 int deviceSerialNumber() {
     uint64_t serial_num = pxt::getLongSerialNumber();
@@ -155,7 +154,7 @@ int deviceSerialNumber() {
 /**
  * Derive a unique, consistent 64-bit serial number of this device from internal data.
  */
-//% blockId="control_device_long_serial_number" block="device long serial number" weight=9
+//% blockId="control_device_long_serial_number" block="device long serial number" blockHidden=1 weight=9
 //% help=control/device-long-serial-number
 Buffer deviceLongSerialNumber() {
     uint64_t serial_num = pxt::getLongSerialNumber();

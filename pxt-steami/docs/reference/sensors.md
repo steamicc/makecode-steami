@@ -29,6 +29,22 @@ forever(function () {
 })
 ```
 
+## React to a limit
+
+The code runs when the measurement goes over the limit, and also at the start when it is already over it.
+It runs once: the measurement must come back a little behind the limit before it runs again.
+
+```blocks
+sensors.onCrossing(Measure.Temperature, Crossing.Above, 30, function () {
+    leds.setLedRGB(AllColors.Red)
+})
+sensors.onCrossing(Measure.Temperature, Crossing.Below, 28, function () {
+    leds.setLedRGBOff()
+})
+```
+
+When the distance sensor sees nothing, the distance is above every limit.
+
 ## React to a movement
 
 ```blocks

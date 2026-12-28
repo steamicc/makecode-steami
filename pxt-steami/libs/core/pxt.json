@@ -50,6 +50,7 @@
         "loops.cpp",
         "pause.ts",
         "forever.ts",
+        "loops.ts",
         "usb.cpp",
         "leds.cpp",
         "buttons.cpp",
