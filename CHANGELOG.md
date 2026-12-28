@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.24.0](https://github.com/steamicc/makecode-steami/compare/v1.23.0...v1.24.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: translate the last programs of the wiki, with the blocks they need ([#87](https://github.com/steamicc/makecode-steami/issues/87)) ([b59dec2](https://github.com/steamicc/makecode-steami/commit/b59dec28175f0d1bb9184f6e527f91578b2e4e2c))
+
 # [1.23.0](https://github.com/steamicc/makecode-steami/compare/v1.22.0...v1.23.0) (2026-12-28)
 
 
