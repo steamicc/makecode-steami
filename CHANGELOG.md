@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.29.3](https://github.com/steamicc/makecode-steami/compare/v1.29.2...v1.29.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* :bug: repair the dead links of the help menu and of the documentation ([#128](https://github.com/steamicc/makecode-steami/issues/128)) ([f152b59](https://github.com/steamicc/makecode-steami/commit/f152b59c0e77f970a922f54e3de446424c0a0766))
+
 ## [1.29.2](https://github.com/steamicc/makecode-steami/compare/v1.29.1...v1.29.2) (2026-12-28)
 
 
