@@ -100,6 +100,10 @@ package : staticpkg
 	mkdir -p static/locales && cp -r pxt-steami/_locales/. static/locales/
 	@# For the wiki: makes the .hex file of a program.
 	cp pxt-steami/compile.html static/compile.html
+	@# The pages without the editor read the texts of the site too. pxt writes embed.js again at each package,
+	@# without a semicolon at the end.
+	echo ';' >> static/embed.js
+	cat pxt-steami/embed-texts.js >> static/embed.js
 	node tools/sharing/pages.mjs static
 	@# This page only works with the cloud of MakeCode, and gives the terms of Microsoft.
 	rm -f static/codeembed.html
