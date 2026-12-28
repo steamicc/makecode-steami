@@ -242,9 +242,8 @@
         "homeUrl": "https://makecode.steami.cc/",
         "embedUrl": "https://makecode.steami.cc/",
         "shareUrl": "https://makecode.steami.cc/",
-        "privacyUrl": "https://makecode.com/privacy",
-        "termsOfUseUrl": "https://makecode.com/termsofuse",
-        "githubUrl": "https://github.com/Microsoft/pxt-microbit",
+        "privacyUrl": "https://makecode.steami.cc/sharing-and-data.html",
+        "githubUrl": "https://github.com/steamicc/makecode-steami",
         "boardName": "STeaMi",
         "boardNickname": "STeaMi",
         "driveDisplayName": "STeaMi",
@@ -291,10 +290,7 @@
         "monacoToolbox": true,
         "hasAudio": true,
         "socialOptions": {
-            "orgTwitterHandle": "MSMakeCode",
-            "hashtags": "MakeCode",
-            "discourse": "https://forum.makecode.com/",
-            "discourseCategory": "micro:bit"
+            "hashtags": "STeaMi,MakeCode"
         },
         "blocklyOptions": {
             "grid": {

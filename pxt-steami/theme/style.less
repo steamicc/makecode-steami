@@ -39,6 +39,12 @@
     Add your custom CSS here
 *******************************/
 
+/* The site has no terms of use (pxtarget.json): under an embedded project, pxt still writes the
+   link, without an address. */
+.sandboxfooter a.item:not([href]) {
+  display: none !important;
+}
+
 .ui.button.download-button {
   &:extend(.ui.secondary.button all);
 }
@@ -53,6 +59,23 @@
 
 .ui.button.exit-tutorial-btn {
   &:extend(.ui.blue.button all);
+}
+
+/* The line of links of the home page, under the footer that editor/home-footer.ts adds */
+#root .projectsdialog #steami-footer {
+  flex-shrink: 0;
+  border: none;
+  margin-top: auto;
+}
+
+#root .projectsdialog #steami-footer + .homefooter {
+  margin-top: 0 !important;
+  background: #303846;
+
+  .item,
+  .item .icon {
+    color: #fff !important;
+  }
 }
 
 /* The colours come from theme/color-themes: only its variables are used below,

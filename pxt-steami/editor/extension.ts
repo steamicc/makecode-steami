@@ -3,9 +3,10 @@
 /// <reference path="../node_modules/pxt-core/built/pxtlib.d.ts" />
 /// <reference path="../node_modules/pxt-core/localtypings/pxteditor.d.ts" />
 
+import { completeHomeFooter } from './home-footer';
 import { openShortLinks, sharedProjectImporter } from './open-link';
 import { alwaysAsk, shareProjects } from './share';
-import { completeShareDialog } from './share-dialog';
+import { completeShareDialog, informationPage } from './share-dialog';
 import { format } from './share-format';
 import { sharing } from './share-package';
 import * as usb from './usb';
@@ -37,6 +38,17 @@ function siteLanguage() {
 function chooseTour() {
     if (siteLanguage() === 'fr')
         pxt.appTarget.appTheme.tours = { editor: '/tours/editor-tour-fr' };
+}
+
+/**
+ * The link « Privacy »: pxtarget.json has one address for all the languages. pxt has already drawn the home page,
+ * and does not draw it again: its link is changed here.
+ */
+function choosePrivacyPage() {
+    const theme = pxt.appTarget.appTheme;
+    const drawn = document.querySelectorAll<HTMLAnchorElement>(`a[href="${theme.privacyUrl}"]`);
+    theme.privacyUrl = informationPage();
+    drawn.forEach(link => (link.href = theme.privacyUrl));
 }
 
 /**
@@ -110,6 +122,8 @@ pxt.editor.initExtensionsAsync = function (
         };
 
     chooseTour();
+    choosePrivacyPage();
+    void completeHomeFooter();
     allowMessageSimulators();
     const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]).then(() => initSharing(opts.projectView));
 

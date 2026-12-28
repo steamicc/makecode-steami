@@ -101,6 +101,8 @@ package : staticpkg
 	@# For the wiki: makes the .hex file of a program.
 	cp pxt-steami/compile.html static/compile.html
 	node tools/sharing/pages.mjs static
+	@# This page only works with the cloud of MakeCode, and gives the terms of Microsoft.
+	rm -f static/codeembed.html
 
 static/target.json : staticpkg
 

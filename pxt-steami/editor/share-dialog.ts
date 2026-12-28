@@ -22,9 +22,14 @@ export function addButton(parent: HTMLElement, text: string, click: () => void, 
     return button;
 }
 
+/** The page of the site that says what becomes of the data (tools/sharing/pages.mjs), in the language of the editor. */
+export function informationPage() {
+    return /^fr/.test(pxt.Util.userLanguage()) ? 'partage-et-donnees.html' : 'sharing-and-data.html';
+}
+
 function addInformation(parent: HTMLElement) {
     const link = add(parent, 'a', lf("Sharing and data"));
-    link.href = /^fr/.test(pxt.Util.userLanguage()) ? 'partage-et-donnees.html' : 'sharing-and-data.html';
+    link.href = informationPage();
     link.target = '_blank';
     link.rel = 'noopener';
 }

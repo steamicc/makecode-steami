@@ -24,4 +24,13 @@ tracked=$(grep -rl instrumentationKey "$site" --include='*.html' || true)
 broken=$(grep -rl '"@cdnUrl@/blob/' "$site" --include='*.html' || true)
 [ -z "$broken" ] || fail "Image missing from the site in: $(echo "$broken" | head -5 | tr '\n' ' ')"
 
+# This site is not run by Microsoft: its texts on privacy and its terms of use do not apply here.
+# Not checked, as they come with pxt: the pages on signing in (identity), about the accounts of MakeCode, and
+# docfiles, the models of the pages.
+foreign=$(grep -rlE 'href="https://makecode.com/(privacy|termsofuse)' "$site" --include='*.html' --exclude-dir=identity --exclude-dir=docfiles || true)
+[ -z "$foreign" ] || fail "Link to the privacy or terms pages of Microsoft in: $(echo "$foreign" | head -5 | tr '\n' ' ')"
+for page in partage-et-donnees.html sharing-and-data.html; do
+    [ -s "$site/$page" ] || fail "$page is missing: the links on privacy lead to it."
+done
+
 echo "Site ready: $hex compiled firmware file(s), no telemetry, $(du -sh "$site" | cut -f1)."
