@@ -1,0 +1,166 @@
+/* The pages of documentation (/docs/) and the help beside the editor. They do not know the themes of the editor
+   (theme/color-themes): the colours are those of the light one. */
+
+@pages-ink: #15171c;
+@pages-surface: #ffffff;
+@pages-surface-2: #f4f5f7;
+@pages-surface-3: #eef0f3;
+@pages-line: #d5d9e0;
+@pages-accent: #ffbf23;
+@pages-accent-soft: #fff5cc;
+@pages-accent-text: #916700;
+@pages-accent-text-hover: #6b4c00;
+
+/* Variables of theme/docs.less, in pxt-core */
+@docsPageFont: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+@docsHeaderFont: @docsPageFont;
+@docsTextColor: @pages-ink;
+@docsLinkColor: @pages-accent-text;
+@docsSegmentBackgroundColor: @pages-surface-2;
+@docsCardBorderColor: @pages-line;
+@docsCardHoverBorderColor: @pages-accent;
+@docsCardFocusBorderColor: @pages-accent-text;
+
+#docs,
+#docs.inverted {
+  background: @pages-surface;
+
+  a:hover {
+    color: @pages-accent-text-hover;
+  }
+
+  .ui.primary.button {
+    background: @pages-accent;
+    color: @pages-ink;
+
+    p {
+      color: @pages-ink;
+    }
+
+    &:hover {
+      background: #f2ae0c;
+    }
+  }
+
+  h2:not(:first-child) {
+    border-top: 1px solid @pages-line;
+  }
+
+  .mainbody .ui.segment,
+  pre {
+    border-radius: 6px !important;
+  }
+
+  table tr th,
+  table tr td {
+    border-color: @pages-line;
+  }
+
+  table tr th {
+    background: @pages-surface-3;
+  }
+
+  table tr:nth-child(2n) {
+    background-color: @pages-surface-2;
+  }
+
+  .ui.message p {
+    opacity: 1;
+  }
+
+  .ui.message.info {
+    background: @pages-accent-soft;
+    color: @pages-ink;
+    border-left: 4px solid @pages-accent;
+    box-shadow: none;
+  }
+}
+
+/* Bar at the top */
+.docs-top-bar,
+.docs-top-bar.inverted {
+  background: @pages-surface;
+  border-bottom: 1px solid #e1e4ea;
+
+  .launch.item.icon {
+    color: @pages-ink;
+
+    &:hover {
+      background: @pages-surface-3;
+    }
+  }
+
+  .logo-group img {
+    height: 2.4rem;
+  }
+
+  .header-title span {
+    color: @pages-ink;
+  }
+
+  .header-title::before {
+    border-color: @pages-line;
+  }
+
+  .search .ui.input input {
+    background: @pages-surface-2;
+    border: 1px solid #7d8592;
+    color: @pages-ink;
+
+    &::placeholder {
+      color: #5b626e;
+    }
+
+    &:focus {
+      background: @pages-surface;
+      border-color: @pages-accent-text;
+      box-shadow: 0 0 0 2px @pages-accent;
+    }
+  }
+
+  .search .ui.input > .icon {
+    color: @pages-ink;
+    opacity: 1;
+  }
+}
+
+/* Menu on the side */
+.ui.sidebar.menu.docs,
+.ui.inverted.sidebar.menu.docs {
+  background: @pages-surface;
+  border-right: 1px solid @pages-line;
+
+  .item,
+  a {
+    color: @pages-ink;
+    text-transform: none;
+  }
+
+  .icon {
+    color: @pages-accent-text;
+  }
+
+  .content {
+    border-left-color: @pages-line;
+  }
+
+  a.item,
+  .accordion .title {
+    &:hover,
+    &:focus {
+      background-color: @pages-surface-3;
+    }
+  }
+
+  a:hover,
+  a:focus,
+  .title:hover a,
+  .title:focus a {
+    color: @pages-ink;
+  }
+
+  a.item.active {
+    background-color: @pages-accent-soft;
+    box-shadow: inset 3px 0 0 @pages-accent;
+  }
+}
