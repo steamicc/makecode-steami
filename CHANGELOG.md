@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.25.0](https://github.com/steamicc/makecode-steami/compare/v1.24.2...v1.25.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: Show the real Jacdac modules in the panel of the simulator ([#96](https://github.com/steamicc/makecode-steami/issues/96)) ([ce6e0e8](https://github.com/steamicc/makecode-steami/commit/ce6e0e8ce88539ab7c46712385b8545babc6165e))
+
 ## [1.24.2](https://github.com/steamicc/makecode-steami/compare/v1.24.1...v1.24.2) (2026-12-28)
 
 
