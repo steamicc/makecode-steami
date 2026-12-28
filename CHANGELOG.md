@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.29.0](https://github.com/steamicc/makecode-steami/compare/v1.28.0...v1.29.0) (2026-12-28)
+
+
+### Features
+
+* :sparkles: open the sharing by short links ([#110](https://github.com/steamicc/makecode-steami/issues/110)) ([8c02ef1](https://github.com/steamicc/makecode-steami/commit/8c02ef18a801187ec5cf5193ce84b02604e7b2c0))
+
 # [1.28.0](https://github.com/steamicc/makecode-steami/compare/v1.27.0...v1.28.0) (2026-12-28)
 
 
