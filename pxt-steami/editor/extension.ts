@@ -40,6 +40,17 @@ function chooseTour() {
 }
 
 /**
+ * The link « Privacy »: pxtarget.json has one address for all the languages. pxt has already drawn the home page,
+ * and does not draw it again: its link is changed here.
+ */
+function choosePrivacyPage() {
+    const theme = pxt.appTarget.appTheme;
+    const drawn = document.querySelectorAll<HTMLAnchorElement>(`a[href="${theme.privacyUrl}"]`);
+    theme.privacyUrl = informationPage();
+    drawn.forEach(link => (link.href = theme.privacyUrl));
+}
+
+/**
  * The translation service of MakeCode does not know this editor: it gives no text for the simulator.
  * Add those of the site each time that the simulator starts.
  */
@@ -110,8 +121,7 @@ pxt.editor.initExtensionsAsync = function (
         };
 
     chooseTour();
-    // The link « Privacy »: pxtarget.json has one address for all the languages.
-    pxt.appTarget.appTheme.privacyUrl = new URL(informationPage(), pxt.appTarget.appTheme.homeUrl).href;
+    choosePrivacyPage();
     allowMessageSimulators();
     const texts = Promise.all([loadSimulatorTexts(), loadEditorTexts()]).then(() => initSharing(opts.projectView));
 
