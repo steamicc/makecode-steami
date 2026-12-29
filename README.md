@@ -67,6 +67,20 @@ To run the MakeCode editor locally:
     ```
 7. Open the editor in your browser at `http://localhost:3000`.
 
+## Upstream Versions
+
+[`epinglages.yml`](.github/workflows/epinglages.yml) keeps the versions of the STeaMi projects up to date: arduino-steami-lib, pxt-jacdac, the packages `@steamicc/board-connection` and `@steamicc/partage`, and the examples of micropython-steami-sample. It puts them all in one pull request, merged when the CI is green, then released and deployed. A version that breaks the CI is left out and named in an issue `epinglage-bloque`: correct this repository, then close the issue.
+
+An example that fails in the simulator is corrected in `tools/examples/translate.py`, or named in `skip` of `tools/examples/examples.json`.
+
+To pin a version of the library by hand:
+
+```bash
+EPINGLAGE_VERSION=v0.108.0 bash tools/pins/pins.sh library
+```
+
+The other versions are changed by hand: `pxt-core` and `pxt-common-packages` (those of the micro:bit editor), the image of the sharing service in `tools/sharing/try.cjs`, and the drawings of the wiki in `tools/examples/banners.json`.
+
 ## PXT Commands and Default Parameters
 
 This project uses a Makefile to handle various PXT commands such as `serve`, `run`, `update`, and more. Each command can be run by simply invoking `make <command>`. For instance:
