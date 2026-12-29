@@ -7,6 +7,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
 ```codecard
 [
   {
+    "name": "Faire clignoter une LED",
+    "description": "Un premier programme : allumer, attendre, éteindre, recommencer. Fiche R1AS01, 15 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS01_LED_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS01.webp"
+  },
+  {
     "name": "Boutons et LED",
     "description": "Un jeu de questions-réponses : la LED prend la couleur du joueur le plus rapide. Fiche R1AS03, 25 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS03_Buttons_FR_STeaMi.pdf",
