@@ -65,6 +65,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "La carte mesure la température et la montre avec une jauge, un nombre et une couleur. Fiche R1AS11, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS11_Thermometer_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS11.webp"
+  },
+  {
+    "name": "Protéger un coffre au trésor",
+    "description": "La carte sonne si l'on secoue la boîte ou si l'on ouvre son couvercle, et un bouton arme l'alarme. Fiche R1AS12, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS12_Alarm_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS12.webp"
   }
 ]
 ```
