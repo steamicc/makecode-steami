@@ -17,6 +17,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Un jeu de questions-réponses : la LED prend la couleur du joueur le plus rapide. Fiche R1AS03, 25 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS03_Buttons_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS03.webp"
+  },
+  {
+    "name": "Mesurer la lumière",
+    "description": "Un capteur Jacdac mesure la lumière et trace sa courbe à l'écran de l'ordinateur. Fiche R1AS04, 25 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS04_Light_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS04.webp"
   }
 ]
 ```
