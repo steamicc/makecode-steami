@@ -7,10 +7,22 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
 ```codecard
 [
   {
+    "name": "Liste de matériel",
+    "description": "Tout ce qu'il faut préparer pour les fiches, et quelle fiche en a besoin. Fiche R1AS00, une page à imprimer.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS00_Material_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS00.webp"
+  },
+  {
     "name": "Faire clignoter une LED",
     "description": "Un premier programme : allumer, attendre, éteindre, recommencer. Fiche R1AS01, 15 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS01_LED_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS01.webp"
+  },
+  {
+    "name": "La plaque d'essai",
+    "description": "Trois LED sur une plaque d'essai deviennent un feu tricolore, puis comptent en binaire. Fiche R1AS02, 40 minutes, avec une plaque d'essai et trois LED.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS02_Breadboard_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS02.webp"
   },
   {
     "name": "Boutons et LED",
@@ -83,6 +95,18 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Construire un minuteur à aiguille avec un servomoteur et du carton. Fiche R1AS14, 60 minutes, avec un module Jacdac Servo.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS14_Egg_Timer_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS14.webp"
+  },
+  {
+    "name": "Collecter des données",
+    "description": "La carte trace ses mesures à l'écran de l'ordinateur, puis les garde dans un fichier pour le tableur. Fiche R1AS15, 50 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS15_Datalogger_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS15.webp"
+  },
+  {
+    "name": "Projets multicartes",
+    "description": "Trois cartes mesurent le temps qu'il fait, une quatrième reçoit tout par radio. Fiche R1AS16, 50 minutes, avec deux à quatre cartes.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS16_Multi_Board_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS16.webp"
   }
 ]
 ```
