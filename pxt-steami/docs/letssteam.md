@@ -41,6 +41,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Lire une partition et faire jouer la mélodie de Tetris au buzzer de la carte. Fiche R1AS07, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS07_Music_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS07.webp"
+  },
+  {
+    "name": "Fabriquer un thérémine",
+    "description": "La main monte et descend au-dessus du capteur de distance, et le buzzer joue la note. Fiche R1AS08, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS08_Theremin_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS08.webp"
   }
 ]
 ```
