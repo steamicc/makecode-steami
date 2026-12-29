@@ -71,6 +71,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "La carte sonne si l'on secoue la boîte ou si l'on ouvre son couvercle, et un bouton arme l'alarme. Fiche R1AS12, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS12_Alarm_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS12.webp"
+  },
+  {
+    "name": "Les servomoteurs",
+    "description": "Un bras tourne à l'angle demandé, puis obéit aux boutons A et B. Une page aide l'enseignant à mener la séance. Fiche R1AS13, 45 minutes, avec des modules Jacdac.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS13_Servos_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS13.webp"
   }
 ]
 ```
