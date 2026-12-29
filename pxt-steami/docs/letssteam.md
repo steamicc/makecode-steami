@@ -59,6 +59,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Un message, un cœur et une ligne à l'écran, puis un compteur qui montre ce que le programme garde en mémoire. Fiche R1AS10, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS10_Text_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS10.webp"
+  },
+  {
+    "name": "Fabriquer un thermomètre",
+    "description": "La carte mesure la température et la montre avec une jauge, un nombre et une couleur. Fiche R1AS11, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS11_Thermometer_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS11.webp"
   }
 ]
 ```
