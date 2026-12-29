@@ -14,6 +14,7 @@
     },
     "galleries": {
         "Premiers programmes": "gallery/premiers",
+        "Fiches Let's STEAM": "letssteam",
         "Bases de la programmation": "gallery/bases",
         "Mesurer avec les capteurs": "gallery/mesurer",
         "Premiers montages": "gallery/montages",
