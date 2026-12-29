@@ -158,13 +158,14 @@
             "id": "steami",
             "visual": "steami",
             "gpioPinBlocks": [
-                ["P0"],
-                ["P1"],
-                ["P2"],
                 ["P3"],
+                ["P0"],
                 ["P4", "P5", "P6", "P7"],
+                ["P1"],
                 ["P8", "P9", "P10", "P11", "P12"],
-                ["P16"]
+                ["P2"],
+                ["P13", "P14", "P15", "P16"],
+                ["P19", "P20"]
             ],
             "gpioPinMap": {
                 "P0": "P0",
@@ -188,12 +189,17 @@
                 "P20": "P20"
             },
             "i2cPins": {
-                "SDA": "P2",
-                "SCL": "P3"
+                "SDA": "P20",
+                "SCL": "P19"
             },
-            "analogInPins": ["A0", "A4", "A5"],
-            "groundPins": ["GND", "GND_P22", "GND_P1", "GND_P27", "GND_P26"],
-            "threeVoltPins": ["3V3", "3V3_P30", "3V3_P23"],
+            "spiPins": {
+                "MOSI": "P15",
+                "MISO": "P14",
+                "SCK": "P13"
+            },
+            "analogInPins": ["P0", "P1", "P2", "P3", "P4", "P10"],
+            "groundPins": ["GND", "GND_P21", "GND_P22", "GND_P26", "GND_P27"],
+            "threeVoltPins": ["3V3", "3V3_P17", "3V3_P18", "3V3_P23", "3V3_P30"],
             "attachPowerOnRight": true,
             "onboardComponents": [],
             "useCrocClips": true,

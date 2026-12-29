@@ -49,6 +49,8 @@ jobs:
               run: python3 -m unittest discover -s tools/examples
             - name: Test the pins of the upstream versions
               run: python3 -m unittest discover -s tools/pins
+            - name: Test the pins of the board definition
+              run: python3 -m unittest discover -s tools/board
             - name: Test the download over USB
               run: make test-usb
             - name: Check the French texts
