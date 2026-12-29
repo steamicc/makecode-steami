@@ -1,0 +1,37 @@
+{
+    "langue": "en",
+    "titre": "fix: :arrow_up: use {resume}",
+    "checks": { "build (24.x)": "buildtarget.yml", "Site checks": "deploy.yml" },
+    "sources": {
+        "arduino-steami-lib": {
+            "type": "commande",
+            "verifier": "bash tools/pins/pins.sh library-check",
+            "appliquer": "bash tools/pins/pins.sh library",
+            "lien": "https://github.com/steamicc/arduino-steami-lib/releases/tag/{version}"
+        },
+        "pxt-jacdac": {
+            "type": "commande",
+            "verifier": "bash tools/pins/pins.sh jacdac-check",
+            "appliquer": "bash tools/pins/pins.sh jacdac",
+            "lien": "https://github.com/steamicc/pxt-jacdac/commit/{version}"
+        },
+        "board-connection": {
+            "type": "commande",
+            "verifier": "bash tools/pins/pins.sh package-check board-connection",
+            "appliquer": "bash tools/pins/pins.sh package board-connection",
+            "lien": "https://github.com/steamicc/micropython-steami-editor/releases/tag/board-connection-v{version}"
+        },
+        "partage": {
+            "type": "commande",
+            "verifier": "bash tools/pins/pins.sh package-check partage",
+            "appliquer": "bash tools/pins/pins.sh package partage",
+            "lien": "https://github.com/steamicc/micropython-steami-editor/releases/tag/partage-v{version}"
+        },
+        "examples": {
+            "type": "commande",
+            "verifier": "bash tools/pins/pins.sh examples-check",
+            "appliquer": "bash tools/pins/pins.sh examples",
+            "lien": "https://github.com/steamicc/micropython-steami-sample/releases"
+        }
+    }
+}
