@@ -23,6 +23,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Un capteur Jacdac mesure la lumière et trace sa courbe à l'écran de l'ordinateur. Fiche R1AS04, 25 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS04_Light_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS04.webp"
+  },
+  {
+    "name": "Régler une lampe",
+    "description": "Un curseur Jacdac règle la lumière de l'écran, comme une lampe à variateur. Fiche R1AS05, 20 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS05_Potentiometer_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS05.webp"
   }
 ]
 ```
