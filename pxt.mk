@@ -1,4 +1,4 @@
-PXT_LIBRARIES := pxt-steami pxt-steami-backend
+PXT_LIBRARIES := pxt-steami
 PXT_INSTALL_LIBRARIES := $(addprefix install-,$(PXT_LIBRARIES))
 PXT_COMMANDS := add buildcss buildjres buildsimjs buildsprites buildtarget bump checkdocs checkpkgcfg ci console deploy extract help init install npminstallnative run serve staticpkg tag testghpkgs update usedblocks 
 # Arguments par défaut pour chaque commande PXT

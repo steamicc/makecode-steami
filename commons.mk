@@ -55,14 +55,6 @@ define _clean_pxt_steami
 
 endef
 
-define _clean_pxt_steami_backend_certificates
-	echo "Clean pxt-steami-backend certificates ..." 
-	$(call _remove_file_if_exist,pxt-steami-backend/https/fastify.cert)
-	$(call _remove_file_if_exist,pxt-steami-backend/https/fastify.key)
-	$(call _remove_file_if_exist,pxt-steami-backend/https/rootCA.pem)
-
-endef
-
 define _clean
 	$(call _clean_pxt_static_build)
 	$(call _clean_pxt_steami)
@@ -75,7 +67,7 @@ define _clean_all
 
 endef
 
-NODE_PACKAGES := pxt-steami pxt-steami-backend .
+NODE_PACKAGES := pxt-steami .
 
 define _deepclean_all_node_packages
 	$(foreach package,$(NODE_PACKAGES),$(call deepclean_node_package,$(package)))
@@ -85,23 +77,5 @@ endef
 define _deepclean
 	$(call _clean_all)
 	$(call _deepclean_all_node_packages)
-
-endef
-
-define _generate_localcertificates
-	export CAROOT=$(PWD)/pxt-steami-backend/https
-	mkcert -install 
-	mkcert -cert-file pxt-steami-backend/https/fastify.cert -key-file pxt-steami-backend/https/fastify.key 'makecode.local' localhost 127.0.0.1 ::1
-
-endef
-
-define _install_cert_for_local_dev
-	if [ -f /.dockerenv ]; then 
-		echo "This rule work only for the host system"
-	else
-		sudo cp pxt-steami-backend/https/rootCA.pem /usr/local/share/ca-certificates/rootCA.crt
-		sudo update-ca-certificates
-		sudo sh -c "echo 127.0.0.1 makecode.local>>/etc/hosts"
-	fi
 
 endef
