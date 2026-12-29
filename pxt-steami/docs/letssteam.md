@@ -53,6 +53,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "La LED montre dans quel sens la carte est posée, puis la carte surveille les tricheurs du flipper. Fiche R1AS09, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS09_Tilt_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS09.webp"
+  },
+  {
+    "name": "Afficher du texte",
+    "description": "Un message, un cœur et une ligne à l'écran, puis un compteur qui montre ce que le programme garde en mémoire. Fiche R1AS10, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS10_Text_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS10.webp"
   }
 ]
 ```
