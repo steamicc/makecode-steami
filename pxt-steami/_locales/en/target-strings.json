@@ -1,3 +1,8 @@
 {
-  "Publish your game to create a shareable link": "Create a link to share the project"
+  "Deleting this tile will remove it from all other tile maps in your game.": "Deleting this tile will remove it from all the other tile maps of the project.",
+  "Game submitted to kiosk {0} successfully!": "Project submitted to kiosk {0} successfully!",
+  "Publish your game to create a shareable link": "Create a link to share the project",
+  "Something went wrong submitting game to kiosk {0}": "Something went wrong submitting the project to kiosk {0}",
+  "This tile is used in your game. Remove all blocks using the tile before deleting.": "This tile is used in the project. Remove all blocks using the tile before deleting.",
+  "This will share the code of your game publicly. Is that okay?": "This will share the code of your project publicly. Is that okay?"
 }
