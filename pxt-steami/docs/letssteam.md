@@ -35,6 +35,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Deux boutons et le buzzer de la carte envoient un message en points et en traits. Fiche R1AS06, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS06_Morse_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS06.webp"
+  },
+  {
+    "name": "Jouer une mélodie",
+    "description": "Lire une partition et faire jouer la mélodie de Tetris au buzzer de la carte. Fiche R1AS07, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS07_Music_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS07.webp"
   }
 ]
 ```
