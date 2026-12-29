@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Check the French texts of the bundled libraries against the English ones, which the build writes in
 // `_locales`: same parameters in each block, no text left for a block that does not exist any more, and
-// every block of the namespaces below translated.
+// every block of the namespaces below translated. The description of each extension must be translated too.
 const fs = require('fs');
 const path = require('path');
 
@@ -38,5 +38,21 @@ for (const lib of fs.readdirSync(libs)) {
                 fail(`${lib}/${file}: ${key} is not translated`);
         console.log(`${lib}/${file}: ${Object.keys(fr).length} texts`);
     }
+}
+
+// The editor takes the descriptions of the extensions from the texts of the site (editor/extension.ts).
+const target = path.join(libs, '..');
+const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const texts = read(path.join(target, '_locales/fr/target-strings.json'));
+for (const dir of read(path.join(target, 'pxtarget.json')).bundleddirs) {
+    const folder = path.join(target, dir);
+    const own = read(path.join(folder, 'pxt.json'));
+    const base = own.additionalFilePath
+        ? read(path.join(folder, own.additionalFilePath, 'pxt.json'))
+        : {};
+    const { name, description, hidden } = { ...base, ...own };
+    if (hidden || name === 'core' || /prj$/.test(dir)) continue;
+    if (!(description in texts))
+        fail(`${dir}: the description "${description}" is not translated`);
 }
 process.exit(errors ? 1 : 0);

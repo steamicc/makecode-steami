@@ -84,8 +84,22 @@ async function loadEditorTexts() {
             `${pxt.webConfig.commitCdnUrl}locales/${code}/target-strings.json`,
         );
         pxt.Util.setLocalizedStrings({ ...pxt.Util.getLocalizedStrings(), ...texts });
+        translateExtensionDescriptions();
     } catch (e) {
         pxt.debug(`no editor texts in ${code}`);
+    }
+}
+
+/**
+ * MakeCode shows the descriptions of the bundled extensions as they are written in their pxt.json, without looking for
+ * a translation: give it those of the site.
+ */
+function translateExtensionDescriptions() {
+    const texts = pxt.Util.getLocalizedStrings();
+    for (const files of Object.values(pxt.appTarget.bundledpkgs)) {
+        const config = JSON.parse(files[pxt.CONFIG_NAME]);
+        const description = texts[config.description];
+        if (description) files[pxt.CONFIG_NAME] = JSON.stringify({ ...config, description }, null, 4);
     }
 }
 
