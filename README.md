@@ -73,7 +73,7 @@ To run the MakeCode editor locally:
 
 An example that fails in the simulator is corrected in `tools/examples/translate.py`, or named in `skip` of `tools/examples/examples.json`.
 
-The row « Fiches Let's STEAM » of the home page is written by hand, in `pxt-steami/docs/letssteam.md`: one card per activity sheet, with its PDF and its picture in `pxt-steami/docs/static/letssteam/`.
+The rows « Fiches Let's STEAM », « Idées de projets » and « Inclusion et équité » of the home page are written by hand, in `letssteam.md`, `letssteam-projets.md` and `letssteam-inclusion.md` of `pxt-steami/docs/`: one card per activity sheet, with its PDF and its picture in `pxt-steami/docs/static/letssteam/`.
 
 To pin a version of the library by hand:
 

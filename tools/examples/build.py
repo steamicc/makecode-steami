@@ -30,7 +30,13 @@ SAMPLE = 'https://github.com/steamicc/micropython-steami-sample/releases'
 CATALOGUE = 'https://python.steami.cc/exemples/index.json'
 LEVELS = {'debutant': 1, 'intermediaire': 2, 'avance': 3}
 # The rows written by hand in pxt-steami/docs, and the row they come after.
-HAND_ROWS = {'premiers': {"Fiches Let's STEAM": 'letssteam'}}
+HAND_ROWS = {
+    'premiers': {
+        "Fiches Let's STEAM": 'letssteam',
+        'Idées de projets': 'letssteam-projets',
+        'Inclusion et équité': 'letssteam-inclusion',
+    }
+}
 ROW_MIN = 3  # a shorter row has no place on the home page: its examples stay in the list and the search
 GENERATED = '<!-- Written by tools/examples/build.py: do not edit. -->\n\n'
 
