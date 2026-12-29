@@ -29,6 +29,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Un curseur Jacdac règle la lumière de l'écran, comme une lampe à variateur. Fiche R1AS05, 20 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS05_Potentiometer_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS05.webp"
+  },
+  {
+    "name": "Code Morse",
+    "description": "Deux boutons et le buzzer de la carte envoient un message en points et en traits. Fiche R1AS06, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS06_Morse_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS06.webp"
   }
 ]
 ```
