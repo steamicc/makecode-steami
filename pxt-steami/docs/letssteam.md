@@ -77,6 +77,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "Un bras tourne à l'angle demandé, puis obéit aux boutons A et B. Une page aide l'enseignant à mener la séance. Fiche R1AS13, 45 minutes, avec des modules Jacdac.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS13_Servos_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS13.webp"
+  },
+  {
+    "name": "Créer un minuteur",
+    "description": "Construire un minuteur à aiguille avec un servomoteur et du carton. Fiche R1AS14, 60 minutes, avec un module Jacdac Servo.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS14_Egg_Timer_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS14.webp"
   }
 ]
 ```
