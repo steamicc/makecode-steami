@@ -47,6 +47,12 @@ Des fiches d'activités à imprimer, pour les enseignants. Elles viennent du pro
     "description": "La main monte et descend au-dessus du capteur de distance, et le buzzer joue la note. Fiche R1AS08, 30 minutes, sans montage.",
     "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS08_Theremin_FR_STeaMi.pdf",
     "imageUrl": "/static/letssteam/R1AS08.webp"
+  },
+  {
+    "name": "Capteur d'inclinaison",
+    "description": "La LED montre dans quel sens la carte est posée, puis la carte surveille les tricheurs du flipper. Fiche R1AS09, 30 minutes, sans montage.",
+    "url": "https://makecode.steami.cc/docs/static/letssteam/LS_R1AS09_Tilt_FR_STeaMi.pdf",
+    "imageUrl": "/static/letssteam/R1AS09.webp"
   }
 ]
 ```
