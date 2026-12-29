@@ -75,10 +75,10 @@ async function loadSimulatorTexts() {
 
 /**
  * Some texts of MakeCode name buttons as in English, or have no translation: those of the site replace them.
+ * In English too: some speak of games, while a project on the STeaMi may be anything.
  */
 async function loadEditorTexts() {
     const code = siteLanguage();
-    if (/^en/.test(code)) return;
     try {
         const texts = await pxt.Util.httpGetJsonAsync(
             `${pxt.webConfig.commitCdnUrl}locales/${code}/target-strings.json`,
