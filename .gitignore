@@ -13,6 +13,7 @@ pxt-steami/editor/prepend
 gh-pages
 **/_locales/*
 !**/_locales/fr
+!/pxt-steami/_locales/en
 package-lock.json
 !/tools/examples/package-lock.json
 .vscode/ipch
