@@ -31,14 +31,6 @@ namespace pxsim.visuals {
                 );
             }
 
-            // Init the gradient controls
-            // const gid = `gradient-${SteamiPinName[id]}-level`;
-            // this.innerCircle = parent.element.getElementById("PIN_CONNECTOR_" + SteamiPinName[id]) as SVGCircleElement;
-            // this.gradient = svg.linearGradient(this.defs, gid);
-            // this.innerCircle.setAttribute("fill", `url(#${gid})`);
-            // this.innerCircle.setAttribute("class", "sim-light-level-button")
-            // this.addLevelControlEvents()
-
             this.updateTheme();
         }
 
