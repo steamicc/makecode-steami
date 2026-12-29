@@ -10,9 +10,10 @@ name: Deploy
 # gives the pictures of their cards: one that fails stops the deployment. So
 # does the sharing of a project by a short link.
 #
-# On a pull request that touches the deployment, the examples, the editor or
-# the blocks, all this is done, the sharing in three browsers, and nothing is
-# published.
+# On a pull request that touches the deployment, the examples, the editor, its
+# packages or the blocks, all this is done, the sharing in three browsers, and nothing is
+# published. The last job, "Site checks", is required to merge: it is also green
+# when the pull request touches none of these files.
 
 on:
     workflow_dispatch:
@@ -23,16 +24,6 @@ on:
                 default: main
                 type: string
     pull_request:
-        paths:
-            - .github/workflows/deploy.yml
-            - .github/scripts/check-static-site.sh
-            - pxt-steami/docfiles/**
-            - pxt-steami/editor/**
-            - pxt-steami/libs/**
-            - pxt-steami/targetconfig.json
-            - tools/examples/**
-            - tools/sharing/**
-            - tools/site/**
 
 permissions:
     contents: read
@@ -43,8 +34,32 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
+    changes:
+        name: Site changed?
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            pull-requests: read
+        outputs:
+            site: ${{ steps.files.outputs.site }}
+        steps:
+            - id: files
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  NUMBER: ${{ github.event.pull_request.number }}
+              run: |
+                  set -euo pipefail
+                  site=true
+                  if [ -n "$NUMBER" ]; then
+                      files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
+                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/scripts/check-static-site\.sh|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/(package|targetconfig)\.json|tools/examples/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
+                  fi
+                  echo "site=$site" | tee -a "$GITHUB_OUTPUT"
+
     build:
         name: Build the static editor
+        needs: changes
+        if: needs.changes.outputs.site == 'true'
         runs-on: ubuntu-latest
         # 5 to 7 minutes. A clone from GitHub that stalls once held it for 73.
         timeout-minutes: 15
@@ -57,9 +72,18 @@ jobs:
                   # Empty on a pull request: its merge commit.
                   ref: ${{ inputs.ref }}
                   persist-credentials: false
+                  # The tags, for the version below.
+                  fetch-depth: 0
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version: 24.x
+            # A release commits nothing: its version is only in its tag.
+            - name: Set the version of the editor
+              working-directory: pxt-steami
+              run: |
+                  tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*')
+                  npm pkg set version="${tag#v}"
+                  echo "Version ${tag#v}"
             - run: npm run setup
             - run: npm run build
             - run: npm run package
@@ -148,6 +172,24 @@ jobs:
               working-directory: tools/examples
             - if: hashFiles('tools/sharing/try.cjs') != ''
               run: node tools/sharing/try.cjs static ${{ matrix.browser }}
+
+    site-checks:
+        name: Site checks
+        needs: [changes, build, examples, round-trip, sharing]
+        if: always() && github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - env:
+                  SITE: ${{ needs.changes.outputs.site }}
+                  RESULTS: ${{ join(needs.*.result, ' ') }}
+              run: |
+                  echo "Site changed: $SITE. Results: $RESULTS"
+                  case "$SITE" in
+                      true) [ "$RESULTS" = 'success success success success success' ] ;;
+                      false) [ "$RESULTS" = 'success skipped skipped skipped skipped' ] ;;
+                      *) exit 1 ;;
+                  esac
 
     deploy:
         name: Deploy to GitHub Pages

@@ -61,8 +61,8 @@ jobs:
               run: |
                   git config --unset core.hooksPath
                   npx semantic-release
-            # semantic-release leaves HEAD on its release commit, with the new
-            # tag. No release: HEAD is the commit pushed on main, without a tag.
+            # semantic-release puts the new tag on the commit pushed on main, and
+            # commits nothing. No release: this commit has no tag.
             - name: Read the released version
               id: released
               run: |

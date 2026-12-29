@@ -1,34 +1,16 @@
 {
-    "branches": ["main"],
+    "branches": [
+        "main"
+    ],
     "repositoryUrl": "https://github.com/steamicc/makecode-steami.git",
     "debug": "false",
     "plugins": [
         "@semantic-release/commit-analyzer",
         "@semantic-release/release-notes-generator",
         [
-            "@semantic-release/changelog",
-            {
-                "changelogTitle": "# Changelog\n\nAll notable changes to this project will be documented in this file. See\n[Conventional Commits](https://conventionalcommits.org) for commit guidelines."
-            }
-        ],
-        [
-            "@semantic-release/npm",
-            {
-                "npmPublish": false,
-                "pkgRoot": "pxt-steami"
-            }
-        ],
-        [
             "@semantic-release/github",
             {
                 "assets": "pack/*.tgz"
-            }
-        ],
-        [
-            "@semantic-release/git",
-            {
-                "assets": ["CHANGELOG.md", "pxt-steami/package.json"],
-                "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
             }
         ]
     ]

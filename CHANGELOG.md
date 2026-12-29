@@ -3,6 +3,8 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+After 1.31.0, see the [releases](https://github.com/steamicc/makecode-steami/releases).
+
 # [1.31.0](https://github.com/steamicc/makecode-steami/compare/v1.30.5...v1.31.0) (2026-12-28)
 
 
