@@ -36,6 +36,7 @@ done
 # The documentation and the drawings of the wiki read the texts of the site there (pxt-steami/embed-texts.js).
 grep -q target-strings.json "$site/embed.js" || fail "embed.js does not load the texts of the site."
 [ -s "$site/locales/fr/target-strings.json" ] || fail "The French texts of the site are missing."
+[ -s "$site/locales/en/target-strings.json" ] || fail "The English texts of the site are missing."
 
 # Without these files, the address of a page with a slash at the end gives a 404 (tools/site/trailing-slash.mjs).
 for page in docs reference reference/leds device/usb; do
