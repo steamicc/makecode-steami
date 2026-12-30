@@ -1,6 +1,7 @@
 import unittest
+from unittest import mock
 
-from build import VARIANTS, code_sum, described, page, shortened, variant
+from build import VARIANTS, code_sum, described, page, shortened, sums_of, translated, variant
 from translate import Unsupported, translate
 
 HEAD = '''from steami import Buttons, Led, Screen
@@ -151,6 +152,75 @@ class Translate(unittest.TestCase):
         self.assertIn('```package\njacdac-servo\n```', page('v1', example, 'modules.servo1.setAngle(0)\n', ['A.'], '', ''))
         self.assertNotIn('```package', page('v1', example, 'pause(1)\n', ['A.'], '', ''))
 
+    def test_the_names_imported_from_a_module(self):
+        got = translate("from random import choice, randint\nfrom math import isnan, sqrt as root\nnames = ['a', 'b']\nx = randint(1, 6)\nif isnan(x):\n    print(choice(names))\nprint(root(x))\n")
+        self.assertIn('x = randint(1, 6)', got)
+        self.assertIn('if (x != x)', got)
+        self.assertIn('names._pickRandom()', got)
+        self.assertIn('Math.sqrt(x)', got)
+
+    def test_a_rounded_number_in_a_text_with_f(self):
+        self.assertIn('Math.roundDecimals(a, 1) + " V, " + Math.round(a)', translate("a = 1.25\nprint(f'{a:.1f} V, {a:.0f}')\n"))
+        with self.assertRaises(Unsupported):
+            translate("a = 5\nprint(f'{a:03d}')\n")
+
+    def test_a_list_of_pairs(self):
+        got = translate("from time import sleep_ms\nfrom steami import tone\nDO = 262\nsong = [(DO, 200), (330, 400)]\ndef play(notes):\n    for hertz, ms in notes:\n        tone(hertz, ms)\n        sleep_ms(ms + 30)\nplay(song)\n")
+        self.assertIn('let song = [[DO, 200], [330, 400]]', got)
+        self.assertIn('for (let paire of notes) {\n        hertz = paire[0]\n        ms = paire[1]\n', got)
+        with self.assertRaises(Unsupported):           # a list of blocks has one type
+            translate("for name, ms in [('a', 1), ('b', 2)]:\n    print(name, ms)\n")
+
+    def test_the_axes_of_a_reading(self):
+        head = 'from steami import Accelerometer, Color\nacc = Accelerometer()\ncolor = Color()\n'
+        got = translate(head + 'x, y, z = acc.read()\nr, g, b = color.read()\nprint(x, y, z, r, g, b)\n')
+        for one in ('x = sensors.acceleration(BoardAxis.X)', 'z = sensors.acceleration(BoardAxis.Z)', 'g = sensors.colorChannel(LightChannel.Green)'): self.assertIn(one, got)
+        got = translate(head + 'while True:\n    a = acc.read()\n    print(a.x + a.z)\n')
+        self.assertIn('a_x = sensors.acceleration(BoardAxis.X)', got)
+        self.assertIn('console.log(a_x + a_z)', got)
+        self.assertNotIn('a_y', got)
+        with self.assertRaises(Unsupported):
+            translate(head + 'a = acc.read()\nprint(a)\n')
+
+    def test_the_analog_pins_of_micropython(self):
+        got = translate("from machine import ADC, PWM, Pin\npot = ADC(Pin('P3'))\nled = PWM(Pin('P10'), freq=1000, duty_u16=0)\nwhile True:\n    v = pot.read_u16()\n    led.duty_u16(v)\n")
+        self.assertIn('v = edge.readAnalog(EdgeAnalogPin.P3) * 64', got)
+        self.assertIn('edge.writeAnalog(EdgePwmPin.P10, v / 64)', got)
+        with self.assertRaises(Unsupported):
+            translate("from machine import ADC, Pin\npot = ADC(Pin('P5'))\nprint(pot.read_u16())\n")
+
+    def test_two_values_on_the_screen_keep_their_places(self):
+        got = translate(HEAD + "steami_screen.value(21, unit='C', at='W', label='T')\nsteami_screen.value(40, at='E')\nsteami_screen.value('ok', at='N')\n")
+        self.assertIn('screen.value(21, "C", "T", ScreenPlace.Left)', got)
+        self.assertIn('screen.value(40, "", "", ScreenPlace.Right)', got)
+        self.assertIn('screen.text("ok", ScreenPlace.Top, 2)', got)
+
+    def test_a_graph_with_named_limits_and_the_name_of_a_chip(self):
+        got = translate(HEAD + "from steami import Pressure\np = Pressure()\nlast = [1, 2]\nsteami_screen.graph(last, min_val=0, max_val=50)\nsteami_screen.subtitle(p.chip())\n")
+        self.assertIn('screen.graph(last, 0, 50)', got)
+        self.assertIn('sensors.about(SensorDetail.Chip, BoardSensor.Pressure)', got)
+
+    def test_a_program_that_stops_without_its_sensor(self):
+        got = translate("from steami import Distance\nd = Distance()\nif not d.begin():\n    print('absent')\n    raise SystemExit\nwhile True:\n    print(d.read())\n")
+        self.assertIn('    console.log("absent")\n    while (true) {\n        pause(1000)\n    }\n}\nforever(', got)
+        with self.assertRaises(Unsupported):
+            translate("x = 1\nif x > 2:\n    raise ValueError('x')\n")
+
+    def test_a_record_that_does_not_exist_yet(self):
+        got = translate("best = None\nwhile True:\n    gap = abs(3 - 5)\n    if best is None or gap < best:\n        best = gap\n")
+        self.assertIn('best = -1', got)
+        self.assertIn('if (best == -1 || gap < best)', got)
+        with self.assertRaises(Unsupported):           # -1 could be a real value
+            translate("best = None\nwhile True:\n    gap = 3 - 5\n    if best is None or gap < best:\n        best = gap\n")
+
+    def test_a_press_to_forget(self):                  # a value alone on its line is no block
+        got = translate(HEAD + "from time import sleep_ms\nwhile True:\n    sleep_ms(2000)\n    steami_buttons.was_pressed('A')\n")
+        self.assertIn('    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {\n    }\n', got)
+
+    def test_texts_between_brackets_are_no_colour(self):
+        with self.assertRaises(Unsupported):
+            translate("for x in ('a', 'b', 'c'):\n    print(x)\n")
+
     def test_what_has_no_block_is_refused(self):
         with self.assertRaises(Unsupported):
             translate('import asyncio\n')
@@ -179,6 +249,20 @@ class Variants(unittest.TestCase):
             program, _ = variant(path.relative_to(VARIANTS).with_suffix('').as_posix())
             self.assertNotIn('Written by hand', program)
             self.assertTrue(program.endswith('\n'))
+
+    def test_a_variant_may_come_from_either_program_of_the_example(self):
+        class Files:
+            def __init__(self, **texts): self.texts = texts
+            def namelist(self): return [f'examples/projets/boule-magique/{n}.py' for n in self.texts]
+            def read(self, path): return self.texts[path.rsplit('/', 1)[1][:-3]].encode()
+        real = variant('projets/boule-magique')[1]
+        self.assertEqual(sums_of(Files(**{'main': 'x = 1\n', 'main-vittascience': 'x = 2\n'}), 'projets/boule-magique'), [code_sum('x = 2\n'), code_sum('x = 1\n')])
+        self.assertNotIn(real, sums_of(Files(main='x = 1\n'), 'projets/boule-magique'))
+        # What the page says comes from the program that the variant was written from.
+        code = '"""Titre.\n\nCelui-ci."""\n\nx = 1\n'
+        files = Files(**{'main': code, 'main-vittascience': 'x = 2\n'})
+        with mock.patch('build.variant', return_value=('pause(1)\n', code_sum(code))):
+            self.assertEqual(translated(files, 'projets/boule-magique'), ('pause(1)\n', code))
 
     def test_only_the_code_counts_in_the_sum(self):
         self.assertEqual(code_sum('"""Titre.\n\nTexte.\n"""\n\nx = 1\n'), code_sum('"""Autre titre."""\n\nx = 1\n'))
