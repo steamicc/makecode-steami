@@ -11,7 +11,7 @@ name: Deploy
 # does the sharing of a project by a short link.
 #
 # On a pull request that touches the deployment, the examples, the editor, its
-# packages or the blocks, all this is done, the sharing in three browsers, and nothing is
+# texts, its packages or the blocks, all this is done, the sharing in three browsers, and nothing is
 # published. The last job, "Site checks", is required to merge: it is also green
 # when the pull request touches none of these files.
 #
@@ -63,7 +63,7 @@ jobs:
                   site=true
                   if [ -n "$NUMBER" ]; then
                       files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
-                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/(actions/.*|scripts/check-static-site\.sh)|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/sim/.*|pxt-steami/(package|targetconfig)\.json|tools/boards/.*|tools/deploy/.*|tools/examples/.*|tools/modules/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
+                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/(actions/.*|scripts/check-static-site\.sh)|pxt-steami/_locales/.*|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/sim/.*|pxt-steami/(package|targetconfig)\.json|tools/boards/.*|tools/deploy/.*|tools/examples/.*|tools/modules/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
                   fi
                   echo "site=$site" | tee -a "$GITHUB_OUTPUT"
             - if: inputs.reuse
