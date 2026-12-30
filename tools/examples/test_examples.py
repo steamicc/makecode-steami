@@ -72,6 +72,11 @@ class Translate(unittest.TestCase):
         got = translate('values = []\nvalues.append(1)\nprint(len(values))\n')
         self.assertNotIn('\nvalues = []', got)
 
+    def test_a_zero_that_only_the_loop_reads_gets_a_block(self):
+        got = translate(HEAD + "LOW = 0\ncount = 0\nwhile True:\n    count += 1\n    print(LOW + count)\n")
+        self.assertIn('let LOW = 0\nLOW = 0\n', got)
+        self.assertNotIn('\ncount = 0\n', got)
+
     def test_a_jacdac_servo(self):
         got = translate('from jacdac import Servo\njacdac_servo_2 = Servo(output=2)\nOPEN = 90\njacdac_servo_2.set_angle(OPEN)\njacdac_servo_2.set_angle(0)\n')
         self.assertIn('modules.servo2.setAngle(', got)
