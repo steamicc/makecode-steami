@@ -878,7 +878,7 @@ class Translator:
             body = self.declare(body, f.name, [a.arg for a in f.args.args])
             out += [f'function {self.name(f.name)}({", ".join(ps)}) {{', *body, '}']
         self.scope = None
-        return '\n'.join(kept_lists(out + self.declare(main, None))) + '\n'
+        return '\n'.join(kept_values(out + self.declare(main, None))) + '\n'
     def main(self):
         body, kept = self.body, []
         for s in body:
@@ -929,16 +929,17 @@ class Translator:
         return False
 
 
-def kept_lists(lines):
-    """An empty list that only a function or an event uses: the blocks forget its `let`, and then make a new list at each
-    call. A block that sets it keeps one list for the whole program."""
+def kept_values(lines):
+    """An empty list, 0, an empty text or false that only a function or an event uses: the blocks forget its `let`, and
+    then make a new variable at each call. A block that sets it keeps one variable for the whole program, and shows its
+    value to the student."""
     text, out, inside = '\n'.join(lines), [], []
     for block in re.findall(r'^(?:function .*|.*\(function \(.*)\{\n(?:(?: .*)?\n)*', text, re.M): inside.append(block)
     for l in text.split('\n'):
         out.append(l)
-        found = re.fullmatch(r'let (\w+): .*\[\] = \[\]', l)
-        if found and not re.search(rf'^ *{found[1]} = ', text, re.M) and any(re.search(rf'\b{found[1]}\b', b) for b in inside):
-            out.append(f'{found[1]} = []')
+        found = re.fullmatch(r'let (\w+)(?:: .*\[\])? = (\[\]|0|""|false)', l)
+        if found and not re.search(rf'^ *{found[1]} [-+*/%]?= ', text, re.M) and any(re.search(rf'\b{found[1]}\b', b) for b in inside):
+            out.append(f'{found[1]} = {found[2]}')
     return out
 
 
