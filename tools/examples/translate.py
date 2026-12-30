@@ -8,6 +8,8 @@ import copy
 import json
 import re
 
+from ordinary import ordinary
+
 def tidy(lines):
     """A sound and the pause as long as it: one block that waits. A graph needs no pause after it."""
     out = []
@@ -26,6 +28,7 @@ def no(why, node=None): raise Unsupported(why)
 
 N, S, B = 'number', 'string', 'boolean'
 PINS = {'P7', 'P10', 'P11'}
+ANALOG = {'P0', 'P1', 'P2', 'P3', 'P4', 'P10'}
 SENSOR = {
     ('Temperature', 'read'): ('sensors.temperature()', N), ('Humidity', 'read'): ('sensors.humidity()', N),
     ('Humidity', 'dew_point'): ('sensors.dewPoint()', N),
@@ -41,6 +44,7 @@ SENSOR = {
     ('Battery', 'percent'): ('sensors.battery(BatteryValue.Charge)', N), ('Battery', 'voltage'): ('sensors.battery(BatteryValue.Voltage)', N),
     ('Battery', 'current'): ('sensors.battery(BatteryValue.Current)', N), ('Battery', 'is_charging'): ('sensors.isCharging()', B),
     ('Light', 'read'): ('sensors.light()', N), ('Color', 'red'): ('sensors.colorChannel(LightChannel.Red)', N),
+    ('Color', 'green'): ('sensors.colorChannel(LightChannel.Green)', N), ('Color', 'blue'): ('sensors.colorChannel(LightChannel.Blue)', N),
     ('UsbFile', 'set_name'): ('usbFile.setName({0}, {1})', None), ('UsbFile', 'write_line'): ('usbFile.writeLine({0})', None),
     ('UsbFile', 'clear'): ('usbFile.clear()', None), ('UsbFile', 'is_empty'): ('usbFile.isEmpty()', B),
     ('Radio', 'name'): ('radio.name()', S), ('Radio', 'set_group'): ('radio.setGroup({0})', None),
@@ -78,7 +82,7 @@ def replaced(node, old, new):
 
 class Translator:
     def __init__(self, source):
-        self.tree = ast.parse(source)
+        self.tree = ordinary(ast.parse(source))
         self.waits = '.wait_for_press(' in source
         self.pads, self.text_radio = {}, False
         self.jacdac = {}     # variable -> output of the Jacdac servo module
@@ -122,10 +126,14 @@ class Translator:
                     self.jacdac[n] = out.value; continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) == 'Pad':
                     self.pads[n] = ast.unparse(v.args[0]).removeprefix('PAD_'); continue
-                if isinstance(v, ast.Call) and ast.unparse(v.func) == 'machine.PWM':
+                if isinstance(v, ast.Call) and ast.unparse(v.func) in ('machine.PWM', 'PWM'):
                     pin = v.args[0].args[0].value
                     if pin not in PINS: no('impulsions sur ' + pin)
                     self.servos[n] = (pin, next((k.value.value for k in v.keywords if k.arg == 'freq'), 1000)); continue
+                if isinstance(v, ast.Call) and ast.unparse(v.func) in ('machine.ADC', 'ADC'):
+                    pin = v.args[0].args[0] if isinstance(v.args[0], ast.Call) else v.args[0]
+                    if not isinstance(pin, ast.Constant) or pin.value not in ANALOG: no('tension sur ' + ast.unparse(pin))
+                    self.servos[n] = (pin.value, 'analog16'); continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) == 'pyb.ADC':
                     self.servos[n] = (v.args[0].value, 'analog'); continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) in ('machine.Pin', 'Pin'):
@@ -253,6 +261,7 @@ class Translator:
         if self.waits and len(n.elts) > 1 and all(isinstance(x, ast.Constant) and x.value in BUTTONS for x in n.elts):
             return '[' + ', '.join(f'buttons.button(BoardButton.{BUTTONS[x.value]})' for x in n.elts) + ']', 'button[]'
         t = next((self.t(x) for x in n.elts if self.t(x)), None)
+        if t in (N, S) and {self.t(x) for x in n.elts} >= {N, S}: no('liste de nombres et de textes')
         return '[' + ', '.join(self.e(x) for x in n.elts) + ']', (t + '[]' if t else '[]')
     def x_Tuple(self, n):
         c = self.color(n)
@@ -376,6 +385,10 @@ class Translator:
                     for c in ast.walk(self.tree):
                         if isinstance(c, ast.Call) and ast.unparse(c.func) == x.name: out.append(c.args[i] if i < len(c.args) else unknown)
         return out
+    def absent(self, name):
+        """True when -1 can say that this number does not exist yet: the program never gives it a negative one."""
+        others = [x for x in self.given(name) if not (isinstance(x, ast.Constant) and x.value is None)]
+        return bool(others) and all(map(self.positive, others))
     def x_BoolOp(self, n):
         o, l = ('&&', 5) if isinstance(n.op, ast.And) else ('||', 4)
         return f' {o} '.join(self.p(v, l + 1) for v in n.values), B, l
@@ -409,6 +422,7 @@ class Translator:
                 if isinstance(y, ast.Constant): return f'{self.e(x)} {o} buttons.button(BoardButton.{BUTTONS[y.value]})', 8
             if self.t2(x) == 'position' and isinstance(y, ast.Constant):
                 return f'{self.e(x)} {o} sensors.positionValue(BoardPosition.{POSITIONS.get(y.value.lower()) or no("position " + y.value)})', 8
+        if isinstance(b, ast.Constant) and b.value is None and isinstance(a, ast.Name) and self.absent(a.id) and (self.t(a) == N or not self.t(a) and not self.final): return f'{self.e(a)} {o} -1', 8
         if isinstance(b, ast.Constant) and b.value is None: no('comparaison à None')
         return f'{self.p(a, 9)} {o} {self.p(b, 9)}', 8
     def t2(self, n):
@@ -442,12 +456,13 @@ class Translator:
             if k: return f'screen.info(ScreenInfo.{k})', N
         no('attribut ' + n.attr)
     def x_JoinedStr(self, n):
-        return self.joined([self.formatted(v.value, ast.literal_eval(v.format_spec) if v.format_spec else '')
+        return self.joined([self.formatted(v.value, ''.join(x.value if isinstance(x, ast.Constant) else no('format') for x in v.format_spec.values) if v.format_spec else '')
                             if isinstance(v, ast.FormattedValue) else v for v in n.values])
 
     # --- colours and places -------------------------------------------------------------
     def color(self, n):
         if isinstance(n, ast.Tuple) and len(n.elts) == 3:
+            if any(isinstance(x, ast.Constant) and not isinstance(x.value, int) for x in n.elts): no('tuple')
             if all(isinstance(x, ast.Constant) for x in n.elts): return '0x%02x%02x%02x' % tuple(x.value for x in n.elts)
             return 'screen.rgb(' + ', '.join(self.e(x) for x in n.elts) + ')'
         if isinstance(n, ast.Tuple): no('tuple')
@@ -632,6 +647,8 @@ class Translator:
         if m == 'error':
             w = {'Temperature': 'Thermometer'}.get(k, k)
             return f'sensors.about(SensorDetail.State, BoardSensor.{w})', S
+        if m == 'chip' and k in ('Temperature', 'Humidity', 'Pressure', 'Distance', 'Accelerometer', 'Gyroscope', 'Magnetometer', 'Light'):
+            return f'sensors.about(SensorDetail.Chip, BoardSensor.{ {"Temperature": "Thermometer"}.get(k, k)})', S
         r = SENSOR.get((k, m)) or no(f'{k}.{m}')
         return r[0].format(*a, *[''] * 3).replace(', )', ')'), r[1]
     def own_name(self, args):                          # the board announces the name it has
@@ -663,22 +680,25 @@ class Translator:
                 digits = int(x.func.value.value[3])
                 args = [ast.Call(ast.Name('round'), x.args + ([ast.Constant(digits)] if digits else []), []), *args[1:]]
             t, unit, label = self.t(args[0]), kw.get('unit'), kw.get('label')
+            at = kw.get('at') or ast.Constant('CENTER')
+            place = 'ScreenPlace.' + (PLACES.get(at.value) if isinstance(at, ast.Constant) else None or no('place de la valeur'))
             if t == S or t is None or t == 'any':
                 if t != S: self.unknown('type affiché inconnu')
                 u = '' if unit is None or getattr(unit, 'value', 0) == '' else ' + " " + ' + self.s(unit)
-                text = f'screen.text({self.e(args[0])}{u}, ScreenPlace.Center, 2{c})'
+                text = f'screen.text({self.e(args[0])}{u}, {place}, 2{c})'
+                if label and at.value != 'CENTER': no('nom d’un texte hors du centre')
                 if not label: return text, None
                 # The block of the values takes a number: the name goes over the text, in the middle.
                 name = self.s(label)
                 return f'{text}\nscreen.textAt({name}, screen.info(ScreenInfo.CenterX) - screen.textWidth({name}, 1) / 2, screen.toPixels(40), 1, 0xffffff, ScreenUnit.Pixels)', None
             u, l = self.e(unit) if unit else '""', self.s(label) if label else None
-            if col: return f'screen.value({self.e(args[0])}, {u}, {l or chr(34) * 2}, ScreenPlace.Center, {col})', None
+            if col or at.value != 'CENTER': return f'screen.value({self.e(args[0])}, {u}, {l or chr(34) * 2}, {place}{c})', None
             return f'screen.value({self.e(args[0])}' + (f', {u}' if u != '""' or l else '') + (f', {l}' if l else '') + ')', None
         a = [self.e(x) for x in args if not isinstance(x, ast.Tuple)]
         if m == 'gauge':
             lo, hi = (a[1], a[2]) if len(a) > 2 else (self.e(kw['min_val']) if 'min_val' in kw else '0', self.e(kw['max_val']) if 'max_val' in kw else '100')
             return f'screen.gauge({a[0]}, {lo}, {hi}{c})', None
-        if m == 'graph': return f'screen.graph({", ".join(a[:3])}{c})', None
+        if m == 'graph': return f'screen.graph({", ".join([*a, *(self.e(kw[x]) for x in ("min_val", "max_val") if x in kw)][:3])}{c})', None
         if m == 'bar':
             hi = a[1] if len(a) > 1 else self.e(kw['max_val']) if 'max_val' in kw else '100'
             return f'screen.bar({a[0]}, {hi}' + (f', {self.e(kw["y_offset"])}' if 'y_offset' in kw else ', 0' if c else '') + f'{c})', None
@@ -702,6 +722,9 @@ class Translator:
     def call_pin(self, o, m, args):
         pin, freq = self.servos[o]
         if freq == 'analog': return f'edge.readAnalog(EdgeAnalogPin.{pin}) * 4', N, 12
+        if freq == 'analog16':                         # 0 to 65535, from the 0 to 1023 of the block
+            if m != 'read_u16': no('broche ' + m)
+            return f'edge.readAnalog(EdgeAnalogPin.{pin}) * 64', N, 12
         if freq == 'digital':
             if m not in ('on', 'off', 'value'): no('broche ' + m)
             if m == 'value' and not args: return f'edge.read(EdgePin.{pin})', N
@@ -714,6 +737,8 @@ class Translator:
         if m == 'duty_u16' and u.isdigit(): return f'edge.writeAnalog(EdgePwmPin.{pin}, {round(int(u) / 64.06)})', None
         if m == 'duty_u16' and u.endswith('* 65535 / 100)'): return f'edge.writeAnalog(EdgePwmPin.{pin}, {self.share(args[0].args[0].left.left)})', None
         if m == 'freq': return f'edge.setFrequency(EdgePwmPin.{pin}, {self.e(args[0].args[0] if u.startswith("int(") else args[0])})', None
+        if m == 'duty_u16' and isinstance(args[0], ast.Name) and self.given(u) and all(ast.unparse(x).endswith('.read_u16()') for x in self.given(u)):
+            return f'edge.writeAnalog(EdgePwmPin.{pin}, {self.e(args[0])} / 64)', None
         no('impulsions : ' + u)
 
     # --- statements -----------------------------------------------------------------------
@@ -733,6 +758,7 @@ class Translator:
                 return self.stmt(ast.If(choice.test, [with_(choice.body)], [with_(choice.orelse)]), ind)
         if k == 'Expr':
             x = self.expr(s.value)[0]
+            if x.startswith('buttons.check('): return [f'{pad}if ({x}) {{', pad + '}']   # only to forget a press
             return [pad + line for line in x.split('\n')] if x else []
         if k == 'Return':
             if s.value is None: return [pad + 'return']
@@ -823,9 +849,8 @@ class Translator:
                 x, t, _ = self.expr(v)
             elif isinstance(v, ast.Constant) and v.value is None and isinstance(g, ast.Name):
                 t = self.types.get(self.var(g.id))
-                others = [x for x in self.given(g.id) if not (isinstance(x, ast.Constant) and x.value is None)]
                 if t is None and not self.final: continue
-                if t != N or not others or not all(map(self.positive, others)): no('None')
+                if t != N or not self.absent(g.id): no('None')
                 x = '-1'                               # a number that the measurements never give
             elif isinstance(v, ast.Constant) and v.value == '' and isinstance(g, ast.Name) and any('.wait_for_press(' in ast.unparse(x) for x in self.given(g.id)):
                 x, t = '0', 'button'

@@ -94,17 +94,27 @@ def old_variants(files):
     found = []
     for path in sorted(VARIANTS.rglob('*.ts')):
         example = path.relative_to(VARIANTS).with_suffix('').as_posix()
-        today = code_sum(source_of(files, example))
-        if today != variant(example)[1]:
-            found.append((example, today))
+        today = sums_of(files, example)
+        if variant(example)[1] not in today:
+            found.append((example, today[0]))
     return found
 
 
+def sources_of(files, example):
+    """The programs of the example. First the version written with the functional blocks, the closest to these ones."""
+    paths = (f'examples/{example}/{name}.py' for name in ('main-vittascience', 'main'))
+    return [files.read(path).decode() for path in paths if path in files.namelist()]
+
+
+def sums_of(files, example):
+    """The sums of these programs: a variant may be written from one or the other."""
+    return [code_sum(source) for source in sources_of(files, example)]
+
+
 def source_of(files, example):
-    names = files.namelist()
-    # The version written with the functional blocks is the closest to these ones.
-    name = next(n for n in (f'examples/{example}/main-vittascience.py', f'examples/{example}/main.py') if n in names)
-    return files.read(name).decode()
+    """The program that the page presents."""
+    sources, by_hand = sources_of(files, example), variant(example)
+    return next((s for s in sources if by_hand and code_sum(s) == by_hand[1]), sources[0])
 
 
 def translated(files, example):

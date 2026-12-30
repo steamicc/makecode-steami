@@ -19,5 +19,6 @@
   "io/entree-analogique": "Lit 20 fois la tension de la broche P2, toutes les 500 ms, et l'écrit dans la console.",
   "io/roi-de-la-montagne": "Joue le thème de Grieg de plus en plus vite, pendant une quarantaine de secondes.",
   "microphone/frequence": "Écrit cinq fois par seconde, dans la console, la fréquence du son le plus fort entendu, en hertz.",
-  "projets/etats-matiere": "Des particules bougent de plus en plus avec la température : solide, liquide, puis gaz."
+  "projets/etats-matiere": "Des particules bougent de plus en plus avec la température : solide, liquide, puis gaz.",
+  "ecran/visages": "Le bouton A montre le visage suivant, le bouton B le précédent : treize visages, trois signes, puis un dessin fait de rectangles."
 }
