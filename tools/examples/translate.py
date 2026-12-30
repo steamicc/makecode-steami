@@ -62,7 +62,7 @@ STATIC = {'Steami', 'Function', 'Pad'}
 CALIBRATED = {'magnetometer': 'Magnetometer', 'accelerometer': 'Accelerometer', 'microphone': 'Microphone'}
 COLORS = {'BLACK': '0x000000', 'DARK': '0x666666', 'GRAY': '0x999999', 'LIGHT': '0xbbbbbb', 'WHITE': '0xffffff', 'GREEN': '0x77ff77',
           'RED': '0xff5555', 'BLUE': '0x5555ff', 'YELLOW': '0xffff55'}
-LIBRARIES = {'steami', 'steami_screen', 'pyb', 'utime', 'time', 'random', 'math', 'machine'}
+LIBRARIES = {'steami', 'steami_screen', 'pyb', 'utime', 'time', 'random', 'math', 'machine', 'jacdac'}
 RESERVED = {'screen', 'radio', 'music', 'sensors', 'buttons', 'leds', 'pads', 'edge', 'console', 'control', 'steami', 'usbFile', 'loops', 'forever', 'pause', 'input', 'pins',
             'note', 'let', 'new', 'function', 'var', 'case', 'switch', 'default', 'this', 'class', 'enum', 'void', 'text', 'config', 'serial', 'game', 'images', 'light', 'storage', 'settings', 'range', 'helpers', 'jacdac', 'modules', 'do', 'delete', 'typeof', 'export', 'const', 'Math', 'Array', 'String', 'Number', 'melody'}
 
@@ -81,6 +81,7 @@ class Translator:
         self.tree = ast.parse(source)
         self.waits = '.wait_for_press(' in source
         self.pads, self.text_radio = {}, False
+        self.jacdac = {}     # variable -> output of the Jacdac servo module
         self.objects, self.functions, self.servos, self.colors, self.final, self.heard, self.handlers = {}, {}, {}, set(), False, {}, []
         self.types = {}      # (function or None, variable) -> type
         self.returns = {}
@@ -97,6 +98,7 @@ class Translator:
             if isinstance(s, ast.ImportFrom):
                 if s.module not in LIBRARIES: no('module ' + s.module)
                 for a in s.names:
+                    if s.module == 'jacdac' and a.name != 'Servo': no('jacdac.' + a.name)
                     if s.module == 'steami_screen' and a.name not in COLORS: no('steami_screen.' + a.name)
                     if s.module == 'steami_screen': self.colors.add(a.name)
                     if s.module == 'steami' and a.name not in CLASSES | STATIC | {'tone', 'no_tone'} and not re.fullmatch(r'PAD_P\d+', a.name): no('steami.' + a.name)
@@ -114,6 +116,10 @@ class Translator:
                 if n.startswith('steami_radio_') and isinstance(v, ast.List): continue
                 if isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id in CLASSES:
                     self.objects[n] = v.func.id; continue
+                if isinstance(v, ast.Call) and ast.unparse(v.func) == 'Servo':
+                    out = next((k.value for k in v.keywords if k.arg == 'output'), None)
+                    if v.args or len(v.keywords) != 1 or not isinstance(out, ast.Constant) or out.value not in (1, 2): no('servo Jacdac')
+                    self.jacdac[n] = out.value; continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) == 'Pad':
                     self.pads[n] = ast.unparse(v.args[0]).removeprefix('PAD_'); continue
                 if isinstance(v, ast.Call) and ast.unparse(v.func) == 'machine.PWM':
@@ -448,6 +454,9 @@ class Translator:
                 no('random.' + m)
             if o in self.objects: return self.call_object(self.objects[o], m, args, kw)
             if o in self.servos: return self.call_pin(o, m, args)
+            if o in self.jacdac:
+                if m == 'set_angle' and len(args) == 1 and not kw: return f'modules.servo{self.jacdac[o]}.setAngle({self.e(args[0])})', None
+                no('servo Jacdac ' + m)
             if o in self.pads:
                 pad = 'BoardPad.' + self.pads[o]
                 if m == 'read': return f'pads.read({pad})', N
