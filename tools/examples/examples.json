@@ -699,8 +699,8 @@
         {
           "id": "projets/reflexes",
           "title": "Le jeu de réflexes",
-          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux",
-          "page": "Jeux et défis"
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/reflexes#le-programme",
+          "page": "Le jeu de réflexes"
         },
         {
           "id": "projets/pierre-feuille-ciseaux",
@@ -911,8 +911,8 @@
         {
           "id": "projets/instrument-air",
           "title": "Un instrument à air",
-          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique",
-          "page": "Musique et sons"
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/instrument-air#le-programme",
+          "page": "Un instrument à air"
         },
         {
           "id": "projets/metronome",
@@ -929,8 +929,8 @@
         {
           "id": "projets/morse-micro",
           "title": "Écouter du Morse",
-          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique",
-          "page": "Musique et sons"
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/morse-micro#le-programme",
+          "page": "Écouter du Morse"
         }
       ]
     },
