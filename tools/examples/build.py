@@ -174,6 +174,8 @@ def page(version, example, program, about, hardware, credits):
     if hardware:
         out.append(f'**Matériel :** {hardware}\n')
     out.append('```blocks\n' + program + '```\n')
+    if 'modules.servo' in program:
+        out.append('```package\njacdac-servo\n```\n')
     if 'url' in example:
         out.append(f'En savoir plus : [{example["page"]}]({example["url"]}).\n')
     source = f'https://github.com/steamicc/micropython-steami-sample/tree/{version}/examples/{example["id"]}'

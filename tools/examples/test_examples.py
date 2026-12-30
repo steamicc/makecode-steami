@@ -1,6 +1,6 @@
 import unittest
 
-from build import described, shortened
+from build import described, page, shortened
 from translate import Unsupported, translate
 
 HEAD = '''from steami import Buttons, Led, Screen
@@ -71,6 +71,20 @@ class Translate(unittest.TestCase):
         self.assertIn('let values: number[] = []\nvalues = []\n', got)
         got = translate('values = []\nvalues.append(1)\nprint(len(values))\n')
         self.assertNotIn('\nvalues = []', got)
+
+    def test_a_jacdac_servo(self):
+        got = translate('from jacdac import Servo\njacdac_servo_2 = Servo(output=2)\nOPEN = 90\njacdac_servo_2.set_angle(OPEN)\njacdac_servo_2.set_angle(0)\n')
+        self.assertIn('modules.servo2.setAngle(', got)
+        self.assertIn('modules.servo2.setAngle(0)', got)
+        for source in ('from jacdac import Button\n', 'from jacdac import Servo\ns = Servo()\n',
+                       'from jacdac import Servo\ns = Servo(output=1)\ns.off()\n'):
+            with self.assertRaises(Unsupported):
+                translate(source)
+
+    def test_the_page_of_a_jacdac_servo_adds_the_extension(self):
+        example = {'id': 'a/b', 'title': 'T'}
+        self.assertIn('```package\njacdac-servo\n```', page('v1', example, 'modules.servo1.setAngle(0)\n', ['A.'], '', ''))
+        self.assertNotIn('```package', page('v1', example, 'pause(1)\n', ['A.'], '', ''))
 
     def test_what_has_no_block_is_refused(self):
         with self.assertRaises(Unsupported):
