@@ -1,6 +1,6 @@
 {
-  "version": "v1.87.1",
-  "sha256": "b72419a20974ebf8f40f6e710f5f66ac6718c8bc6698be451b115ebd4aa85cbd",
+  "version": "v1.87.2",
+  "sha256": "8411007624c329827ed867c6e2a7994f04d357d4cabeebbe04d1899a9ade3b3a",
   "skip": {
     "activites/buzzer-self-test": "the microphone of the simulator does not hear the buzzer: it always says that it failed"
   },
@@ -391,6 +391,12 @@
           "title": "Titre, valeur et barre",
           "url": "https://wiki.steami.cc/docs/software/micropython/explorer/ecran/widgets/titre-valeur-barre",
           "page": "Titre, valeur et barre"
+        },
+        {
+          "id": "ecran/deux-valeurs",
+          "title": "Deux valeurs côte à côte",
+          "url": "https://wiki.steami.cc/docs/software/micropython/explorer/ecran/widgets/titre-valeur-barre#deux-valeurs-côte-à-côte",
+          "page": "Deux valeurs côte à côte"
         },
         {
           "id": "ecran/jauge",
