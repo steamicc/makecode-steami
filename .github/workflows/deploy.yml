@@ -52,7 +52,7 @@ jobs:
                   site=true
                   if [ -n "$NUMBER" ]; then
                       files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
-                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/scripts/check-static-site\.sh|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/(package|targetconfig)\.json|tools/examples/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
+                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/scripts/check-static-site\.sh|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/sim/.*|pxt-steami/(package|targetconfig)\.json|tools/boards/.*|tools/examples/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
                   fi
                   echo "site=$site" | tee -a "$GITHUB_OUTPUT"
 
@@ -117,6 +117,10 @@ jobs:
             - run: npm ci && npx playwright install --only-shell chromium
               working-directory: tools/examples
             - run: node tools/examples/pictures.cjs static
+            # An older version, deployed again by hand, does not have it.
+            - name: Try two boards that talk by radio
+              if: hashFiles('tools/boards/try.cjs') != ''
+              run: node tools/boards/try.cjs static
             - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
               with:
                   path: static

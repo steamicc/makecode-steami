@@ -100,7 +100,7 @@ package : staticpkg
 	@# The pages without the editor read the texts of the site too. pxt writes embed.js again at each package,
 	@# without a semicolon at the end.
 	echo ';' >> static/embed.js
-	cat pxt-steami/embed-texts.js >> static/embed.js
+	cat pxt-steami/embed-texts.js pxt-steami/embed-boards.js >> static/embed.js
 	node tools/sharing/pages.mjs static
 	@# /docs/reference/ leads to /docs/reference.html.
 	node tools/site/trailing-slash.mjs static
