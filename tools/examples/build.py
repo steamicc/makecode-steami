@@ -6,6 +6,7 @@ example its title and its page of the wiki, from the catalogue of the MicroPytho
 
     build.py                       write pxt-steami/docs/examples/ and pxt-steami/docs/gallery/
     build.py --follow [vX.Y.Z]     first take this release, or the latest one, and the titles of today
+    build.py --variants            only list the programs of variants/ whose original has changed
 """
 import ast
 import hashlib
@@ -40,6 +41,10 @@ LAST_ROWS = {
     'Idées de projets': 'letssteam-projets',
     'Inclusion et équité': 'letssteam-inclusion',
 }
+# The programs written by hand, for the few that the translation leaves far from what one writes with blocks:
+# <example>.ts replaces the translation. Its first line keeps the sum of the program that it was written from.
+VARIANTS = HERE / 'variants'
+VARIANT_HEAD = re.compile(r'// Written by hand from the program with this sum: ([0-9a-f]{12})\n')
 ROW_MIN = 3  # a shorter row has no place on the home page: its examples stay in the list and the search
 GENERATED = '<!-- Written by tools/examples/build.py: do not edit. -->\n\n'
 
@@ -67,12 +72,46 @@ def archive(version, sha256=None):
     return zipfile.ZipFile(io.BytesIO(data)), found
 
 
-def translated(files, example):
-    """The program in TypeScript, or None, with its Python source, or why it has none."""
+def code_sum(source):
+    """What tells that a program has changed: its code, not the text that presents it."""
+    first = ast.parse(source).body[0]
+    skip = first.end_lineno if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) else 0
+    return hashlib.sha256('\n'.join(source.split('\n')[skip:]).strip().encode()).hexdigest()[:12]
+
+
+def variant(example):
+    """The program written by hand for this example and the sum of its original, or None."""
+    path = VARIANTS / f'{example}.ts'
+    if not path.exists():
+        return None
+    text = path.read_text()
+    head = VARIANT_HEAD.match(text) or sys.exit(f'{path.relative_to(HERE)}: its first line does not say the sum of its original.')
+    return text[head.end():], head[1]
+
+
+def old_variants(files):
+    """The variants whose original has changed since they were written, with the sum of today."""
+    found = []
+    for path in sorted(VARIANTS.rglob('*.ts')):
+        example = path.relative_to(VARIANTS).with_suffix('').as_posix()
+        today = code_sum(source_of(files, example))
+        if today != variant(example)[1]:
+            found.append((example, today))
+    return found
+
+
+def source_of(files, example):
     names = files.namelist()
     # The version written with the functional blocks is the closest to these ones.
     name = next(n for n in (f'examples/{example}/main-vittascience.py', f'examples/{example}/main.py') if n in names)
-    source = files.read(name).decode()
+    return files.read(name).decode()
+
+
+def translated(files, example):
+    """The program in TypeScript, or None, with its Python source, or why it has none."""
+    source = source_of(files, example)
+    if by_hand := variant(example):
+        return by_hand[0], source
     try:
         return translate(source), source
     except Unsupported as why:
@@ -179,7 +218,8 @@ def page(version, example, program, about, hardware, credits):
     if 'url' in example:
         out.append(f'En savoir plus : [{example["page"]}]({example["url"]}).\n')
     source = f'https://github.com/steamicc/micropython-steami-sample/tree/{version}/examples/{example["id"]}'
-    out.append(f'Programme traduit automatiquement de sa version en MicroPython, [{example["id"]}]({source}).\n')
+    how = 'Programme écrit pour les blocs, à partir de' if variant(example['id']) else 'Programme traduit automatiquement de'
+    out.append(f'{how} sa version en MicroPython, [{example["id"]}]({source}).\n')
     if credits:
         out.append(credits + '\n')
     return '\n'.join(out)
@@ -204,6 +244,8 @@ def build():
         folder.mkdir(exist_ok=True)
         for old in folder.glob('*.md'):
             old.unlink()
+    for example, today in old_variants(files):
+        print(f'::warning::variants/{example}.ts: its MicroPython program has changed (its sum is now {today}). Compare them.')
     texts = json.loads(TEXTS.read_text())
     if stray := set(texts) - {e['id'] for r in rows for e in r['examples']}:
         sys.exit(f'texts.json speaks of examples that are not here: {", ".join(sorted(stray))}')
@@ -248,6 +290,11 @@ def build():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--variants']:
+        pin = json.loads(PIN.read_text())
+        for example, today in old_variants(archive(pin['version'], pin['sha256'])[0]):
+            print(f'- `{example}`: the sum of its MicroPython program is now `{today}`')
+        sys.exit()
     if sys.argv[1:2] == ['--follow']:
         follow(sys.argv[2] if len(sys.argv) > 2 else None)
     build()
