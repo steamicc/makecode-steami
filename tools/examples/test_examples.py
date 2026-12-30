@@ -75,6 +75,35 @@ class Translate(unittest.TestCase):
         self.assertIn('console.log(convertToText(n) + n)', translate("n = 2\nprint(f'{n}{n}')\n"))
         self.assertIn('console.log("Total : " + (n + 1))', translate("n = 2\nprint('Total :', n + 1)\n"))
 
+    def test_a_button_asked_in_the_last_loop_becomes_an_event(self):
+        loop = HEAD + "from time import sleep_ms\nn = 0\nwhile True:\n"
+        got = translate(loop + "    if steami_buttons.was_pressed('A'):\n        n = n + 1\n        print(n)\n    sleep_ms(20)\n")
+        self.assertIn('buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {\n    n += 1\n    console.log(n)\n})', got)
+        self.assertNotIn('forever', got)               # it would only wait
+        got = translate(loop + "    if steami_buttons.was_pressed('A') or steami_buttons.was_pressed('B'):\n        n = 1\n    elif steami_buttons.was_pressed('MENU'):\n        n = 2\n    print(n)\n    sleep_ms(20)\n")
+        for button in ('A', 'B', 'Menu'): self.assertIn(f'buttons.onEvent(BoardButton.{button}, ButtonEvent.Pressed', got)
+        self.assertIn('forever(function () {\n    console.log(n)\n    pause(20)\n})', got)
+        got = translate(loop + "    if steami_buttons.was_pressed('A') and n < 5:\n        n += 1\n    print(n)\n")
+        self.assertIn('ButtonEvent.Pressed, function () {\n    if (n < 5) {\n        n += 1\n    }\n})', got)
+
+    def test_a_button_stays_in_the_loop_where_an_event_would_act_otherwise(self):
+        def refused(loop, before=''):
+            got = translate(HEAD + 'from time import sleep_ms\nfrom steami import tone\nn = 0\nm = 0\n' + before + 'while True:\n' + loop)
+            self.assertNotIn('onEvent', got)
+            self.assertIn('forever', got)
+        press = "    if steami_buttons.was_pressed('A'):\n"
+        refused(press + "        n = 1\n        sleep_ms(500)\n        n = 0\n    print(n)\n")                 # the action waits
+        refused(press + "        slow()\n    print(n)\n", 'def slow():\n    sleep_ms(500)\n')
+        refused(press + "        n = 1\n    else:\n        n = 2\n    print(n)\n")
+        refused("    n = 0\n" + press + "        n = 5\n    print(n)\n")                                     # set again at each turn
+        refused(press + "        n = 5\n    if n > 0:\n        tone(440, 40)\n        n -= 1\n    print(m)\n")   # in the middle of a turn
+        refused(press + "        n = 1\n    if steami_buttons.get_presses('A') > 2:\n        print(n)\n")      # read twice
+        refused(press + "        n = 1\n    print(n)\n", 'sleep_ms(2000)\n')                                # a press during the start
+
+    def test_an_event_still_counts_for_the_sign_of_a_number(self):
+        got = translate(HEAD + "n = 0\nwhile True:\n    if steami_buttons.was_pressed('A'):\n        n = n - 1\n    print(n % 5)\n")
+        self.assertIn('(n % 5 + 5) % 5', got)
+
     def test_a_text_without_a_new_line(self):
         self.assertIn('console.write(".")', translate("print('.', end='')\n"))
         self.assertIn('console.logValue("Malades", malades)', translate("malades = 3\nprint('@Graph:Malades:' + str(malades) + '|')\n"))
