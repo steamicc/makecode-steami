@@ -1,7 +1,8 @@
 /*
  * Added at the end of embed.js by `make package`, for the pages that draw blocks without the editor: the
  * documentation, and docs.html, which draws the programs of the wiki. As loadEditorTexts() of editor/extension.ts, it
- * completes the texts of MakeCode with locales/<language>/target-strings.json, before the first block is drawn.
+ * completes the texts of MakeCode with locales/<language>/target-strings.json, before the first block is drawn. Those
+ * of the simulator (sim-strings.json) are for run.html, which the wiki shows in a frame.
  */
 (function () {
     var start = window.ksRunnerWhenLoaded;
@@ -14,18 +15,25 @@
                 // « fr-FR » in most browsers: the folder is locales/fr, as for siteLanguage() of the editor.
                 var code = pxt.Util.userLanguage().split('-')[0].toLowerCase();
                 if (/^en/.test(code)) return undefined;
-                return pxt.Util.httpGetJsonAsync(
-                    pxt.webConfig.commitCdnUrl +
-                        'locales/' +
-                        code +
-                        '/target-strings.json',
+                return Promise.all(
+                    ['target', 'sim'].map(function (name) {
+                        return pxt.Util.httpGetJsonAsync(
+                            pxt.webConfig.commitCdnUrl +
+                                'locales/' +
+                                code +
+                                '/' +
+                                name +
+                                '-strings.json',
+                        );
+                    }),
                 )
                     .then(function (texts) {
                         pxt.Util.setLocalizedStrings(
                             Object.assign(
                                 {},
+                                texts[1],
                                 pxt.Util.getLocalizedStrings(),
-                                texts,
+                                texts[0],
                             ),
                         );
                     })

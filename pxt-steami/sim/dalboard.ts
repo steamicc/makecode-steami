@@ -46,6 +46,10 @@ namespace pxsim {
                     this.bus.queue(ev.id, ev.eventid, ev.value);
                     break;
                 }
+                case 'radiopacket': {
+                    this.boardRadio.receivePacket(msg as any);
+                    break;
+                }
                 case 'serial': {
                     let data = (<SimulatorSerialMessage>msg).data || '';
                     // TODO
@@ -56,6 +60,8 @@ namespace pxsim {
 
         initAsync(msg: SimulatorRunMessage): Promise<void> {
             super.initAsync(msg);
+
+            this.boardRadio.setProgram(msg.code);
 
             const options = (msg.options || {}) as pxt.RuntimeOptions;
 
