@@ -691,6 +691,12 @@
           "page": "Un dé à secouer"
         },
         {
+          "id": "projets/reflexes",
+          "title": "Le jeu de réflexes",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux",
+          "page": "Jeux et défis"
+        },
+        {
           "id": "projets/pierre-feuille-ciseaux",
           "title": "Pierre, feuille, ciseaux",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/jeux/pierre-feuille-ciseaux#le-programme",
@@ -897,6 +903,12 @@
           "page": "Accordeur"
         },
         {
+          "id": "projets/instrument-air",
+          "title": "Un instrument à air",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique",
+          "page": "Musique et sons"
+        },
+        {
           "id": "projets/metronome",
           "title": "Un métronome",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/metronome#le-programme",
@@ -907,6 +919,12 @@
           "title": "Envoyer des messages en code Morse",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/envoyer-du-morse#le-programme",
           "page": "Envoyer du Morse"
+        },
+        {
+          "id": "projets/morse-micro",
+          "title": "Écouter du Morse",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique",
+          "page": "Musique et sons"
         }
       ]
     },
@@ -930,8 +948,8 @@
         {
           "id": "projets/visage-confort",
           "title": "Un visage pour le confort",
-          "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets",
-          "page": "Objets et animations"
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/visage-confort#le-programme",
+          "page": "Un visage pour le confort"
         },
         {
           "id": "projets/respiration",
@@ -1040,8 +1058,8 @@
         {
           "id": "inovmicro/i16-station-emettrice",
           "title": "Station météo à plusieurs cartes, carte émettrice",
-          "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs",
-          "page": "À plusieurs cartes"
+          "url": "https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i16-station-meteo-radio",
+          "page": "Créer une station météo à plusieurs cartes"
         },
         {
           "id": "activites/ble-steami-adv",
