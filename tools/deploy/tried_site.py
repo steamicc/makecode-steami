@@ -14,6 +14,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 # The files where pxt writes the version of the editor.
 VERSIONED = ['target.js', 'target.json', 'targetlight.js', 'targetlight.json']
@@ -28,7 +29,10 @@ def git(*args):
 
 
 def api(path):
-    return json.loads(subprocess.run(['gh', 'api', path], check=True, capture_output=True, text=True).stdout)
+    # Not gh: the container of release.yml does not have it.
+    headers = {'Authorization': f'Bearer {os.environ["GH_TOKEN"]}', 'Accept': 'application/vnd.github+json'}
+    with urlopen(Request(f'https://api.github.com/{path}', headers=headers), timeout=30) as answer:
+        return json.load(answer)
 
 
 def find(repository, commit, tree, api=api):
