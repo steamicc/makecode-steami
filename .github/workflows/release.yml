@@ -14,6 +14,7 @@ jobs:
             image: letssteam/makecode-toolchain:latest
             options: --user 1001 --security-opt no-new-privileges
         permissions:
+            actions: read # to find the site tried on the pull request
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on released issues
             pull-requests: write # to be able to comment on released pull requests
@@ -50,8 +51,20 @@ jobs:
               with:
                 token: ${{ steps.generate_token.outputs.token }}
 
-            - run: npm run setup
-            - run: npm run ci
+            # The pull request has built and tried the editor from these very files: only semantic-release is installed.
+            # At the first doubt, the editor is built before the release.
+            - name: Already tried on the pull request?
+              id: tried
+              continue-on-error: true
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: python3 tools/deploy/tried_site.py find
+            - if: steps.tried.outcome == 'success'
+              run: npm ci
+            - if: steps.tried.outcome != 'success'
+              run: npm run setup
+            - if: steps.tried.outcome != 'success'
+              run: npm run ci
             - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
               run: npm audit signatures
             - name: Release
