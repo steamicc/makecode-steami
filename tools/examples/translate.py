@@ -919,8 +919,70 @@ class Translator:
         body = kept
         last = body[-1] if body else None
         if isinstance(last, ast.While) and ast.unparse(last.test) == 'True' and not self.leaves(last.body):
-            return self.block(body[:-1], 0) + ['forever(function () {', *self.block(last.body, 1), '})']
+            presses, loop = self.presses(body[:-1], last.body)
+            out = self.block(body[:-1], 0)
+            for button, action in presses: out += [f'buttons.onEvent(BoardButton.{BUTTONS[button]}, ButtonEvent.Pressed, function () {{', *self.block(action, 1), '})']
+            inside = self.block(loop, 1)
+            if all(isinstance(l, str) and re.fullmatch(r' *pause\(\d+\)', l) for l in inside): return out     # only there to keep Python busy
+            return out + ['forever(function () {', *inside, '})']
         return self.block(body, 0)
+    def presses(self, start, loop):
+        """The buttons that the loop asks, as events, and what is left of the loop. An event acts at any time, even while
+        the loop waits: the buttons stay in the loop when this would change what the program does."""
+        found, kept = [], []
+        for s in loop:
+            got = self.pressed(s) if isinstance(s, ast.If) else None
+            if got: found += got
+            else: kept.append(s)
+        asked = {'was_pressed', 'was_released', 'get_presses', 'wait_for_press'}
+        actions = [s for _, action in found for s in action]
+        others = [x for x in self.steps([*start, *kept, *actions]) if isinstance(x, ast.Attribute) and x.attr in asked]
+        if not found or others or self.waits_in(start) or self.waits_in(actions): return [], loop
+        changed = self.changes(actions)
+        for s in kept:                                 # set again at each turn: the value of the event would be lost
+            if isinstance(s, ast.Assign) and {g.id for g in s.targets if isinstance(g, ast.Name)} & changed - {x.id for x in ast.walk(s.value) if isinstance(x, ast.Name)}: return [], loop
+        turn = ['wait' if self.is_wait(x) else x.id for x in self.steps(kept) if self.is_wait(x) or isinstance(x, ast.Name) and x.id in changed]
+        while turn and turn[-1] == 'wait': turn.pop()
+        if any(x == 'wait' and set(turn[:i]) & set(turn[i:]) - {'wait'} for i, x in enumerate(turn)): return [], loop
+        return found, kept
+    def pressed(self, s):
+        """[(button, what to do)] when the test only asks if buttons were pressed, else None."""
+        def buttons(t):
+            if isinstance(t, ast.BoolOp) and isinstance(t.op, ast.Or):
+                each = [buttons(v) for v in t.values]
+                return [b for x in each for b in x] if all(each) else None
+            if isinstance(t, ast.Call) and isinstance(t.func, ast.Attribute) and t.func.attr == 'was_pressed' and self.objects.get(ast.unparse(t.func.value)) == 'Buttons' \
+                    and len(t.args) == 1 and isinstance(t.args[0], ast.Constant) and t.args[0].value in BUTTONS: return [t.args[0].value]
+        test, action = s.test, s.body
+        if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And) and not s.orelse:
+            rest = test.values[1:]
+            test, action = test.values[0], [ast.If(rest[0] if len(rest) == 1 else ast.BoolOp(ast.And(), rest), s.body, [])]
+        which = buttons(test)
+        if not which: return None
+        after = []
+        if s.orelse:
+            after = self.pressed(s.orelse[0]) if len(s.orelse) == 1 and isinstance(s.orelse[0], ast.If) else None
+            if not after: return None
+        return [(b, action) for b in which] + after
+    def steps(self, nodes, seen=()):
+        """Everything that runs, in the order of the program, with the inside of its functions."""
+        for n in nodes:
+            yield from self.steps([n.value, *n.targets] if isinstance(n, ast.Assign) else ast.iter_child_nodes(n), seen)
+            yield n
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in self.functions and n.func.id not in seen:
+                mine = self.locals[n.func.id]
+                yield from (x for x in self.steps(self.functions[n.func.id].body, (*seen, n.func.id)) if not (isinstance(x, ast.Name) and x.id in mine))
+    def is_wait(self, n):
+        return isinstance(n, ast.Call) and bool(re.search(r'(?:^|\.)(?:sleep\w*|wait_\w+|calibrate\w*|scroll\w*|scan\w*|tone|play\w*|beep)$', ast.unparse(n.func)))
+    def waits_in(self, body): return any(map(self.is_wait, self.steps(body)))
+    def changes(self, body):
+        """The variables that these lines change, lists included."""
+        out = set()
+        for x in self.steps(body):
+            if isinstance(x, ast.Subscript) and isinstance(x.ctx, ast.Store) or isinstance(x, ast.Attribute) and x.attr in ('append', 'insert', 'extend', 'pop', 'clear', 'remove'):
+                out |= {y.id for y in ast.walk(x.value) if isinstance(y, ast.Name) and y.id not in self.objects}
+            elif isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store): out.add(x.id)
+        return out
     def events(self, body):
         out, i = [], 0
         while i < len(body):
