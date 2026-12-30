@@ -1,6 +1,6 @@
 import unittest
 
-from build import described, page, shortened
+from build import VARIANTS, code_sum, described, page, shortened, variant
 from translate import Unsupported, translate
 
 HEAD = '''from steami import Buttons, Led, Screen
@@ -169,6 +169,26 @@ class Describe(unittest.TestCase):
 
     def test_a_card_keeps_whole_sentences(self):
         self.assertEqual(shortened(['Un.', 'Deux.', 'x' * 300]), 'Un. Deux.')
+
+
+class Variants(unittest.TestCase):
+    def test_each_one_keeps_the_sum_of_its_original(self):
+        files = list(VARIANTS.rglob('*.ts'))
+        self.assertTrue(files)
+        for path in files:
+            program, _ = variant(path.relative_to(VARIANTS).with_suffix('').as_posix())
+            self.assertNotIn('Written by hand', program)
+            self.assertTrue(program.endswith('\n'))
+
+    def test_only_the_code_counts_in_the_sum(self):
+        self.assertEqual(code_sum('"""Titre.\n\nTexte.\n"""\n\nx = 1\n'), code_sum('"""Autre titre."""\n\nx = 1\n'))
+        self.assertNotEqual(code_sum('"""Titre."""\nx = 1\n'), code_sum('"""Titre."""\nx = 2\n'))
+
+    def test_the_page_says_how_the_program_was_written(self):
+        said = lambda i: page('v1.0.0', {'id': i, 'title': 'T'}, 'x\n', ['A.'], '', '')
+        self.assertIn('Programme écrit pour les blocs', said('projets/boule-magique'))
+        self.assertIn('Programme traduit automatiquement', said('bases/variables'))
+        self.assertIn('micropython-steami-sample/tree/v1.0.0/examples/projets/boule-magique', said('projets/boule-magique'))
 
 
 if __name__ == '__main__':

@@ -221,6 +221,38 @@ jobs:
               if: steps.deploy.outcome == 'failure'
               uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
+    # A program of tools/examples/variants is not translated: when its original changes,
+    # somebody has to compare them. One issue at a time, and nothing here fails the deployment.
+    variants:
+        name: Compare the programs written by hand
+        needs: deploy
+        if: github.event_name == 'workflow_dispatch'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        continue-on-error: true
+        permissions:
+            contents: read
+            issues: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ inputs.ref }}
+                  persist-credentials: false
+            - name: Open an issue when an original has changed
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TITLE: 'Examples: compare the programs written by hand with their originals'
+              run: |
+                  changed=$(python3 tools/examples/build.py --variants)
+                  [ -n "$changed" ] || exit 0
+                  open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq length)
+                  [ "$open" = 0 ] || exit 0
+                  gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body "The MicroPython program of these examples has changed since \`tools/examples/variants\` was written:
+
+                  $changed
+
+                  Bring the change to the variant if it matters, then write the new sum on its first line."
+
     # The Blocks pages of the wiki show the programs of this site: its bot refreshes
     # them. It also runs once a day: nothing here fails the deployment.
     wiki:
