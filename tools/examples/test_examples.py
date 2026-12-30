@@ -42,7 +42,38 @@ class Translate(unittest.TestCase):
 
     def test_a_rounded_number_in_a_text(self):
         got = translate("a = 1.25\nprint('{:.1f} V, {:.0f}'.format(a, a))\n")
-        self.assertIn('convertToText(Math.roundDecimals(a, 1)) + " V, " + convertToText(Math.round(a))', got)
+        self.assertIn('Math.roundDecimals(a, 1) + " V, " + Math.round(a)', got)
+
+    def test_a_variable_that_changes_by_a_number(self):
+        self.assertIn('n += 1\n', translate('n = 0\nn = n + 1\nprint(n)\n'))
+        self.assertIn('n += -1\n', translate('n = 0\nn = n - 1\nprint(n)\n'))
+        self.assertIn('n += -2\n', translate('n = 0\nn -= 2\nprint(n)\n'))
+        self.assertIn('n += a * 2\n', translate('n = 0\na = 3\nn = n + a * 2\nprint(n)\n'))
+        # The blocks have no "change by" for a text, and would write 0 - a here.
+        self.assertIn('t = t + "a"\n', translate("t = ''\nt = t + 'a'\nprint(t)\n"))
+        self.assertIn('n = n - a\n', translate('n = 0\na = 3\nn = n - a\nprint(n)\n'))
+        self.assertIn('n = n - a - 1\n', translate('n = 0\na = 3\nn = n - a - 1\nprint(n)\n'))
+
+    def test_a_whole_number_in_a_list_is_not_cut(self):
+        names = "import random\nnames = ['a', 'b']\n"
+        self.assertIn('names[i]', translate(names + 'i = 0\ni = (i + 1) % len(names)\nprint(names[int(i)])\n'))
+        self.assertIn('names[i]', translate(names + 'i = random.randint(0, 1)\nprint(names[int(i)])\n'))
+        self.assertIn('names[Math.trunc(i)]', translate(names + 'i = 1\ni = i / 2\nprint(names[int(i)])\n'))
+        self.assertIn('names[Math.trunc(i)]', translate(names + 'from steami import Distance\nd = Distance()\ni = d.read()\nprint(names[int(i)])\n'))
+
+    def test_a_list_that_gets_a_decimal_number_is_cut(self):
+        names = "names = ['a', 'b']\nplaces = [0]\n"
+        self.assertIn('names[places[0]]', translate(names + 'print(names[int(places[0])])\n'))
+        self.assertIn('names[Math.trunc(places[0])]', translate(names + 'places[0] = 0.5\nprint(names[int(places[0])])\n'))
+        self.assertIn('names[Math.trunc(places[1])]', translate(names + 'places.append(0.5)\nprint(names[int(places[1])])\n'))
+
+    def test_a_line_of_several_values_is_one_text(self):
+        self.assertIn('console.log("Total : " + n + " mm")', translate("n = 2\nprint('Total :', n, 'mm')\n"))
+        self.assertIn('console.log(n + " " + n)', translate('n = 2\nprint(n, n)\n'))
+        self.assertIn('console.log("a b")', translate("print('a', 'b')\n"))
+        # Two numbers side by side: one stays a text, or JavaScript adds them.
+        self.assertIn('console.log(convertToText(n) + n)', translate("n = 2\nprint(f'{n}{n}')\n"))
+        self.assertIn('console.log("Total : " + (n + 1))', translate("n = 2\nprint('Total :', n + 1)\n"))
 
     def test_a_text_without_a_new_line(self):
         self.assertIn('console.write(".")', translate("print('.', end='')\n"))
