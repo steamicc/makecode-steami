@@ -33,9 +33,12 @@ LEVELS = {'debutant': 1, 'intermediaire': 2, 'avance': 3}
 HAND_ROWS = {
     'premiers': {
         "Fiches Let's STEAM": 'letssteam',
-        'Idées de projets': 'letssteam-projets',
-        'Inclusion et équité': 'letssteam-inclusion',
     }
+}
+# The rows written by hand that close the home page, after all the examples.
+LAST_ROWS = {
+    'Idées de projets': 'letssteam-projets',
+    'Inclusion et équité': 'letssteam-inclusion',
 }
 ROW_MIN = 3  # a shorter row has no place on the home page: its examples stay in the list and the search
 GENERATED = '<!-- Written by tools/examples/build.py: do not edit. -->\n\n'
@@ -149,7 +152,7 @@ def galleries(rows):
         if len(row['examples']) >= ROW_MIN:
             found[row['name']] = f'gallery/{row["key"]}'
         found.update(HAND_ROWS.get(row['key'], {}))
-    return found
+    return found | LAST_ROWS
 
 
 def slug(example):
