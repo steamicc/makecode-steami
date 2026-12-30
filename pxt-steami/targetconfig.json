@@ -15,8 +15,6 @@
     "galleries": {
         "Premiers programmes": "gallery/premiers",
         "Fiches Let's STEAM": "letssteam",
-        "Idées de projets": "letssteam-projets",
-        "Inclusion et équité": "letssteam-inclusion",
         "Bases de la programmation": "gallery/bases",
         "Mesurer avec les capteurs": "gallery/mesurer",
         "Premiers montages": "gallery/montages",
@@ -38,6 +36,8 @@
         "Cybersécurité": "gallery/cyber",
         "Réseaux de cartes": "gallery/scenarios",
         "Mesurer la consommation": "gallery/consommation",
-        "Calibrer les capteurs": "gallery/calibrer"
+        "Calibrer les capteurs": "gallery/calibrer",
+        "Idées de projets": "letssteam-projets",
+        "Inclusion et équité": "letssteam-inclusion"
     }
 }
