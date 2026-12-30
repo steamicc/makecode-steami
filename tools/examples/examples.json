@@ -1,6 +1,6 @@
 {
-  "version": "v1.83.0",
-  "sha256": "edbb7c1ea4c7d9d1eeddaaa06a4f52436a6a29ee062ce3753dfef17c6378bbee",
+  "version": "v1.84.0",
+  "sha256": "810486f4d2ae687e3e6936dbb295a9568d69cd8197aec023974f12a8ac6eec74",
   "skip": {
     "activites/buzzer-self-test": "the microphone of the simulator does not hear the buzzer: it always says that it failed"
   },
@@ -37,7 +37,7 @@
     },
     {
       "id": "mcp23009e/morse-code",
-      "title": "Le code Morse",
+      "title": "Le décodeur Morse",
       "url": "https://wiki.steami.cc/docs/software/micropython/projets/musique/morse-code#le-programme",
       "page": "Le décodeur Morse"
     }
@@ -928,6 +928,12 @@
           "page": "Une bougie à souffler"
         },
         {
+          "id": "projets/visage-confort",
+          "title": "Un visage pour le confort",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets",
+          "page": "Objets et animations"
+        },
+        {
           "id": "projets/respiration",
           "title": "Une respiration guidée",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/objets/respiration#le-programme",
@@ -1030,6 +1036,12 @@
           "title": "Simuler une épidémie par radio",
           "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs/epidemie#le-programme",
           "page": "Simuler une épidémie par radio"
+        },
+        {
+          "id": "inovmicro/i16-station-emettrice",
+          "title": "Station météo à plusieurs cartes, carte émettrice",
+          "url": "https://wiki.steami.cc/docs/software/micropython/projets/plusieurs",
+          "page": "À plusieurs cartes"
         },
         {
           "id": "activites/ble-steami-adv",
