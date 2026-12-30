@@ -205,11 +205,22 @@ class Translator:
         if t == 'position': return f'sensors.positionName({text})'
         if t == 'button': return f'buttons.buttonName({text})'
         return f'convertToText({text})'
-    def formatted(self, n, spec):                      # {:.1f}
-        if not spec: return self.s(n)
-        digits = re.fullmatch(r'\.(\d)f', spec) or no('format ' + spec)
-        return f'convertToText({self.rounded(n, int(digits[1]))})'
-    def rounded(self, n, digits): return f'Math.roundDecimals({self.e(n)}, {digits})' if digits else f'Math.round({self.e(n)})'
+    def formatted(self, n, spec):                      # {:.1f} -> str(round(n, 1))
+        if spec:
+            digits = int((re.fullmatch(r'\.(\d)f', spec) or no('format ' + spec))[1])
+            n = ast.Call(ast.Name('round'), [n, *([ast.Constant(digits)] if digits else [])], [])
+        return ast.Call(ast.Name('str'), [n], [])
+    def joined(self, parts):
+        """One text from several: the fixed texts that touch make one block, and a number needs no conversion."""
+        out = []
+        for x in parts:
+            fixed = isinstance(x, ast.Constant) and isinstance(x.value, str)
+            if fixed and out and isinstance(out[-1], ast.Constant): out[-1] = ast.Constant(out[-1].value + x.value)
+            else: out.append(x)
+        if not out: return '""', S
+        whole = out[0]
+        for x in out[1:]: whole = ast.BinOp(whole, ast.Add(), x)
+        return self.expr(whole)
     def pieces(self, n):                               # 'a {} b'.format(x) -> texts and values
         parts, values = re.split(r'\{(?::([^}]*))?\}', n.func.value.value), list(n.args)
         for i, part in enumerate(parts):
@@ -218,8 +229,7 @@ class Translator:
                 if part: yield part, None
             else: yield values.pop(0), part or ''
     def format(self, n):
-        out = [json.dumps(x, ensure_ascii=False) if spec is None else self.formatted(x, spec) for x, spec in self.pieces(n)]
-        return ' + '.join(out), S, 11 if len(out) > 1 else 20
+        return self.joined([ast.Constant(x) if spec is None else self.formatted(x, spec) for x, spec in self.pieces(n)])
 
     def expr(self, n):
         m = getattr(self, 'x_' + type(n).__name__, None) or no(type(n).__name__)
@@ -325,6 +335,23 @@ class Translator:
         seen = (*seen, n.id)
         given = self.given(n.id)
         return bool(given) and all(self.positive(x, seen) for x in given)
+    def whole(self, n, seen=()):
+        """True when the number, or every number of the list, surely has no decimals: its int() is only there for Python."""
+        ok = lambda x: self.whole(x, seen)
+        if isinstance(n, ast.Constant): return isinstance(n.value, int)
+        if isinstance(n, ast.UnaryOp): return ok(n.operand)
+        if isinstance(n, ast.List): return all(map(ok, n.elts))
+        if isinstance(n, ast.Subscript): return ok(n.value)
+        if isinstance(n, ast.BinOp): return isinstance(n.op, (ast.Add, ast.Sub, ast.Mult, ast.Mod, ast.FloorDiv)) and ok(n.left) and ok(n.right)
+        if isinstance(n, ast.Call):
+            f = ast.unparse(n.func).split('.')[-1]
+            if f in self.functions: return False
+            if f in ('int', 'len', 'randint', 'index', 'ord') or f == 'round' and len(n.args) == 1: return True
+            return f in ('range', 'abs', 'min', 'max', 'choice') and bool(n.args) and all(map(ok, n.args))
+        if not isinstance(n, ast.Name): return False
+        if n.id in seen: return True
+        given = self.given(n.id)
+        return bool(given) and all(self.whole(x, (*seen, n.id)) for x in given)
     def given(self, name):
         """Everything that the program puts in the variables of this name."""
         out, unknown = [], ast.Name('?')
@@ -402,6 +429,7 @@ class Translator:
                     return f'{v}.substr({v}.length - {self.e(low.operand)}, {self.e(low.operand)})', S
             return f'{v}.slice({a}{end})', t
         if isinstance(n.slice, ast.UnaryOp) and isinstance(n.slice.op, ast.USub): i = f'{v}.length - {self.e(n.slice.operand)}'
+        elif isinstance(n.slice, ast.Call) and ast.unparse(n.slice.func) == 'int' and self.whole(n.slice.args[0]): i = self.e(n.slice.args[0])
         else: i = self.e(n.slice)
         if t == S: return f'{v}.charAt({i})', S
         return f'{v}[{i}]', t[:-2] if t.endswith('[]') and t != '[]' else None
@@ -414,12 +442,8 @@ class Translator:
             if k: return f'screen.info(ScreenInfo.{k})', N
         no('attribut ' + n.attr)
     def x_JoinedStr(self, n):
-        out = []
-        for v in n.values:
-            if isinstance(v, ast.FormattedValue):
-                out.append(self.formatted(v.value, ast.literal_eval(v.format_spec) if v.format_spec else ''))
-            else: out.append(self.e(v))
-        return ' + '.join(out), S, 11
+        return self.joined([self.formatted(v.value, ast.literal_eval(v.format_spec) if v.format_spec else '')
+                            if isinstance(v, ast.FormattedValue) else v for v in n.values])
 
     # --- colours and places -------------------------------------------------------------
     def color(self, n):
@@ -501,7 +525,8 @@ class Translator:
                     return f'console.logValue({json.dumps(g.left.value[7:].rstrip(":"), ensure_ascii=False)}, {self.e(v)})', None
                 x = x.args[0] if isinstance(x, ast.Call) and ast.unparse(x.func) == 'str' else x
                 return f'console.log({self.s(x) if self.t(x) in ("position", "button") else self.e(x)})', None
-            return 'console.log(' + (' + " " + '.join(self.s(x) if i else self.s(x) for i, x in enumerate(args)) or '""') + ')', None
+            texts = [x if isinstance(x, ast.Constant) and isinstance(x.value, str) else ast.Call(ast.Name('str'), [x], []) for x in args]
+            return f'console.log({self.joined([y for x in texts for y in (ast.Constant(" "), x)][1:])[0]})', None
         if f == 'int': return (a[0] if isinstance(args[0], ast.Constant) else f'parseInt({a[0]})' if t0 == S else f'Math.trunc({a[0]})'), N
         if f == 'float': return (f'parseFloat({a[0]})' if t0 == S else a[0]), N
         if f == 'round': return (f'Math.round({a[0]})' if len(a) == 1 else f'Math.roundDecimals({a[0]}, {a[1]})'), N
@@ -754,9 +779,16 @@ class Translator:
         if k in (S,) or (k or '').endswith('[]'): return f'{self.p(t, 18)}.length > 0'
         return x
     def assign(self, s, pad):
+        g, v = (s.target if isinstance(s, ast.AugAssign) else s.targets[0]), s.value
+        if isinstance(s, ast.Assign) and len(s.targets) == 1 and isinstance(g, ast.Name) and isinstance(v, ast.BinOp) and isinstance(v.op, (ast.Add, ast.Sub)) \
+                and ast.unparse(v.left) == g.id and self.types.get(self.var(g.id)) == N and self.t(v.right) == N \
+                and (isinstance(v.op, ast.Add) or isinstance(v.right, ast.Constant)):
+            s = ast.AugAssign(g, v.op, v.right)        # x = x + 1: one block changes x
         if isinstance(s, ast.AugAssign):
             v = ast.BinOp(s.target, s.op, s.value)
             if isinstance(s.op, (ast.Add, ast.Sub)) and isinstance(s.target, ast.Name):
+                # The blocks only add: x -= 1 would come back as 0 - 1.
+                if isinstance(s.op, ast.Sub) and isinstance(s.value, ast.Constant): return [f'{pad}{self.name(s.target.id)} += -{self.e(s.value)}']
                 return [f'{pad}{self.name(s.target.id)} {"+" if isinstance(s.op, ast.Add) else "-"}= {self.e(s.value)}']
             return [f'{pad}{self.e(s.target)} = {self.e(v)}']
         v = s.value
@@ -820,7 +852,7 @@ class Translator:
                 op = '<' if step > 0 else '>'
                 if isinstance(hi, ast.Constant) and step == 1: end = f'<= {hi.value - 1}'
                 else: end = f'{op} {self.p(hi, 9)}'
-                return [(pad, key, f'{v} = {self.e(lo)}'), f'{pad}while ({v} {end}) {{', *body, f'{pad}    {v} {"+" if step > 0 else "-"}= {abs(step)}', pad + '}']
+                return [(pad, key, f'{v} = {self.e(lo)}'), f'{pad}while ({v} {end}) {{', *body, f'{pad}    {v} += {step}', pad + '}']
             if step == 1:
                 end = f'{hi.value - 1}' if isinstance(hi, ast.Constant) and used else None
                 cond = f'<= {end}' if end else f'< {self.p(hi, 9)}'
