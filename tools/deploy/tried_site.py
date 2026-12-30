@@ -12,7 +12,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 # The files where pxt writes the version of the editor.
@@ -98,7 +98,8 @@ def set_version(site, repository, tag, commit, number):
 
     merge, old = traces.pop()
     manifest = site / 'release.manifest'
-    date = datetime.now(UTC).strftime('%a %b %d %Y %H:%M:%S GMT+0000 (Coordinated Universal Time)')
+    # Python 3.10 in the container of the CI: no datetime.UTC.
+    date = datetime.now(timezone.utc).strftime('%a %b %d %Y %H:%M:%S GMT+0000 (Coordinated Universal Time)')
     text, count = re.subn(r'(?m)^# ver .*$', f'# ver {date}', manifest.read_text(encoding='utf-8'))
     if count != 1:
         raise Doubt(f'release.manifest: {count} dates, not one.')
