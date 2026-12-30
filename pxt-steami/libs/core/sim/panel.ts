@@ -14,4 +14,13 @@ namespace pxsim {
         panel.appendChild(row);
         return row;
     }
+
+    // The panel goes away with its last row.
+    export function removePanelRow(row: HTMLElement): void {
+        const panel = row.parentElement;
+        row.remove();
+        if (panel.children.length) return;
+        panel.remove();
+        document.body.classList.remove('with-sensors');
+    }
 }

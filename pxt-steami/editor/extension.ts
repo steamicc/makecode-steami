@@ -4,6 +4,7 @@
 /// <reference path="../node_modules/pxt-core/localtypings/pxteditor.d.ts" />
 
 import { completeHomeFooter } from './home-footer';
+import { setModuleTexts } from './missing-module';
 import { openShortLinks, sharedProjectImporter } from './open-link';
 import { alwaysAsk, shareProjects } from './share';
 import { completeShareDialog, informationPage } from './share-dialog';
@@ -62,6 +63,7 @@ async function loadSimulatorTexts() {
         const texts = await pxt.Util.httpGetJsonAsync(
             `${pxt.webConfig.commitCdnUrl}locales/${code}/sim-strings.json`,
         );
+        setModuleTexts(texts);
         const driver = (window as any).pxsim.SimulatorDriver.prototype;
         const run = driver.run;
         driver.run = function (js: string, options: any = {}) {

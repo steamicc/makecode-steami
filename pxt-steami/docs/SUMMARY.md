@@ -17,6 +17,7 @@
     * [Données](/reference/console)
     * [Radio](/reference/radio)
     * [Broches](/reference/edge)
+    * [Modules Jacdac](/reference/jacdac)
     * [Pastilles, fichier USB et carte](/reference/board)
 
 ## Guide #wiki
