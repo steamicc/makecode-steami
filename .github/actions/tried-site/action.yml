@@ -1,0 +1,61 @@
+name: Site already tried
+description: >-
+    Takes the site that the merged pull request has built and tried, when its git tree is the one of the commit to
+    deploy, sets its version, tries it briefly, and gives it to GitHub Pages. Fails at the first doubt: the caller then
+    builds the site and tries it again.
+
+inputs:
+    tag:
+        description: Tag of the version to deploy, already checked out
+        required: true
+
+outputs:
+    ready:
+        description: true when the site is ready to be published
+        value: ${{ steps.ready.outputs.ready }}
+
+runs:
+    using: composite
+    steps:
+        - id: find
+          shell: bash
+          env:
+              GH_TOKEN: ${{ github.token }}
+          run: |
+              found=$(python3 tools/deploy/tried_site.py find)
+              echo "$found" | tee -a "$GITHUB_OUTPUT"
+        - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+          with:
+              name: ${{ steps.find.outputs.artifact }}
+              path: static
+              run-id: ${{ steps.find.outputs.run }}
+              github-token: ${{ github.token }}
+        - shell: bash
+          env:
+              TAG: ${{ inputs.tag }}
+              NUMBER: ${{ steps.find.outputs.number }}
+          run: |
+              python3 tools/deploy/tried_site.py version static "$TAG" "$NUMBER"
+              .github/scripts/check-static-site.sh static
+        # The editor opens with its new version, and shares a project.
+        - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+          with:
+              node-version: 24.x
+        - shell: bash
+          working-directory: tools/examples
+          run: npm ci && npx playwright install --only-shell chromium
+        - shell: bash
+          run: node tools/sharing/try.cjs static chromium
+        # For the job that waits for the new version. Not « static », the name of the site when it is built again.
+        - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          with:
+              name: tried-target
+              path: static/target.json
+              retention-days: 1
+        # Last: a deployment takes the only artifact that has this name.
+        - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+          with:
+              path: static
+        - id: ready
+          shell: bash
+          run: echo "ready=true" >> "$GITHUB_OUTPUT"

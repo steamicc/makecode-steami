@@ -175,6 +175,8 @@ Using a Dev Container ensures that all contributors have the same environment, m
 
 The editor is a static site, published on GitHub Pages at <https://makecode.steami.cc> by the
 [Deploy](.github/workflows/deploy.yml) workflow, after each release or by hand from the Actions tab.
+After a release, the site already tried on the pull request is published again with the new version when `main` has the
+very same files; otherwise it is built and tried again.
 The programs are compiled in the browser, from the firmware files bundled with the site. There is no
 compile service: an extension from GitHub that contains C++ cannot be compiled there.
 
