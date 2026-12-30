@@ -4,7 +4,14 @@
 
 Les cartes se parlent par radio, jusqu'à une dizaine de mètres.
 Une STeaMi programmée en MicroPython ou en Arduino comprend les mêmes messages.
-Dans le simulateur, une ligne sous la carte joue le rôle d'une autre carte : écrire `Hello`, `12` ou `x=12`, puis appuyer sur le bouton.
+
+## Dans le simulateur
+
+Un programme qui envoie et qui reçoit ouvre une seconde carte à son premier message. Elle a le même programme, et les deux cartes s'entendent.
+
+Tant que la carte est seule, une ligne joue le rôle d'une autre carte : écrire `Hello`, `12` ou `x=12`, puis appuyer sur le bouton.
+
+Pour deux programmes différents, ouvrir la [page à deux éditeurs](https://makecode.steami.cc/multi).
 
 ## Les messages
 
