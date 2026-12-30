@@ -14,6 +14,10 @@ name: Deploy
 # packages or the blocks, all this is done, the sharing in three browsers, and nothing is
 # published. The last job, "Site checks", is required to merge: it is also green
 # when the pull request touches none of these files.
+#
+# The site of a green pull request is kept for 7 days, under the name of its git tree. After a release, when the commit
+# to deploy has this very tree, this site is published with the new version, after a short try
+# (.github/actions/tried-site). At the first doubt, and by hand, everything is built and tried again.
 
 on:
     workflow_dispatch:
@@ -23,6 +27,10 @@ on:
                 required: true
                 default: main
                 type: string
+            reuse:
+                description: Publish the site already tried on the pull request, if it is the same (for release.yml)
+                type: boolean
+                default: false
     pull_request:
 
 permissions:
@@ -37,11 +45,14 @@ jobs:
     changes:
         name: Site changed?
         runs-on: ubuntu-latest
-        timeout-minutes: 5
+        timeout-minutes: 15
         permissions:
+            actions: read
+            contents: read
             pull-requests: read
         outputs:
             site: ${{ steps.files.outputs.site }}
+            tried: ${{ steps.tried.outputs.ready }}
         steps:
             - id: files
               env:
@@ -52,14 +63,27 @@ jobs:
                   site=true
                   if [ -n "$NUMBER" ]; then
                       files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
-                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/scripts/check-static-site\.sh|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/sim/.*|pxt-steami/(package|targetconfig)\.json|tools/boards/.*|tools/examples/.*|tools/modules/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
+                      grep -qE '^(\.github/workflows/deploy\.yml|\.github/(actions/.*|scripts/check-static-site\.sh)|pxt-steami/docfiles/.*|pxt-steami/editor/.*|pxt-steami/libs/.*|pxt-steami/sim/.*|pxt-steami/(package|targetconfig)\.json|tools/boards/.*|tools/deploy/.*|tools/examples/.*|tools/modules/.*|tools/sharing/.*|tools/site/.*)$' <<< "$files" || site=false
                   fi
                   echo "site=$site" | tee -a "$GITHUB_OUTPUT"
+            - if: inputs.reuse
+              continue-on-error: true
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ inputs.ref }}
+                  persist-credentials: false
+            - id: tried
+              if: inputs.reuse
+              continue-on-error: true
+              timeout-minutes: 8
+              uses: ./.github/actions/tried-site
+              with:
+                  tag: ${{ inputs.ref }}
 
     build:
         name: Build the static editor
         needs: changes
-        if: needs.changes.outputs.site == 'true'
+        if: needs.changes.outputs.site == 'true' && needs.changes.outputs.tried != 'true'
         runs-on: ubuntu-latest
         # 5 to 7 minutes. A clone from GitHub that stalls once held it for 73.
         timeout-minutes: 15
@@ -127,6 +151,17 @@ jobs:
             - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
               with:
                   path: static
+            # The same site, for the deployment of this very tree once merged. Never from a fork.
+            - id: tree
+              if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+              run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+            - if: steps.tree.outputs.tree != ''
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: site-${{ steps.tree.outputs.tree }}
+                  path: static
+                  retention-days: 7
+                  overwrite: true
 
     round-trip:
         name: Turn the examples into blocks and back
@@ -200,8 +235,11 @@ jobs:
 
     deploy:
         name: Deploy to GitHub Pages
-        needs: [examples, round-trip, sharing]
-        if: github.event_name == 'workflow_dispatch'
+        needs: [changes, examples, round-trip, sharing]
+        # Either the site of the pull request, or a site that has passed all the tries here.
+        if: >-
+            !cancelled() && github.event_name == 'workflow_dispatch' && (needs.changes.outputs.tried == 'true' ||
+            (needs.examples.result == 'success' && needs.round-trip.result == 'success' && needs.sharing.result == 'success'))
         runs-on: ubuntu-latest
         permissions:
             pages: write
@@ -226,7 +264,8 @@ jobs:
     variants:
         name: Compare the programs written by hand
         needs: deploy
-        if: github.event_name == 'workflow_dispatch'
+        # Said in full: the jobs skipped before « deploy » would skip this one too.
+        if: ${{ !cancelled() && needs.deploy.result == 'success' }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
         continue-on-error: true
@@ -257,15 +296,15 @@ jobs:
     # them. It also runs once a day: nothing here fails the deployment.
     wiki:
         name: Refresh the programs of the wiki
-        needs: deploy
-        if: github.event_name == 'workflow_dispatch'
+        needs: [changes, deploy]
+        if: ${{ !cancelled() && needs.deploy.result == 'success' }}
         runs-on: ubuntu-latest
         timeout-minutes: 15
         continue-on-error: true
         steps:
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
-                  name: static
+                  name: ${{ needs.changes.outputs.tried == 'true' && 'tried-target' || 'static' }}
                   path: static
             # The bot reads the site, which can serve the old version for a few minutes more.
             - name: Wait for the new version
