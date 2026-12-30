@@ -13,6 +13,7 @@ Ce que font les blocs de la carte STeaMi, avec un exemple pour chacun.
 * [Données](/reference/console) : envoyer des textes et des nombres à l'ordinateur, et tracer des courbes
 * [Radio](/reference/radio) : échanger des messages entre cartes
 * [Broches](/reference/edge) : utiliser le connecteur de la carte
+* [Modules Jacdac](/reference/jacdac) : savoir si un module est branché, et comprendre `NaN`
 * [Pastilles, fichier USB et carte](/reference/board) : les pastilles à toucher, un fichier sur le lecteur USB, la carte elle-même
 
 Voir aussi [envoyer un programme à la carte](/device/usb) et [le simulateur](/device/simulator).

@@ -58,6 +58,10 @@ namespace pxsim {
             }
         }
 
+        writeSerial(text: string) {
+            super.writeSerial(translateMissingModule(text));
+        }
+
         initAsync(msg: SimulatorRunMessage): Promise<void> {
             super.initAsync(msg);
 

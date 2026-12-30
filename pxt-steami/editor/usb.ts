@@ -3,6 +3,7 @@
 import { flashImage } from './hex';
 import { JacdacLink, MemoryAccess } from './jacdac';
 import { LineCutter } from './lines';
+import { translateMissingModule } from './missing-module';
 
 /** The state of `carte`, of the package @steamicc/board-connection: the part used here. */
 interface BoardState {
@@ -73,7 +74,9 @@ export class SteamiWrapper implements pxt.packetio.PacketIOWrapper {
     onCustomEvent = (_type: string, _payload: Uint8Array) => {};
 
     private readonly board = SteamiBoard.board;
-    private readonly lines = new LineCutter(line => this.onSerial(line, false));
+    private readonly lines = new LineCutter(line =>
+        this.onSerial(translateMissingModule(line), false),
+    );
     private readonly jacdac = new JacdacLink(
         exchange => this.board.accederMemoire(exchange),
         frame => this.onCustomEvent(JACDAC, frame),

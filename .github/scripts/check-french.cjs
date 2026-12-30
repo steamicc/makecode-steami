@@ -55,4 +55,27 @@ for (const dir of read(path.join(target, 'pxtarget.json')).bundleddirs) {
     if (!(description in texts))
         fail(`${dir}: the description "${description}" is not translated`);
 }
+
+// The simulator and the editor name a missing Jacdac module as its block, from its role (editor/missing-module.ts).
+const simulator = path.join(target, '_locales/fr/sim-strings.json');
+const names = read(simulator);
+let modules = 0;
+for (const dir of read(path.join(target, 'pxtarget.json')).bundleddirs) {
+    const { additionalFilePath } = read(path.join(target, dir, 'pxt.json'));
+    if (!/pxt-jacdac\/./.test(additionalFilePath || '')) continue;
+    const folder = path.join(target, dir, additionalFilePath);
+    const { files } = read(path.join(folder, 'pxt.json'));
+    const blocks = Object.assign({}, ...files.filter(file => /_locales\/fr\/.*-strings\.json$/.test(file)).map(file => read(path.join(folder, file))));
+    for (const file of files.filter(file => file.endsWith('.ts')))
+        for (const [, variable, role] of fs
+            .readFileSync(path.join(folder, file), 'utf8')
+            .matchAll(/export const (\w+) = new [\w.]+\(\s*"([^"?]+)[^"]*"/g)) {
+            const block = blocks[`modules.${variable}|block`];
+            modules++;
+            if (!block || names[role] !== block)
+                fail(`${path.relative(target, simulator)}: "${role}" must be "${block}", as the block of ${dir}`);
+        }
+}
+if (!modules) fail('No Jacdac module found.');
+console.log(`${modules} names of Jacdac modules`);
 process.exit(errors ? 1 : 0);

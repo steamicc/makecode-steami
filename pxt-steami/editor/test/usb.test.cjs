@@ -202,6 +202,7 @@ vm.runInThisContext(
 const { SteamiWrapper } = require(built('usb.js'));
 const { flashImage } = require(built('hex.js'));
 const { PARTIAL_LINE_MS } = require(built('lines.js'));
+const { setModuleTexts } = require(built('missing-module.js'));
 const { MAX_WAITING, SEARCH_MS } = require(built('jacdac.js'));
 
 // The connection is unique in the page, and so is the wrapper.
@@ -267,6 +268,43 @@ test('a line cut between two reads is given whole, with its accents', async () =
     board.serial.push(...line);
     await wait(50);
     assert.deepEqual(received, [line.toString()]);
+});
+
+test('a missing Jacdac module has the name of its block, and the other lines do not change', async () => {
+    const board = plug('A');
+    await wrapper.reconnectAsync();
+    const lines = [
+        'Jacdac module "light Level1" is missing\r\n',
+        'Jacdac module "door" is unplugged\r\n',
+        'light: NaN\r\n',
+    ];
+    const give = async () => {
+        received = [];
+        board.serial.push(...Buffer.from(lines.join('')));
+        await wait(50);
+        return received;
+    };
+    try {
+        setModuleTexts(
+            JSON.parse(
+                fs.readFileSync(
+                    path.join(__dirname, '../../_locales/fr/sim-strings.json'),
+                    'utf8',
+                ),
+            ),
+        );
+        assert.deepEqual(await give(), [
+            'Module Jacdac « capteur de lumière 1 » absent\r\n',
+            'Module Jacdac « door » débranché\r\n',
+            lines[2],
+        ]);
+    } finally {
+        setModuleTexts({});
+    }
+    assert.deepEqual(await give(), [
+        'Jacdac module "light level1" is missing\r\n',
+        ...lines.slice(1),
+    ]);
 });
 
 test('a text without the end of the line is given after a while', async () => {
