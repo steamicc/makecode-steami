@@ -11,6 +11,7 @@
   "A controller for 1 or more monochrome or RGB LEDs connected in parallel.": "Un module qui porte une ou plusieurs LED, d’une seule couleur ou de toutes les couleurs.",
   "A push-button, which returns to inactive position when not operated anymore.": "Un bouton-poussoir, qui remonte dès qu’il est relâché.",
   "A sensor measuring humidity of outside environment.": "Un capteur qui mesure l’humidité de l’air.",
+  "A sensor measuring water acidity, commonly called pH.": "Un capteur qui mesure l’acidité de l’eau : son pH.",
   "A sensor that detects light and dark surfaces, commonly used for line following robots.": "Un capteur qui distingue les surfaces claires et sombres, par exemple pour un robot suiveur de ligne.",
   "A sensor that determines the distance of an object without any physical contact involved.": "Un capteur qui mesure la distance d’un objet sans le toucher.",
   "A sensor that measures luminosity level.": "Un capteur qui mesure la lumière qu’il reçoit.",

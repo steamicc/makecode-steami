@@ -10,6 +10,7 @@
         "libs/settings",
         "libs/jacdac",
         "libs/jacdac-accelerometer",
+        "libs/jacdac-acidity",
         "libs/jacdac-button",
         "libs/jacdac-distance",
         "libs/jacdac-explorer",
