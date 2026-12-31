@@ -241,6 +241,7 @@ jobs:
             !cancelled() && github.event_name == 'workflow_dispatch' && (needs.changes.outputs.tried == 'true' ||
             (needs.examples.result == 'success' && needs.round-trip.result == 'success' && needs.sharing.result == 'success'))
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         permissions:
             pages: write
             id-token: write

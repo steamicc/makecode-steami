@@ -8,9 +8,13 @@ on:
     repository_dispatch:
         types: [trigger-workflow]
 
+permissions:
+    contents: read
+
 jobs:
     build:
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         strategy:
             matrix:
                 node-version: [24.x]
@@ -20,7 +24,7 @@ jobs:
         steps:
             - name: Cache node modules
               id: cache-npm
-              uses: actions/cache@v4
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               env:
                   cache-name: cache-node-modules
               with:
@@ -31,10 +35,10 @@ jobs:
                       ${{ runner.os }}-build-
                       ${{ runner.os }}-
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version: ${{ matrix.node-version }}
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - run: npm run setup
             - run: npm run ci
               env:
@@ -64,7 +68,11 @@ jobs:
         needs: [build]
         if: failure() && github.event.pull_request == null
         runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+            issues: write # to open or complete the issue about the failure
         steps:
-            - uses: jayqi/failed-build-issue-action@v1
+            - uses: jayqi/failed-build-issue-action@20c082d7b8ad9e32464211b83fe07b1175164335 # v1.4.0
               with:
                   github-token: ${{ secrets.GITHUB_TOKEN }}
