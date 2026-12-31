@@ -34,6 +34,7 @@ LEVELS = {'debutant': 1, 'intermediaire': 2, 'avance': 3}
 HAND_ROWS = {
     'premiers': {
         "Fiches Let's STEAM": 'letssteam',
+        'Expérimentations TheDexterLab': 'thedexterlab',
     }
 }
 # The rows written by hand that close the home page, after all the examples.
