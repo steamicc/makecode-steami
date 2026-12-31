@@ -690,6 +690,9 @@ class Translator:
                 # The block of the values takes a number: the name goes over the text, in the middle.
                 name = self.s(label)
                 return f'{text}\nscreen.textAt({name}, screen.info(ScreenInfo.CenterX) - screen.textWidth({name}, 1) / 2, screen.toPixels(40), 1, 0xffffff, ScreenUnit.Pixels)', None
+            shown = args[0]
+            kept = isinstance(shown, ast.Call) and ast.unparse(shown.func) == 'round' and len(shown.args) == 2 and isinstance(shown.args[1], ast.Constant)
+            self.decimals.add(shown.args[1].value if kept else None)
             u, l = self.e(unit) if unit else '""', self.s(label) if label else None
             if col or at.value != 'CENTER': return f'screen.value({self.e(args[0])}, {u}, {l or chr(34) * 2}, {place}{c})', None
             return f'screen.value({self.e(args[0])}' + (f', {u}' if u != '""' or l else '') + (f', {l}' if l else '') + ')', None
@@ -914,7 +917,7 @@ class Translator:
 
     def translate(self):
         for _ in range(12):
-            self.changed, self.loops, self.handlers = False, set(), []
+            self.changed, self.loops, self.handlers, self.decimals = False, set(), [], set()
             functions = []
             for name, f in self.functions.items():
                 self.scope = name
@@ -923,6 +926,8 @@ class Translator:
             main = self.receivers() + self.main() if self.received else self.main()
             if self.final: break
             self.final = not self.changed
+        # The screen shows one decimal by itself. It is a setting for all its values: only when they agree.
+        if len(self.decimals) == 1 and (next(iter(self.decimals)) or 0) > 1: main = [f'screen.setDecimals({next(iter(self.decimals))})', *main]
         out = []
         for f, body in functions:
             self.scope = f.name

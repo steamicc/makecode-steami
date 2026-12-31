@@ -195,6 +195,15 @@ class Translate(unittest.TestCase):
         self.assertIn('screen.value(40, "", "", ScreenPlace.Right)', got)
         self.assertIn('screen.text("ok", ScreenPlace.Top, 2)', got)
 
+    def test_the_screen_shows_the_decimals_that_the_program_keeps(self):
+        got = translate(HEAD + "a = 1.234\nwhile True:\n    steami_screen.value(round(a, 2), unit='g')\n    a = a + 1\n")
+        self.assertEqual(got.count('screen.setDecimals(2)'), 1)
+        self.assertLess(got.index('screen.setDecimals(2)'), got.index('forever('))
+        self.assertIn('screen.setDecimals(3)', translate(HEAD + "a = 1.5\nsteami_screen.value('{:.3f}'.format(a))\n"))
+        # One decimal is what the screen shows by itself, and a whole number has to stay whole.
+        self.assertNotIn('setDecimals', translate(HEAD + "a = 1.5\nsteami_screen.value(round(a, 1))\n"))
+        self.assertNotIn('setDecimals', translate(HEAD + "a = 1.5\nsteami_screen.value(round(a, 2), at='W')\nsteami_screen.value(3, at='E')\n"))
+
     def test_a_graph_with_named_limits_and_the_name_of_a_chip(self):
         got = translate(HEAD + "from steami import Pressure\np = Pressure()\nlast = [1, 2]\nsteami_screen.graph(last, min_val=0, max_val=50)\nsteami_screen.subtitle(p.chip())\n")
         self.assertIn('screen.graph(last, 0, 50)', got)
