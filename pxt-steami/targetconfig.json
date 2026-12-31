@@ -15,6 +15,7 @@
     "galleries": {
         "Premiers programmes": "gallery/premiers",
         "Fiches Let's STEAM": "letssteam",
+        "Expérimentations TheDexterLab": "thedexterlab",
         "Bases de la programmation": "gallery/bases",
         "Mesurer avec les capteurs": "gallery/mesurer",
         "Premiers montages": "gallery/montages",
