@@ -7,6 +7,18 @@ Des expériences de sciences à imprimer, pour les enseignants : une question, d
 ```codecard
 [
   {
+    "name": "L'énergie de la lumière",
+    "description": "Un petit panneau solaire fait tourner un moteur, puis la carte mesure la lumière d'une lampe selon la distance. Expérience 3, avec un capteur de lumière Jacdac.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR03_Lumiere_Energie_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR03.webp"
+  },
+  {
+    "name": "L'énergie du vent et de l'eau",
+    "description": "Une turbine fait tourner un moteur, et la LED s'allume : la carte compare le vent, l'eau et la lumière. Expérience 4, avec deux capteurs Jacdac.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR04_Vent_Eau_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR04.webp"
+  },
+  {
     "name": "L'accélération du corps",
     "description": "Dépasse-t-on 1 g en dansant ou en sautant ? La carte se porte et enregistre. Expérience 10, sans module.",
     "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR10_Acceleration_Corps_FR_STeaMi.pdf",
