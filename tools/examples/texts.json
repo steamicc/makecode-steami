@@ -8,6 +8,8 @@
   "activites/pwm-servo-sweep": "Fait aller et venir un servomoteur par pas de 10 degrés, puis le ramène au centre.",
   "activites/snake": "Un serpent mange les pommes rouges et grandit ; il perd s'il touche son corps ou le bord du cercle.",
   "activites/tuner": "Écoute une note et affiche son nom et son écart avec la note juste.",
+  "bases/boucle-for": "Un compte à rebours de 5 à 1, puis un bip.",
+  "bases/hasard": "Un appui sur A tire une activité au sort dans la liste.",
   "bases/texte-formate": "Place des mesures dans une phrase, avec le nombre de décimales voulu.",
   "batterie/niveau": "Montre la charge de la batterie sur une jauge, et écrit sa tension dans la console.",
   "communication/console": "Écrit « Bonjour ! » dans la console, puis envoie la température chaque seconde.",
