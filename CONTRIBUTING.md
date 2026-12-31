@@ -68,8 +68,8 @@ update the upstream versions, in the branch `chore/epinglages`. Do not change th
 Install the git hooks once, with `make prepare` (`make setup` installs the tools they use). They check the branch
 name, the commit message, conflict markers and forgotten texts, and the format of the files.
 
-The CI builds the editor and runs the tests on each pull request. The checks `ci-ok`, `site-ok` and `pr-title` must
-be green. The French texts are checked too: a new block needs its French
+The CI builds the editor and runs the tests on each pull request. The checks `ci-ok`, `site-ok`,
+`check-commit-messages` (branch name and commit messages) and `pr-title` must be green. The French texts are checked too: a new block needs its French
 translation.
 
 ## Security
