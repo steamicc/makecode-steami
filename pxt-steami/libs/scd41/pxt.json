@@ -1,0 +1,14 @@
+{
+    "name": "scd41",
+    "description": "The SCD41 sensor, which measures the CO₂ of the air, on a Qwiic connector.",
+    "public": true,
+    "files": [
+        "README.md",
+        "scd41.ts",
+        "_locales/fr/scd41-strings.json",
+        "_locales/fr/scd41-jsdoc-strings.json"
+    ],
+    "dependencies": {
+        "core": "file:../core"
+    }
+}

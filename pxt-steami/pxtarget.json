@@ -25,7 +25,8 @@
         "libs/jacdac-servo",
         "libs/jacdac-soil-moisture",
         "libs/jacdac-temperature",
-        "libs/jacdac-vibration-motor"
+        "libs/jacdac-vibration-motor",
+        "libs/scd41"
     ],
     "cloud": {
         "workspace": false,

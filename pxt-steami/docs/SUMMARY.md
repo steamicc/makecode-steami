@@ -18,6 +18,7 @@
     * [Radio](/reference/radio)
     * [Broches](/reference/edge)
     * [Modules Jacdac](/reference/jacdac)
+    * [Capteur de CO₂ SCD41](/reference/scd41)
     * [Pastilles, fichier USB et carte](/reference/board)
 
 ## Guide #wiki

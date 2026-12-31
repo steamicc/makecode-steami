@@ -1,0 +1,8 @@
+{
+  "scd41": "Le capteur de CO₂ SCD41 de Sensirion, sur un connecteur Qwiic de la carte.",
+  "scd41.co2": "La quantité de CO₂ dans l'air, en parties par million : environ 420 dehors, plus dans une pièce fermée. Une nouvelle mesure arrive toutes les 5 secondes. NaN quand le capteur ne répond pas.",
+  "scd41.humidity": "La quantité d'eau dans l'air, en pourcentage de ce qu'il pourrait contenir.",
+  "scd41.isNew": "Vrai quand le capteur a une mesure que le programme n'a pas encore lue.",
+  "scd41.isReady": "Démarrer le capteur, et dire s'il répond.",
+  "scd41.temperature": "La température que mesure le capteur, en degrés Celsius."
+}

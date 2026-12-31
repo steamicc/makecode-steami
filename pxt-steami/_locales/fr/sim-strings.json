@@ -1,4 +1,5 @@
 {
+  "CO₂ of the SCD41": "CO₂ du SCD41",
   "Jacdac module \"{0}\" is missing": "Module Jacdac « {0} » absent",
   "Jacdac module \"{0}\" is unplugged": "Module Jacdac « {0} » débranché",
   "accelerometer1": "capteur de mouvement 1",
@@ -46,6 +47,7 @@
   "reflected Light2": "capteur de lumière réfléchie 2",
   "reflected Light3": "capteur de lumière réfléchie 3",
   "relative humidity": "humidité relative",
+  "relative humidity of the SCD41": "humidité relative du SCD41",
   "relay1": "relais 1",
   "rotary Encoder1": "bouton rotatif 1",
   "rotary Encoder2": "bouton rotatif 2",
@@ -66,6 +68,7 @@
   "sound frequency": "fréquence du son",
   "sound level": "niveau sonore",
   "temperature": "température",
+  "temperature of the SCD41": "température du SCD41",
   "temperature1": "capteur de température 1",
   "vibration Motor1": "vibreur 1",
   "vibration Motor2": "vibreur 2",

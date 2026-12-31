@@ -25,7 +25,11 @@ namespace pxsim {
             sound: { icon: '🎤', unit: 'dB', min: 20, max: 120, value: 45 },
             pitch: { icon: '🎵', unit: 'Hz', min: 60, max: 4000, step: 10, value: 440 },
             battery: { icon: '🔋', unit: '%', min: 0, max: 100, value: 80 },
-            current: { icon: '⚡', unit: 'mA', min: -200, max: 200, step: 10, value: -60 }
+            current: { icon: '⚡', unit: 'mA', min: -200, max: 200, step: 10, value: -60 },
+            // The three of the SCD41 (qwiic.ts).
+            co2: { icon: '☁️', unit: 'ppm', min: 400, max: 5000, step: 10, value: 600 },
+            co2Temperature: { icon: '🌡️', unit: '°C', min: -10, max: 60, value: 22 },
+            co2Humidity: { icon: '💧', unit: '%', min: 0, max: 100, value: 45 }
         };
         private moving: { move: string; until: number };
         started: Map<boolean> = {};
@@ -78,6 +82,12 @@ namespace pxsim {
                     return localization.lf('battery charge');
                 case 'current':
                     return localization.lf('battery current');
+                case 'co2':
+                    return localization.lf('CO₂ of the SCD41');
+                case 'co2Temperature':
+                    return localization.lf('temperature of the SCD41');
+                case 'co2Humidity':
+                    return localization.lf('relative humidity of the SCD41');
                 case 'shake':
                     return localization.lf('shake the board');
                 case 'fall':
