@@ -64,6 +64,7 @@
         "board.ts",
         "edge.cpp",
         "edge.ts",
+        "qwiic.cpp",
         "screenops.h",
         "screen.cpp",
         "pictures.jres",

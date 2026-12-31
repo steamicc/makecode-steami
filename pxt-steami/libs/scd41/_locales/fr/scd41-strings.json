@@ -1,0 +1,9 @@
+{
+  "scd41.co2|block": "CO₂ (ppm)",
+  "scd41.humidity|block": "humidité relative du SCD41 (\\%)",
+  "scd41.isNew|block": "nouvelle mesure du SCD41",
+  "scd41.isReady|block": "SCD41 prêt",
+  "scd41.temperature|block": "température du SCD41 (°C)",
+  "scd41|block": "Capteur de CO₂",
+  "{id:category}Scd41": "Capteur de CO₂"
+}
