@@ -1,0 +1,62 @@
+let masse = 50
+let repos = 0
+let position = 0
+let debut = 0
+let depart = 0
+let duree = 0
+let montee = 0
+let puissance = 0
+let essai = 0
+let bouton = 0
+function attendre (hauteur: number) {
+    position = sensors.distance(DistanceUnit.Millimeters)
+    while (position < repos + hauteur) {
+        pause(20)
+        position = sensors.distance(DistanceUnit.Millimeters)
+    }
+}
+function lever () {
+    pause(2000)
+    position = sensors.distance(DistanceUnit.Millimeters)
+    repos = sensors.distance(DistanceUnit.Millimeters)
+    screen.title("PRET")
+    screen.subtitle("Du vent !")
+    attendre(50)
+    debut = position
+    depart = control.millis()
+    screen.clear()
+    screen.title("ELLE MONTE")
+    attendre(450)
+    duree = (control.millis() - depart) / 1000
+    montee = (position - debut) / 1000
+    puissance = masse * 9.81 * montee / duree
+}
+function enregistrer () {
+    essai += 1
+    duree = Math.roundDecimals(duree, 1)
+    puissance = Math.roundDecimals(puissance, 1)
+    screen.clear()
+    screen.title("ESSAI " + essai)
+    screen.value(puissance, "mW")
+    screen.subtitle("" + duree + " s")
+    usbFile.writeLine("" + essai + ";" + duree + ";" + puissance)
+}
+usbFile.setName("LEVAGE", "CSV")
+screen.setDecimals(1)
+repos = sensors.distance(DistanceUnit.Millimeters)
+screen.title("LEVAGE")
+screen.subtitle("A : essai")
+forever(function () {
+    bouton = buttons.nextPress()
+    screen.clear()
+    if (bouton == buttons.button(BoardButton.A)) {
+        lever()
+        enregistrer()
+    } else if (bouton == buttons.button(BoardButton.B)) {
+        essai = 0
+        usbFile.clear()
+        usbFile.writeLine("essai;duree_s;puissance_mW")
+        screen.title("LEVAGE")
+        screen.subtitle("fichier vide")
+    }
+})

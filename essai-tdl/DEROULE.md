@@ -9,7 +9,7 @@ Un geste impossible à distance se note « non fait », sans être contourné.
 
 | Programme | À faire | Attendu |
 | --- | --- | --- |
-| F20-01, 02, 03 | faire varier le champ magnétique de l'émulateur toutes les secondes | 01 compte ; 02 et 03 donnent la période au 21e passage ; 03 : B vide PENDULE.CSV, chaque série ajoute `essai;periode` |
+| F20-01, 02, 03 | faire varier le champ magnétique de l'émulateur toutes les secondes | 01 compte ; 02 et 03 (nouvelles versions du 31/12 après-midi) donnent la période au 21e passage ; 03 : B vide PENDULE.CSV et écrit `essai;dix periodes (ms)`, chaque série ajoute par exemple `1;17430` |
 | F13-01, 02 | attendre le signal | LED verte ou son ; relever si la LED s'éteint bien |
 | F13-03 | série complète | temps en ms, moyenne, fichier écrit |
 | F14-03 | série ; appuyer moins de 100 ms après le signal ; bouton gauche | appui trop rapide refusé ; gauche change le choix ; fichier écrit |
@@ -21,3 +21,17 @@ Un geste impossible à distance se note « non fait », sans être contourné.
 Son : volume modéré. LED : essais brefs. Rendre la carte avec `battery_status`.
 
 Écrire les relevés dans `essai-tdl/RESULTATS.md`, sur cette branche (captures ou CSV bienvenus).
+
+## Ajouts du 31/12 après-midi
+
+Par ordre d'utilité. F03 demande le module Light Sensor, F04 et F15-01/02 le Magnet Sensor (F04-02 les
+deux) : modules réels ou émulateur. F15-03 n'a besoin d'aucun module.
+
+| Programme | À faire | Attendu |
+| --- | --- | --- |
+| F15-03 | A, attendre « PRET », approcher puis éloigner un carton du capteur de distance (de moins de 5 cm à plus de 45 cm) ; **recommencer aussitôt une seconde levée** | la seconde levée ne part pas toute seule ; durée et puissance affichées ; une ligne par levée dans LEVAGE.CSV |
+| F13-03 | une série complète (seule la moyenne a changé) | moyenne égale à celle des cinq temps |
+| F03-02 | lampe éteinte : B ; lampe allumée : A, haut, A | la lumière de la salle est retirée ; une ligne `distance;lumière` par appui sur A |
+| F04-01, 02 | un passage d'aimant par seconde | environ 60 tours par minute ; 02 : A ajoute une ligne dans VENT.CSV |
+| F15-01, 02 | un passage d'aimant par seconde | 01 compte ; 02 affiche environ 2,3 km/h |
+| F03-01 | éclairer puis couvrir le module | le nombre et la jauge suivent |

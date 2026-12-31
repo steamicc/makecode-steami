@@ -1,0 +1,8 @@
+let tours = 0
+screen.title("TOURS")
+modules.magneticFieldLevel1.onEvent(jacdac.MagneticFieldLevelEvent.Active, function () {
+    tours += 1
+    screen.clear()
+    screen.title("TOURS")
+    screen.value(tours, "tours")
+})

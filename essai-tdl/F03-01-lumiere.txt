@@ -1,0 +1,9 @@
+let lumiere = 0
+forever(function () {
+    lumiere = modules.lightLevel1.lightLevel()
+    screen.clear()
+    screen.title("LUMIERE")
+    screen.value(lumiere, "%")
+    screen.gauge(lumiere, 0, 100)
+    pause(500)
+})

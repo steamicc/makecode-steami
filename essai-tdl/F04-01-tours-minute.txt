@@ -1,0 +1,25 @@
+let passages = 0
+let debut = 0
+let fin = 0
+let vitesse = 0
+modules.magneticFieldLevel1.onEvent(jacdac.MagneticFieldLevelEvent.Active, function () {
+    fin = control.millis()
+    if (passages == 0) {
+        debut = fin
+    }
+    passages += 1
+})
+screen.setDecimals(0)
+screen.title("TURBINE")
+screen.subtitle("Mesure...")
+forever(function () {
+    passages = 0
+    pause(5000)
+    vitesse = 0
+    if (passages > 1) {
+        vitesse = 60000 * (passages - 1) / (fin - debut)
+    }
+    screen.clear()
+    screen.title("TURBINE")
+    screen.value(vitesse, "tours/min")
+})

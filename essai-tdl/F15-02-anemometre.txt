@@ -1,0 +1,18 @@
+let tours = 0
+let vitesse = 0
+let rayon = 0.1
+modules.magneticFieldLevel1.onEvent(jacdac.MagneticFieldLevelEvent.Active, function () {
+    tours += 1
+})
+screen.setDecimals(1)
+screen.title("GOBELETS")
+screen.subtitle("Mesure...")
+forever(function () {
+    tours = 0
+    pause(10000)
+    vitesse = 2 * Math.PI * rayon * tours / 10
+    screen.clear()
+    screen.title("GOBELETS")
+    screen.value(vitesse * 3.6, "km/h")
+    screen.subtitle("" + tours * 6 + " tours/min")
+})

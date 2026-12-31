@@ -28,7 +28,7 @@ function serie (signal: string) {
     }
     screen.clear()
     screen.title("MOYENNE")
-    screen.value(Math.round(somme / 5), "ms")
+    screen.value(Math.round(somme / essai), "ms")
     screen.subtitle(signal)
 }
 let essai = 0
