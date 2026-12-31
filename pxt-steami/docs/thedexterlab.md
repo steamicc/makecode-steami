@@ -19,6 +19,12 @@ Des expériences de sciences à imprimer, pour les enseignants : une question, d
     "imageUrl": "/static/thedexterlab/PR04.webp"
   },
   {
+    "name": "Réduire notre consommation d'énergie",
+    "description": "Quel isolant garde le mieux la chaleur d'une maison miniature ? Un capteur Jacdac relève la température, puis une trappe s'ouvre toute seule. Expérience 5, avec les modules Env Sensor, Servo et Power.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR05_Reduire_Energie_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR05.webp"
+  },
+  {
     "name": "L'accélération du corps",
     "description": "Dépasse-t-on 1 g en dansant ou en sautant ? La carte se porte et enregistre. Expérience 10, sans module.",
     "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR10_Acceleration_Corps_FR_STeaMi.pdf",
