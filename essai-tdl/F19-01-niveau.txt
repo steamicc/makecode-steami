@@ -1,0 +1,10 @@
+let niveau = 0
+sensors.setSoundWindow(200)
+screen.setDecimals(1)
+forever(function () {
+    niveau = sensors.soundLevel()
+    screen.clear()
+    screen.title("BRUIT")
+    screen.value(niveau, "dB")
+    pause(500)
+})

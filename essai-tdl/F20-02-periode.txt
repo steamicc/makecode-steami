@@ -1,0 +1,33 @@
+let passages = 0
+let depart = 0
+let instant = 0
+let mesure = false
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    passages = 0
+    mesure = true
+    screen.clear()
+    screen.title("PENDULE")
+    screen.value(0, "passages")
+})
+modules.magneticFieldLevel1.onEvent(jacdac.MagneticFieldLevelEvent.Active, function () {
+    instant = control.millis()
+    if (mesure) {
+        passages += 1
+        if (passages == 1) {
+            depart = instant
+        }
+        screen.clear()
+        if (passages == 21) {
+            mesure = false
+            screen.title("PERIODE")
+            screen.setDecimals(2)
+            screen.value((instant - depart) / 10000, "s")
+        } else {
+            screen.title("PENDULE")
+            screen.setDecimals(0)
+            screen.value(passages, "passages")
+        }
+    }
+})
+screen.title("PENDULE")
+screen.subtitle("A : mesurer")

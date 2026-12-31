@@ -1,0 +1,8 @@
+let passages = 0
+screen.title("PENDULE")
+modules.magneticFieldLevel1.onEvent(jacdac.MagneticFieldLevelEvent.Active, function () {
+    passages += 1
+    screen.clear()
+    screen.title("PENDULE")
+    screen.value(passages, "passages")
+})

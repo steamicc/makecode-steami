@@ -1,0 +1,16 @@
+let depart = 0
+let temps = 0
+screen.title("REACTION")
+screen.subtitle("LED : appuyer sur A")
+forever(function () {
+    pause(randint(2000, 5000))
+    depart = control.millis()
+    leds.setLedRGB(AllColors.Green)
+    if (buttons.pressedWithin(3000) == buttons.button(BoardButton.A)) {
+        temps = control.millis() - depart
+        screen.clear()
+        screen.title("LUMIERE")
+        screen.value(temps, "ms")
+    }
+    leds.setLedRGBOff()
+})

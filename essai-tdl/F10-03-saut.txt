@@ -1,0 +1,40 @@
+let lignes: string[] = []
+let bouton = 0
+let depart = 0
+let instant = 0
+let force = 0
+usbFile.setName("ACCEL", "CSV")
+screen.title("SAUT")
+screen.subtitle("A : mesurer")
+forever(function () {
+    bouton = buttons.nextPress()
+    screen.clear()
+    screen.title("SAUT")
+    if (bouton == buttons.button(BoardButton.A)) {
+        lignes = []
+        screen.subtitle("Bip : sauter")
+        pause(3000)
+        music.tone(880, 200)
+        depart = control.millis()
+        while (lignes.length < 100) {
+            instant = control.millis() - depart
+            force = sensors.acceleration(BoardAxis.Strength)
+            force = Math.roundDecimals(force, 2)
+            lignes.push("" + instant + ";" + force)
+            pause(20)
+        }
+        screen.clear()
+        screen.title("SAUT")
+        screen.subtitle("Copie...")
+        for (let ligne of lignes) {
+            usbFile.writeLine(ligne)
+        }
+        screen.clear()
+        screen.title("SAUT")
+        screen.subtitle("Courbe prete")
+    } else if (bouton == buttons.button(BoardButton.B)) {
+        usbFile.clear()
+        usbFile.writeLine("temps_ms;force_g")
+        screen.subtitle("Fichier vide")
+    }
+})

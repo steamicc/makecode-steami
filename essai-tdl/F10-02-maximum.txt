@@ -1,0 +1,29 @@
+let maximum = 0
+let fin = 0
+let force = 0
+screen.setDecimals(2)
+screen.title("MAXIMUM")
+screen.subtitle("A : mesurer")
+forever(function () {
+    if (buttons.nextPress() == buttons.button(BoardButton.A)) {
+        maximum = 0
+        screen.clear()
+        screen.title("EN PLACE")
+        screen.subtitle("Bip : bouger")
+        pause(3000)
+        music.tone(880, 200)
+        fin = control.millis() + 10000
+        while (control.millis() < fin) {
+            force = sensors.acceleration(BoardAxis.Strength)
+            if (force > maximum) {
+                maximum = force
+            }
+            pause(10)
+        }
+        music.tone(440, 400)
+        screen.clear()
+        screen.title("MAXIMUM")
+        screen.value(maximum, "g")
+        screen.subtitle("A : mesurer")
+    }
+})

@@ -1,0 +1,57 @@
+let somme = 0
+let niveau = 0
+let reference = 0
+let couches = 0
+let ecart = 0
+let bouton = 0
+function mesurer () {
+    screen.clear()
+    screen.title("SILENCE")
+    screen.subtitle("Mesure...")
+    pause(1000)
+    somme = 0
+    for (let index = 0; index < 30; index++) {
+        somme += sensors.soundLevel()
+        pause(100)
+    }
+    niveau = somme / 30
+}
+function afficher () {
+    screen.clear()
+    screen.title("COUCHES : " + couches)
+    screen.value(ecart, "dB")
+    if (reference > 0) {
+        screen.subtitle("B : mesurer")
+    } else {
+        screen.subtitle("A : reference")
+    }
+}
+usbFile.setName("ISOLANT", "CSV")
+niveau = sensors.soundLevel()
+screen.setDecimals(1)
+screen.title("COUCHES")
+screen.subtitle("A : reference")
+forever(function () {
+    bouton = buttons.nextPress()
+    if (bouton == buttons.button(BoardButton.A)) {
+        mesurer()
+        reference = niveau
+        ecart = 0
+    } else if (bouton == buttons.button(BoardButton.B) && reference > 0) {
+        mesurer()
+        ecart = Math.roundDecimals(reference - niveau, 1)
+        usbFile.writeLine("" + couches + ";" + ecart)
+    } else if (bouton == buttons.button(BoardButton.Up)) {
+        couches += 1
+        ecart = 0
+    } else if (bouton == buttons.button(BoardButton.Down)) {
+        couches = Math.max(couches - 1, 0)
+        ecart = 0
+    } else if (bouton == buttons.button(BoardButton.Left)) {
+        couches = 0
+        ecart = 0
+        usbFile.clear()
+        usbFile.writeLine("couches;ecart_dB")
+    }
+    afficher()
+})

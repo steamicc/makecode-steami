@@ -1,0 +1,9 @@
+let force = 0
+screen.setDecimals(2)
+forever(function () {
+    force = sensors.acceleration(BoardAxis.Strength)
+    screen.clear()
+    screen.title("MESURE")
+    screen.value(force, "g")
+    pause(200)
+})

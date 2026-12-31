@@ -1,0 +1,36 @@
+let somme = 0
+let niveau = 0
+let reference = 0
+let bouton = 0
+function mesurer () {
+    screen.clear()
+    screen.title("SILENCE")
+    screen.subtitle("Mesure...")
+    pause(1000)
+    somme = 0
+    for (let index = 0; index < 30; index++) {
+        somme += sensors.soundLevel()
+        pause(100)
+    }
+    niveau = somme / 30
+    screen.clear()
+}
+niveau = sensors.soundLevel()
+screen.setDecimals(1)
+screen.title("ISOLANT")
+screen.subtitle("A : reference")
+forever(function () {
+    bouton = buttons.nextPress()
+    if (bouton == buttons.button(BoardButton.A)) {
+        mesurer()
+        reference = niveau
+        screen.title("REFERENCE")
+        screen.value(reference, "dB")
+        screen.subtitle("B : isolant")
+    } else if (bouton == buttons.button(BoardButton.B) && reference > 0) {
+        mesurer()
+        screen.title("RETIRE")
+        screen.value(reference - niveau, "dB")
+        screen.subtitle("B : suivant")
+    }
+})

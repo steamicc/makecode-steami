@@ -1,0 +1,63 @@
+function serie (signal: string) {
+    essai = 0
+    somme = 0
+    while (essai < 5) {
+        screen.clear()
+        screen.title(signal)
+        screen.subtitle("Attendre...")
+        pause(randint(2000, 5000))
+        depart = control.millis()
+        if (signal == "SON") {
+            music.tone(1000, 0)
+        } else {
+            leds.setLedRGB(AllColors.Green)
+        }
+        bouton = buttons.pressedWithin(3000)
+        temps = control.millis() - depart
+        music.stopAllSounds()
+        leds.setLedRGBOff()
+        if (bouton == buttons.button(BoardButton.A) && temps >= 100) {
+            essai += 1
+            somme += temps
+            usbFile.writeLine("" + essai + ";" + signal + ";" + distrait + ";" + temps)
+            screen.clear()
+            screen.title(signal)
+            screen.value(temps, "ms")
+            pause(1500)
+        }
+    }
+    screen.clear()
+    screen.title("MOYENNE")
+    screen.value(Math.round(somme / 5), "ms")
+    screen.subtitle(signal)
+}
+function choisir (reponse: string) {
+    distrait = reponse
+    screen.clear()
+    screen.title("DISTRAIT")
+    screen.subtitle(distrait)
+}
+let essai = 0
+let somme = 0
+let depart = 0
+let bouton = 0
+let temps = 0
+let distrait = ""
+usbFile.setName("REACTION", "CSV")
+choisir("non")
+forever(function () {
+    bouton = buttons.nextPress()
+    if (bouton == buttons.button(BoardButton.Up)) {
+        serie("LUMIERE")
+    } else if (bouton == buttons.button(BoardButton.Down)) {
+        serie("SON")
+    } else if (bouton == buttons.button(BoardButton.Left)) {
+        choisir("non")
+    } else if (bouton == buttons.button(BoardButton.Right)) {
+        choisir("oui")
+    } else if (bouton == buttons.button(BoardButton.B)) {
+        usbFile.clear()
+        usbFile.writeLine("essai;signal;distrait;temps_ms")
+        choisir("non")
+    }
+})

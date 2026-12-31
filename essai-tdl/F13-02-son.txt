@@ -1,0 +1,16 @@
+let depart = 0
+let temps = 0
+screen.title("REACTION")
+screen.subtitle("Bip : appuyer sur A")
+forever(function () {
+    pause(randint(2000, 5000))
+    depart = control.millis()
+    music.tone(1000, 0)
+    if (buttons.pressedWithin(3000) == buttons.button(BoardButton.A)) {
+        temps = control.millis() - depart
+        screen.clear()
+        screen.title("SON")
+        screen.value(temps, "ms")
+    }
+    music.stopAllSounds()
+})
