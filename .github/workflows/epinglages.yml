@@ -1,7 +1,7 @@
 name: Pins
 
 # Pins the new upstream versions, all in one pull request (branch chore/epinglages), merged as soon as
-# « ci-ok », « site-ok » and « pr-title » are green. When one is red, the pull request is made again with
+# « ci-ok », « site-ok », « check-commit-messages » and « pr-title » are green. When one is red, the pull request is made again with
 # fewer versions, until the one that breaks is alone: it waits in an issue `epinglage-bloque`, and the
 # others go on. How it works: https://github.com/steamicc/epinglages
 #
