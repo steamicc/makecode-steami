@@ -61,6 +61,12 @@ Des expériences de sciences à imprimer, pour les enseignants : une question, d
     "imageUrl": "/static/thedexterlab/PR15.webp"
   },
   {
+    "name": "Construire sa station météo",
+    "description": "Température, humidité, pression et vent : la carte mesure et enregistre une journée entière. Expérience 16, avec deux modules Jacdac.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR16_Station_Meteo_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR16.webp"
+  },
+  {
     "name": "Arrêter le bruit",
     "description": "Quel matériau isole le mieux du bruit ? Le micro de la carte compare les niveaux sonores. Expérience 19, sans module.",
     "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR19_Attenuation_Son_FR_STeaMi.pdf",
