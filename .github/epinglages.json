@@ -1,7 +1,7 @@
 {
     "langue": "en",
     "titre": "fix: :arrow_up: use {resume}",
-    "checks": { "build (24.x)": "buildtarget.yml", "Site checks": "deploy.yml" },
+    "checks": { "ci-ok": "buildtarget.yml", "site-ok": "deploy.yml", "pr-title": "pr-title.yml" },
     "sources": {
         "arduino-steami-lib": {
             "type": "commande",
