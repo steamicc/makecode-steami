@@ -7,6 +7,18 @@ Des expériences de sciences à imprimer, pour les enseignants : une question, d
 ```codecard
 [
   {
+    "name": "Un beau jardin avec moins d'eau",
+    "description": "Comment arroser une plante automatiquement, avec le moins d'eau possible ? Une sonde lit l'humidité de la terre, un servomoteur et une paille versent l'eau. Expérience 1, avec les modules Jacdac Moisture Sensor, Servo et Power.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR01_Jardin_Arrosage_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR01.webp"
+  },
+  {
+    "name": "Pourquoi l'océan est-il salé ?",
+    "description": "Fabriquer un détecteur de sel, suivre l'eau de la pluie à la rivière, puis observer une mer miniature pendant cinq jours. Expérience 2, avec un capteur de conductivité.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR02_Ocean_Sale_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR02.webp"
+  },
+  {
     "name": "L'énergie de la lumière",
     "description": "Un petit panneau solaire fait tourner un moteur, puis la carte mesure la lumière d'une lampe selon la distance. Expérience 3, avec un capteur de lumière Jacdac.",
     "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR03_Lumiere_Energie_FR_STeaMi.pdf",
