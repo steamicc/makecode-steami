@@ -368,7 +368,7 @@ class Translator:
             if isinstance(x, ast.Assign):
                 for g in x.targets:
                     if isinstance(g, ast.Tuple) and any(isinstance(e, ast.Name) and e.id == name for e in g.elts):
-                        out += [v for e, v in zip(g.elts, x.value.elts) if isinstance(e, ast.Name) and e.id == name] if isinstance(x.value, ast.Tuple) else [unknown]
+                        out += [v for e, v in zip(g.elts, x.value.elts, strict=False) if isinstance(e, ast.Name) and e.id == name] if isinstance(x.value, ast.Tuple) else [unknown]
                     while isinstance(g, ast.Subscript): g = g.value
                     if isinstance(g, ast.Name) and g.id == name: out.append(x.value)
             elif isinstance(x, ast.AugAssign):
@@ -394,11 +394,10 @@ class Translator:
         return f' {o} '.join(self.p(v, l + 1) for v in n.values), B, l
     def x_Compare(self, n):
         left, out = n.left, []
-        for op, right in zip(n.ops, n.comparators): out.append(self.compare(left, op, right)); left = right
+        for op, right in zip(n.ops, n.comparators, strict=True): out.append(self.compare(left, op, right)); left = right
         return (out[0][0], B, out[0][1]) if len(out) == 1 else (' && '.join(x for x, _ in out), B, 5)
     def compare(self, a, op, b):
         if isinstance(op, (ast.In, ast.NotIn)):
-            t = self.t(b) or ''
             c = f'{self.p(b, 18)}.indexOf({self.e(a)}) ' + ('>= 0' if isinstance(op, ast.In) else '< 0')
             return c, 8
         o = {ast.Eq: '==', ast.NotEq: '!=', ast.Lt: '<', ast.LtE: '<=', ast.Gt: '>', ast.GtE: '>=', ast.Is: '==', ast.IsNot: '!='}.get(type(op)) or no('is')
@@ -518,7 +517,7 @@ class Translator:
     def call_name(self, f, args, kw, n):
         a = [self.e(x) for x in args] if f not in ('str', 'print', 'tone', 'steami_pull') else []
         if f in self.functions:
-            for i, (x, d) in enumerate(zip(args, self.functions[f].args.args)):
+            for i, (x, d) in enumerate(zip(args, self.functions[f].args.args, strict=False)):
                 if self.shown(f, d.arg): a[i] = f'screen.faceValue(ScreenFace.{x.value.capitalize()})' if isinstance(x, ast.Constant) else self.e(x); self.learn((f, d.arg), N)
                 elif self.written(f, d.arg): a[i] = self.s(x); self.learn((f, d.arg), S)
                 else: self.learn((f, d.arg), self.t(x))
@@ -831,15 +830,15 @@ class Translator:
         out = []
         for g in s.targets:
             if isinstance(g, ast.Tuple) and isinstance(s.value, ast.Attribute) and s.value.attr == 'center':
-                for x, w in zip(g.elts, ('CenterX', 'CenterY')):
+                for x, w in zip(g.elts, ('CenterX', 'CenterY'), strict=False):
                     self.learn(self.var(x.id), N); out.append((pad, self.var(x.id), f'{self.name(x.id)} = screen.info(ScreenInfo.{w})'))
                 continue
             if isinstance(g, ast.Tuple):
                 if not isinstance(s.value, ast.Tuple): no('affectation multiple')
                 names = {x.id for x in g.elts if isinstance(x, ast.Name)}
-                for i, v in enumerate(s.value.elts):
+                for v in s.value.elts:
                     if {y.id for y in ast.walk(v) if isinstance(y, ast.Name)} & names: no('échange de variables')
-                for x, v in zip(g.elts, s.value.elts): out += self.assign(ast.Assign([x], v), pad)
+                for x, v in zip(g.elts, s.value.elts, strict=False): out += self.assign(ast.Assign([x], v), pad)
                 continue
             v = s.value
             if isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute) and self.objects.get(ast.unparse(v.func.value)) == 'UsbFile' and v.func.attr != 'is_empty':
@@ -1025,7 +1024,7 @@ class Translator:
             text = kind == 0 or kind == 2 and any(self.is_text(n, names[1]) for b in body for n in ast.walk(b))
             self.scope = '<radio %d>' % kind
             self.locals[self.scope] = set(names)
-            for n, t in zip(names, (S, S if text else N) if kind == 2 else (S if text else N,)): self.types[self.scope, n] = t
+            for n, t in zip(names, (S, S if text else N) if kind == 2 else (S if text else N,), strict=False): self.types[self.scope, n] = t
             on = ['Text', 'Number', 'NamedText' if text else 'Value'][kind]
             out += [f'radio.onReceived{on}(function ({", ".join(self.name(n) for n in names)}) {{', *self.block(body, 1), '})']
             self.scope = None

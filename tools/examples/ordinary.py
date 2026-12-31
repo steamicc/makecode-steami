@@ -91,7 +91,7 @@ def readings(tree, names):
         new = {a: free(f'{name}_{a}', names) for a in axes if any(n.attr == a for n in uses)}
         for s in given:
             s.targets, s.value = [ast.Tuple([ast.Name(v, ast.Store()) for v in new.values()], ast.Store())], ast.Tuple([ask(s.value, a) for a in new], ast.Load())
-        Replace(lambda n: ast.Name(new[n.attr], ast.Load()) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == name else None).visit(tree)
+        Replace(lambda n, new=new, name=name: ast.Name(new[n.attr], ast.Load()) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == name else None).visit(tree)
 
 
 class Stop(ast.NodeTransformer):
