@@ -185,13 +185,7 @@ and `.github/scripts/check-static-site.sh` refuses a site that contains them.
 
 ## Contributing
 
-Contributions are welcome! If you want to contribute:
-
--   Fork this repository.
--   Create a new branch for your feature or bug fix.
--   Submit a pull request with a detailed description of your changes.
-
-Please make sure to follow the coding guidelines and document your changes where necessary.
+Contributions are welcome! [CONTRIBUTING.md](CONTRIBUTING.md) gives the workflow, the names of the branches and the format of the commits.
 
 ## License
 
