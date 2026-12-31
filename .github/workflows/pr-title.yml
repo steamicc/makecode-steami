@@ -1,0 +1,37 @@
+name: PR title
+
+# A pull request is merged with a squash: its title becomes the commit message
+# on main, and semantic-release reads it to choose the version. The rules are in
+# commitlint.config.js. Correcting the title runs this check again.
+on:
+    pull_request:
+        types: [opened, edited, reopened, synchronize]
+        branches:
+            - main
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    pr-title:
+        name: PR title
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 26.15.0
+                  cache: npm
+            - name: Install commitlint
+              run: npm ci --ignore-scripts
+            - name: Check the title
+              env:
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+              run: printf '%s\n' "$PR_TITLE" | npx --no-install commitlint --verbose
