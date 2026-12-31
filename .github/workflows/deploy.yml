@@ -12,7 +12,7 @@ name: Deploy
 #
 # On a pull request that touches the deployment, the examples, the editor, its
 # texts, its packages or the blocks, all this is done, the sharing in three browsers, and nothing is
-# published. The last job, "Site checks", is required to merge: it is also green
+# published. The last job, "site-ok", is required to merge: it is also green
 # when the pull request touches none of these files.
 #
 # The site of a green pull request is kept for 7 days, under the name of its git tree. After a release, when the commit
@@ -215,8 +215,8 @@ jobs:
             - if: hashFiles('tools/sharing/try.cjs') != ''
               run: node tools/sharing/try.cjs static ${{ matrix.browser }}
 
-    site-checks:
-        name: Site checks
+    site-ok:
+        name: site-ok
         needs: [changes, build, examples, round-trip, sharing]
         if: always() && github.event_name == 'pull_request'
         runs-on: ubuntu-latest
