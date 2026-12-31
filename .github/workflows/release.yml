@@ -24,7 +24,7 @@ jobs:
             tag: ${{ steps.released.outputs.tag }}
         strategy:
             matrix:
-                node-version: [24.x]
+                node-version: [26.15.0]
         steps:
             - name: 'Generate token'
               id: generate_token
