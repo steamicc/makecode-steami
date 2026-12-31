@@ -47,7 +47,8 @@ feat: :sparkles: write the buttons of the examples as events
 fix: :pencil2: use an ellipsis in the french texts
 ```
 
-- The title of the pull request follows the same format: it becomes the commit message.
+- The title of the pull request follows the same format: it becomes the commit message. The check
+  `PR title` reads it, and runs again when the title is corrected.
 - A name keeps its capital letters (`Morse`, `STeaMi`).
 - Never write `!` or `BREAKING CHANGE` without an agreement: a major version moves the projects saved
   in the browsers.
