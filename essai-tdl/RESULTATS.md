@@ -1,7 +1,7 @@
 # Relevés sur une V1c (2026-12-31, 11 h 50 à 12 h 30)
 
 V1c sans batterie, éditeur makecode.steami.cc v1.53.8, à distance. Les treize programmes n'ont pas
-tous été joués : F20 reste à faire (session Émulateur Jacdac).
+tous été joués ici : F20 est relevé à la fin de ce fichier.
 
 **Les dix programmes F10, F13, F14 et F19 compilent, démarrent et font ce qui est attendu.** Les
 textes tiennent sur l'écran rond. Écrans lus dans la mémoire de la carte : `releves/ecrans.png`.
@@ -52,3 +52,36 @@ textes tiennent sur l'écran rond. Écrans lus dans la mémoire de la carte : `r
 `releves/F10-03-ACCEL.CSV`, `F13-03-REACTION.CSV`, `F14-03-REACTION.CSV`, `F19-03-ISOLANT.CSV`.
 Dans les séries SON, les appuis étaient envoyés chaque seconde, sans lien avec le signal : ces temps
 ne veulent rien dire. Dans les séries LUMIERE, l'appui suivait la LED de 200 à 500 ms.
+
+# Relevés avec l'émulateur Jacdac (2026-12-31, 14 h 20 à 15 h)
+
+Autre V1c sans batterie (DAPLink 2026-12-30.8), éditeur v1.55.1, programmes du commit 63c54d8.
+Magnet Sensor et Light Sensor **émulés** sur une seconde carte : aucun vrai module, aucun vrai
+aimant. Écrans lus dans la mémoire de la carte : `releves/ecrans-f20.png`.
+
+**Les neuf programmes compilent. Sept donnent le résultat attendu ; F20-03 et F04-02 perdent leurs
+modules après l'appui sur B.** Ce défaut vient de MakeCode pour la STeaMi, pas des fiches :
+https://github.com/steamicc/makecode-steami/issues/310.
+
+| Programme | Résultat |
+| --- | --- |
+| F20-01 | Bon : 5 puis 21 passages comptés sur 21 |
+| F20-02 | Bon : 21 passages espacés de 1 s, période affichée 2,00 s |
+| F20-03 | **Échec** : après B, le compteur reste à 0. PENDULE.CSV ne contient que son en-tête |
+| F04-01 | Bon : 60 tours/min pour un passage par seconde |
+| F04-02 | **Échec** : après B, 0 tour/min et `LED : NaN %`. La ligne ajoutée par A n'a pas été retrouvée dans VENT.CSV |
+| F15-01 | Bon : 5 tours comptés sur 5 |
+| F15-02 | Bon : 2,3 km/h, 60 tours/min |
+| F03-01 | Bon à 30 % et 80 % (nombre et jauge). À 0 %, l'écran a été lu pendant qu'il était effacé : non vérifié |
+| F03-02 | Bon : salle à 12 %, lampe à 60 %, 48 % affichés et écrits (`releves/F03-02-LAMPE.CSV`). Bouton haut non fait |
+| F15-03 | Démarre et affiche « A : essai ». Les deux levées demandent quelqu'un au banc : non fait |
+
+## Le défaut de F20-03 et F04-02
+
+`usbFile.clear()` suivi de `usbFile.writeLine()` fait perdre les modules Jacdac environ 5 s plus
+tard, jusqu'au redémarrage. Ni une pause de 500 ms entre les deux, ni l'usage de `forever` avec
+`buttons.nextPress()` ne l'évitent. Chaque appel seul ne pose pas de problème.
+
+Piste non essayée pour les fiches : ne garder qu'un des deux appels par appui, par exemple vider le
+fichier avec B, et écrire l'en-tête plus tard ou s'en passer. F03-02 fait les deux appels et a
+gardé son module ; la raison n'est pas connue, il peut donc échouer aussi.
