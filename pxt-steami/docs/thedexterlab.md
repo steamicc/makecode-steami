@@ -25,6 +25,18 @@ Des expériences de sciences à imprimer, pour les enseignants : une question, d
     "imageUrl": "/static/thedexterlab/PR05.webp"
   },
   {
+    "name": "Le panneau solaire au fil de la journée",
+    "description": "Reproduire la course du Soleil avec une lampe, enregistrer la lumière d'une vraie journée, puis programmer une alerte au bon moment. Expérience 6, avec le module Light Sensor.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR06_Panneau_Journee_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR06.webp"
+  },
+  {
+    "name": "Un panneau solaire qui suit la lumière",
+    "description": "Un servo tourne le panneau vers la lampe : combien de lumière gagne-t-on, et à quel prix ? Expérience 7, avec des modules Jacdac.",
+    "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR07_Panneau_Oriente_FR_STeaMi.pdf",
+    "imageUrl": "/static/thedexterlab/PR07.webp"
+  },
+  {
     "name": "L'accélération du corps",
     "description": "Dépasse-t-on 1 g en dansant ou en sautant ? La carte se porte et enregistre. Expérience 10, sans module.",
     "url": "https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR10_Acceleration_Corps_FR_STeaMi.pdf",
