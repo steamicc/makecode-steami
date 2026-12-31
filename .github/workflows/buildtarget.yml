@@ -67,12 +67,10 @@ jobs:
                       ${{ runner.os }}-build-${{ env.cache-name }}-
                       ${{ runner.os }}-build-
                       ${{ runner.os }}-
-            # Node 24, not the 26.15.0 of the other steamicc repositories: pxt-core 13 needs Node 24
-            # or later, and has never been tried here with 26.
             - name: Use Node.js
               uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
-                  node-version: 24.x
+                  node-version: 26.15.0
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - run: npm run setup
             - run: npm run ci
