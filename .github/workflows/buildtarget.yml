@@ -17,6 +17,9 @@ jobs:
         timeout-minutes: 30
         strategy:
             matrix:
+                # Node 24, not the 26.15.0 of the other steamicc repositories: pxt-core 13 needs Node 24
+                # or later, and this value is in the name of the check « build (24.x) », required by the
+                # ruleset and read by .github/epinglages.json. Change the three of them together.
                 node-version: [24.x]
         container:
             image: letssteam/makecode-toolchain:latest
