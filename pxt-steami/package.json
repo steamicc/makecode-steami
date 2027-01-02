@@ -52,7 +52,7 @@
     },
     "dependencies": {
         "@steamicc/board-connection": "0.24.0",
-        "@steamicc/partage": "0.0.2",
+        "@steamicc/partage": "0.0.3",
         "dapjs": "2.3.0",
         "pxt-common-packages": "14.2.1",
         "pxt-core": "13.3.3",
